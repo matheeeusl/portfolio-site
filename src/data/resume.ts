@@ -319,7 +319,7 @@ export const projects: Project[] = [
       "Vercel",
     ],
     githubUrl: "https://github.com/matheeeusl/cypher-system",
-    liveUrl: "https://csrd.app",
+    liveUrl: "https://www.csrd.app",
     imageUrl: "/cypher-system.jpg",
     featured: true,
   },
