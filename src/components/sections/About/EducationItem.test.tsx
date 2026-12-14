@@ -1,64 +1,43 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import type { Education } from "@/types";
+import type { EducationView } from "@/lib/getResume";
 import { EducationItem } from "./EducationItem";
 
-const entry: Education = {
+const entry: EducationView = {
   id: "edu-test",
-  institution: { en: "Test University", "pt-BR": "Universidade Teste" },
-  degree: { en: "Bachelor of Testing", "pt-BR": "Bacharelado em Testes" },
-  startYear: 2018,
-  endYear: 2022,
-  location: "Test City, Brazil",
-  description: { en: "Focused on testing.", "pt-BR": "Foco em testes." },
+  institution: "Test University",
+  degree: "Bachelor of Testing",
+  description: "Focused on testing.",
+  period: { start: "2018", end: "2022", ongoing: false },
 };
 
 describe("EducationItem", () => {
-  it("renders the institution name in English", () => {
-    render(<EducationItem entry={entry} index={0} locale="en" />);
+  it("renders the institution name", () => {
+    render(<EducationItem entry={entry} index={0} presentLabel="Present" />);
     expect(screen.getByText("Test University")).toBeInTheDocument();
   });
 
-  it("renders the institution name in Portuguese", () => {
-    render(<EducationItem entry={entry} index={0} locale="pt-BR" />);
-    expect(screen.getByText("Universidade Teste")).toBeInTheDocument();
-  });
-
-  it("renders the degree in English", () => {
-    render(<EducationItem entry={entry} index={0} locale="en" />);
+  it("renders the degree", () => {
+    render(<EducationItem entry={entry} index={0} presentLabel="Present" />);
     expect(screen.getByText("Bachelor of Testing")).toBeInTheDocument();
   });
 
-  it("renders the degree in Portuguese", () => {
-    render(<EducationItem entry={entry} index={0} locale="pt-BR" />);
-    expect(screen.getByText("Bacharelado em Testes")).toBeInTheDocument();
-  });
-
-  it("renders the year range", () => {
-    render(<EducationItem entry={entry} index={0} locale="en" />);
-    expect(screen.getByText(/2018.*2022/)).toBeInTheDocument();
-  });
-
-  it("renders the present label when endYear is null", () => {
-    const inProgress: Education = { ...entry, id: "edu-wip", endYear: null };
-    render(
-      <EducationItem
-        entry={inProgress}
-        index={0}
-        locale="en"
-        presentLabel="Present"
-      />,
-    );
-    expect(screen.getByText(/2018.*Present/)).toBeInTheDocument();
-  });
-
-  it("renders the description in English", () => {
-    render(<EducationItem entry={entry} index={0} locale="en" />);
+  it("renders the description", () => {
+    render(<EducationItem entry={entry} index={0} presentLabel="Present" />);
     expect(screen.getByText("Focused on testing.")).toBeInTheDocument();
   });
 
-  it("renders the description in Portuguese", () => {
-    render(<EducationItem entry={entry} index={0} locale="pt-BR" />);
-    expect(screen.getByText("Foco em testes.")).toBeInTheDocument();
+  it("renders the start and end years for an ended period", () => {
+    render(<EducationItem entry={entry} index={0} presentLabel="Present" />);
+    expect(screen.getByText("2018 – 2022")).toBeInTheDocument();
+  });
+
+  it("renders the present label for an ongoing period", () => {
+    const ongoing: EducationView = {
+      ...entry,
+      period: { start: "2026", end: null, ongoing: true },
+    };
+    render(<EducationItem entry={ongoing} index={0} presentLabel="Present" />);
+    expect(screen.getByText("2026 – Present")).toBeInTheDocument();
   });
 });

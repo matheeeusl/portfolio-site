@@ -1,4 +1,5 @@
 import type {
+  Locale,
   PersonalInfo,
   Experience,
   Project,
@@ -22,6 +23,11 @@ export const personalInfo: PersonalInfo = {
     "pt-BR":
       "Engenheiro Full-Stack com 10 anos entregando produtos web escaláveis para clientes enterprise nos setores de e-commerce, fintech e SaaS — de sistemas de UI complexos a APIs GraphQL e serviços Node.js. Especializado em React.js, Next.js e TypeScript, com expertise em front-end e experiência prática em serviços backend Node.js, otimização de performance e desenvolvimento mobile multiplataforma. Histórico comprovado em times ágeis internacionais com foco em trabalho remoto, entregando consistentemente features de alta qualidade dentro do prazo. Apaixonado por arquitetura limpa, developer experience e fluxos de desenvolvimento assistidos por IA.",
   },
+};
+
+export const resumePdfs: Record<Locale, string> = {
+  en: "/Matheus_Laureano_CV_EN.pdf",
+  "pt-BR": "/Matheus_Laureano_CV.pdf",
 };
 
 export const experiences: Experience[] = [
