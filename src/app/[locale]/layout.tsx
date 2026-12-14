@@ -11,8 +11,7 @@ import {
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Analytics } from "@/components/Analytics";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlaureano.com.br";
+import { localeUrl, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,10 +45,10 @@ export async function generateMetadata({
   if (resolved.kind !== "locale") notFound();
   const { locale } = resolved;
   const dict = getDictionary(locale);
-  const url = `${siteUrl}/${locale}`;
+  const url = localeUrl(locale);
   const languages = Object.fromEntries([
-    ...locales.map((l) => [l, `${siteUrl}/${l}`]),
-    ["x-default", `${siteUrl}/${defaultLocale}`],
+    ...locales.map((l) => [l, localeUrl(l)]),
+    ["x-default", localeUrl(defaultLocale)],
   ]);
   const alternateOgLocales = locales
     .filter((l) => l !== locale)

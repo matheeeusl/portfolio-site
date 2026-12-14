@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
 import { defaultLocale, locales } from "@/i18n/config";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlaureano.com.br";
+import { localeUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.map((locale) => ({
-    url: `${siteUrl}/${locale}`,
+    url: localeUrl(locale),
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: locale === defaultLocale ? 1 : 0.9,
     alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}`])),
+      languages: Object.fromEntries(locales.map((l) => [l, localeUrl(l)])),
     },
   }));
 }
