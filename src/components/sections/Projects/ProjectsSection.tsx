@@ -8,6 +8,7 @@ import { getResume } from "@/lib/getResume";
 import type { ProjectView } from "@/lib/getResume";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { clickTarget } from "@/lib/analytics/clickTarget";
 
 type Dictionary = ReturnType<typeof getDictionary>;
 
@@ -160,6 +161,7 @@ function ProjectCard({
         <div
           className="relative h-44 cursor-pointer overflow-hidden rounded-t-xl"
           onClick={() => setModalOpen(true)}
+          data-click-target={clickTarget.project(project.id, "details")}
           role="button"
           tabIndex={0}
           aria-label={t.projects.readMore}
@@ -183,6 +185,7 @@ function ProjectCard({
 
           <button
             data-testid={`description-toggle-${project.id}`}
+            data-click-target={clickTarget.project(project.id, "details")}
             onClick={() => setModalOpen(true)}
             className="mb-4 w-full cursor-pointer text-left"
             aria-label={t.projects.readMore}
@@ -198,6 +201,7 @@ function ProjectCard({
           <div className="flex gap-3">
             <a
               href={project.githubUrl}
+              data-click-target={clickTarget.project(project.id, "repo")}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded text-sm font-medium text-blue-500 transition-colors duration-200 hover:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:text-blue-400 dark:hover:text-blue-300"
@@ -207,6 +211,7 @@ function ProjectCard({
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
+                data-click-target={clickTarget.project(project.id, "live")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded text-sm font-medium text-blue-500 transition-colors duration-200 hover:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:text-blue-400 dark:hover:text-blue-300"

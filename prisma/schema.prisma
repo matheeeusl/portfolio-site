@@ -15,6 +15,7 @@ model Visit {
   deviceClass String
   startedAt   DateTime
   pageViews   PageView[]
+  clicks      Click[]
 
   @@index([startedAt])
 }
@@ -24,6 +25,17 @@ model PageView {
   visitId   String
   visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
   locale    String
+  createdAt DateTime
+
+  @@index([visitId])
+}
+
+/// One click on a Click Target (src/lib/analytics/clickTarget.ts), in a Visit.
+model Click {
+  id        String   @id @default(cuid())
+  visitId   String
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  target    String
   createdAt DateTime
 
   @@index([visitId])

@@ -5,6 +5,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { getResume } from "@/lib/getResume";
 import { HeroStats } from "./HeroStats";
+import { clickTarget } from "@/lib/analytics/clickTarget";
 
 export const Hero = () => {
   const locale = useLocale();
@@ -59,6 +60,7 @@ export const Hero = () => {
             </div>
             <a
               href="#projects"
+              data-click-target={clickTarget.section("projects")}
               className="inline-block rounded-lg bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               {t.hero.cta}

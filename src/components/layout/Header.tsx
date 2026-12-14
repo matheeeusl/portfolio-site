@@ -9,6 +9,7 @@ import { ContactDropdown } from "./ContactDropdown";
 import { MobileNav } from "./MobileNav";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { clickTarget } from "@/lib/analytics/clickTarget";
 
 const NAV_LINKS = [
   { key: "about" as const, href: "#about" },
@@ -51,7 +52,11 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const mobileLinks = NAV_LINKS.map(({ key, href }) => ({ href, label: t.nav[key] }));
+  const mobileLinks = NAV_LINKS.map(({ key, href }) => ({
+    href,
+    label: t.nav[key],
+    clickTarget: clickTarget.section(key),
+  }));
 
   return (
     <>
@@ -74,6 +79,7 @@ export const Header = () => {
                 <a
                   key={href}
                   href={href}
+                  data-click-target={clickTarget.section(key)}
                   tabIndex={-1}
                   data-active={isActive ? "true" : undefined}
                   className={`text-sm font-medium transition-colors duration-200 hover:text-blue-500 dark:hover:text-blue-400 ${

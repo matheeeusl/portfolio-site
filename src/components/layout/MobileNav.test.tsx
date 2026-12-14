@@ -3,9 +3,9 @@ import { describe, it, expect, vi } from "vitest";
 import { MobileNav } from "./MobileNav";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "About", clickTarget: "section:about" },
+  { href: "#experience", label: "Experience", clickTarget: "section:experience" },
+  { href: "#projects", label: "Projects", clickTarget: "section:projects" },
 ];
 
 const contactLinks = {
@@ -22,6 +22,15 @@ function renderMobileNav(isOpen = true, onClose = vi.fn()) {
 }
 
 describe("MobileNav", () => {
+  it("marks each link with its Click Target", () => {
+    renderMobileNav();
+
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
+      "data-click-target",
+      "section:about",
+    );
+  });
+
   it("renders nav links when open", () => {
     renderMobileNav(true);
     expect(screen.getByRole("link", { name: "About" })).toBeInTheDocument();
