@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { personalInfo } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 import { HeroStats } from "./HeroStats";
 
 export const Hero = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { personalInfo } = getResume(locale);
 
   const stats = [
     { value: t.hero.stats.years, label: t.hero.stats.yearsLabel },
@@ -48,7 +49,7 @@ export const Hero = () => {
               {personalInfo.name}
             </h1>
             <h2 className="mb-6 text-2xl font-medium text-blue-500 md:text-3xl">
-              {personalInfo.title[locale]}
+              {personalInfo.title}
             </h2>
             <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-500 dark:text-slate-400">
               {t.hero.tagline}

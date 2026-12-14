@@ -1,12 +1,30 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { personalInfo } from "@/data/resume";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { PersonalInfoView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { Hero } from "./Hero";
 
-function renderWithLocale(locale: "en" | "pt-BR") {
+const { mockPersonalInfo } = vi.hoisted(() => {
+  const mockPersonalInfo = (locale: "en" | "pt-BR"): PersonalInfoView => ({
+    name: "Mock Person",
+    title: locale === "pt-BR" ? "Engenheiro de Testes" : "Test Engineer",
+    location: "Mock City",
+    email: "mock@example.com",
+    github: "https://github.com/mock-person",
+    linkedin: "https://linkedin.com/in/mock-person",
+    bio: "Mock bio",
+  });
+  return { mockPersonalInfo };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+}));
+
+function renderWithLocale(locale: Locale) {
   return render(
     <LocaleProvider locale={locale}>
       <Hero />
@@ -18,19 +36,19 @@ describe("Hero", () => {
   it("renders the developer name", () => {
     renderWithLocale("en");
 
-    expect(screen.getByText(personalInfo.name)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Mock Person" })).toBeInTheDocument();
   });
 
   it("renders the job title in English", () => {
     renderWithLocale("en");
 
-    expect(screen.getByText(personalInfo.title.en)).toBeInTheDocument();
+    expect(screen.getByText("Test Engineer")).toBeInTheDocument();
   });
 
   it("renders the job title in Portuguese", () => {
     renderWithLocale("pt-BR");
 
-    expect(screen.getByText(personalInfo.title["pt-BR"])).toBeInTheDocument();
+    expect(screen.getByText("Engenheiro de Testes")).toBeInTheDocument();
   });
 
   it("renders the tagline in English", () => {
@@ -73,7 +91,7 @@ describe("Hero", () => {
 
   it("renders the profile photo", () => {
     renderWithLocale("en");
-    const img = screen.getByRole("img", { name: personalInfo.name });
+    const img = screen.getByRole("img", { name: "Mock Person" });
     expect(img).toBeInTheDocument();
   });
 });
