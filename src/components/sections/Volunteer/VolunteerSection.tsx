@@ -2,13 +2,14 @@
 
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { volunteers } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { VolunteerCard } from "./VolunteerCard";
 
 export const VolunteerSection = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { volunteers } = getResume(locale);
   const { ref: headingRef, className: headingClass, style: headingStyle } =
     useScrollReveal({ delay: 0 });
   const { ref: subtitleRef, className: subtitleClass, style: subtitleStyle } =
@@ -34,12 +35,7 @@ export const VolunteerSection = () => {
 
         <div className="grid gap-6 md:grid-cols-2">
           {volunteers.map((entry, i) => (
-            <VolunteerCard
-              key={entry.id}
-              entry={entry}
-              index={i}
-              locale={locale}
-            />
+            <VolunteerCard key={entry.id} entry={entry} index={i} />
           ))}
         </div>
       </div>

@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import type { Education, PersonalInfo, Project, Skill } from "@/types";
+import type {
+  Education,
+  Experience,
+  PersonalInfo,
+  Project,
+  Skill,
+  Volunteer,
+} from "@/types";
 import { getResume } from "./getResume";
 import type { ResumeData } from "./getResume";
 
@@ -54,6 +61,48 @@ function resumeData(overrides: Partial<ResumeData> = {}): ResumeData {
     projects: [],
     resumePdfs: { en: "/cv-en.pdf", "pt-BR": "/cv-pt.pdf" },
     skills: [],
+    experiences: [],
+    volunteers: [],
+    ...overrides,
+  };
+}
+
+function experience(
+  overrides: Partial<Experience> & Pick<Experience, "id">,
+): Experience {
+  return {
+    company: `Company ${overrides.id}`,
+    role: { en: `Role ${overrides.id}`, "pt-BR": `Cargo ${overrides.id}` },
+    startDate: "2020-01",
+    endDate: "2022-06",
+    summary: {
+      en: `Summary ${overrides.id}`,
+      "pt-BR": `Resumo ${overrides.id}`,
+    },
+    highlights: [
+      { en: "First highlight", "pt-BR": "Primeiro destaque" },
+      { en: "Second highlight", "pt-BR": "Segundo destaque" },
+    ],
+    technologies: ["React", "Node.js"],
+    ...overrides,
+  };
+}
+
+function volunteer(
+  overrides: Partial<Volunteer> & Pick<Volunteer, "id">,
+): Volunteer {
+  return {
+    organization: {
+      en: `Org ${overrides.id}`,
+      "pt-BR": `Org ${overrides.id} PT`,
+    },
+    role: { en: `Helper ${overrides.id}`, "pt-BR": `Ajudante ${overrides.id}` },
+    startDate: "2018-01",
+    endDate: null,
+    description: {
+      en: `Volunteer ${overrides.id}`,
+      "pt-BR": `Voluntário ${overrides.id}`,
+    },
     ...overrides,
   };
 }
@@ -269,6 +318,124 @@ describe("getResume", () => {
       );
 
       expect(resume.education.map((e) => e.id)).toEqual(["b", "a"]);
+    });
+  });
+
+  describe("experiences", () => {
+    it("returns role, summary and highlights in English for en", () => {
+      const resume = getResume(
+        "en",
+        resumeData({ experiences: [experience({ id: "x" })] }),
+      );
+
+      expect(resume.experiences[0]).toMatchObject({
+        id: "x",
+        company: "Company x",
+        role: "Role x",
+        summary: "Summary x",
+        highlights: ["First highlight", "Second highlight"],
+        technologies: ["React", "Node.js"],
+      });
+    });
+
+    it("returns role, summary and highlights in Portuguese for pt-BR", () => {
+      const resume = getResume(
+        "pt-BR",
+        resumeData({ experiences: [experience({ id: "x" })] }),
+      );
+
+      expect(resume.experiences[0]).toMatchObject({
+        role: "Cargo x",
+        summary: "Resumo x",
+        highlights: ["Primeiro destaque", "Segundo destaque"],
+      });
+    });
+
+    it("gives an ended experience a period that is not ongoing", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          experiences: [
+            experience({ id: "old", startDate: "2019-03", endDate: "2021-08" }),
+          ],
+        }),
+      );
+
+      expect(resume.experiences[0].period).toEqual({
+        start: "2019-03",
+        end: "2021-08",
+        ongoing: false,
+      });
+    });
+
+    it("gives an experience with no end date an ongoing period", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          experiences: [
+            experience({ id: "now", startDate: "2025-12", endDate: null }),
+          ],
+        }),
+      );
+
+      expect(resume.experiences[0].period).toEqual({
+        start: "2025-12",
+        end: null,
+        ongoing: true,
+      });
+    });
+
+    it("keeps the original order of experiences", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          experiences: [experience({ id: "b" }), experience({ id: "a" })],
+        }),
+      );
+
+      expect(resume.experiences.map((e) => e.id)).toEqual(["b", "a"]);
+    });
+  });
+
+  describe("volunteer roles", () => {
+    it("returns organization, role and description in English for en", () => {
+      const resume = getResume(
+        "en",
+        resumeData({ volunteers: [volunteer({ id: "v" })] }),
+      );
+
+      expect(resume.volunteers).toEqual([
+        {
+          id: "v",
+          organization: "Org v",
+          role: "Helper v",
+          description: "Volunteer v",
+        },
+      ]);
+    });
+
+    it("returns organization, role and description in Portuguese for pt-BR", () => {
+      const resume = getResume(
+        "pt-BR",
+        resumeData({ volunteers: [volunteer({ id: "v" })] }),
+      );
+
+      expect(resume.volunteers[0]).toMatchObject({
+        organization: "Org v PT",
+        role: "Ajudante v",
+        description: "Voluntário v",
+      });
+    });
+
+    it("keeps the original order of volunteer roles", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          volunteers: [volunteer({ id: "2" }), volunteer({ id: "1" })],
+        }),
+      );
+
+      expect(resume.volunteers.map((v) => v.id)).toEqual(["2", "1"]);
     });
   });
 

@@ -1,23 +1,21 @@
 "use client";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import type { Experience, Locale } from "@/types";
+import type { ExperienceView } from "@/lib/getResume";
 
 interface ExperienceItemProps {
-  experience: Experience;
+  experience: ExperienceView;
   index: number;
-  locale: Locale;
   presentLabel: string;
 }
 
 export const ExperienceItem = ({
   experience,
   index,
-  locale,
   presentLabel,
 }: ExperienceItemProps) => {
   const { ref, className, style } = useScrollReveal({ delay: index * 100 });
-  const isCurrent = experience.endDate === null;
+  const isCurrent = experience.period.ongoing;
 
   return (
     <li
@@ -37,7 +35,8 @@ export const ExperienceItem = ({
           isCurrent ? "text-blue-500" : "text-gray-500 dark:text-slate-500"
         }`}
       >
-        {experience.startDate} – {experience.endDate ?? presentLabel}
+        {experience.period.start} –{" "}
+        {isCurrent ? presentLabel : experience.period.end}
       </p>
 
       <h3 className="font-semibold text-gray-900 dark:text-slate-100">
@@ -45,16 +44,16 @@ export const ExperienceItem = ({
       </h3>
 
       <p className="mb-2 text-sm font-medium text-gray-500 dark:text-slate-400">
-        {experience.role[locale]}
+        {experience.role}
       </p>
 
       <p className="mb-2 max-w-5xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
-        {experience.summary[locale]}
+        {experience.summary}
       </p>
 
       <ul className="mb-3 max-w-5xl list-disc space-y-1 pl-4 text-sm leading-relaxed text-gray-500 dark:text-slate-400">
         {experience.highlights.map((highlight) => (
-          <li key={highlight[locale]}>{highlight[locale]}</li>
+          <li key={highlight}>{highlight}</li>
         ))}
       </ul>
 

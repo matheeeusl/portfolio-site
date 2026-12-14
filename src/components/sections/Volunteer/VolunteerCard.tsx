@@ -1,15 +1,14 @@
 "use client";
 
 import { Card } from "@/components/ui/Card";
-import type { Volunteer, Locale } from "@/types";
+import type { VolunteerView } from "@/lib/getResume";
 
 interface VolunteerCardProps {
-  entry: Volunteer;
+  entry: VolunteerView;
   index: number;
-  locale: Locale;
 }
 
-export const VolunteerCard = ({ entry, index, locale }: VolunteerCardProps) => {
+export const VolunteerCard = ({ entry, index }: VolunteerCardProps) => {
   return (
     <Card
       as="article"
@@ -19,14 +18,14 @@ export const VolunteerCard = ({ entry, index, locale }: VolunteerCardProps) => {
     >
       <div className="mb-3">
         <h3 className="font-semibold text-gray-900 dark:text-slate-100">
-          {entry.organization[locale]}
+          {entry.organization}
         </h3>
         <p className="text-sm font-medium text-teal-600 dark:text-teal-400">
-          {entry.role[locale]}
+          {entry.role}
         </p>
       </div>
       <p className="text-sm leading-relaxed text-gray-500 dark:text-slate-400">
-        {entry.description[locale]}
+        {entry.description}
       </p>
     </Card>
   );

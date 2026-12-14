@@ -1,12 +1,44 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { experiences } from "@/data/resume";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { ExperienceView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { ExperienceSection } from "./ExperienceSection";
 
-function renderWithLocale(locale: "en" | "pt-BR") {
+const { mockExperiences } = vi.hoisted(() => {
+  const mockExperiences = (locale: "en" | "pt-BR"): ExperienceView[] => {
+    const pt = locale === "pt-BR";
+    return [
+      {
+        id: "exp-current",
+        company: "Now Inc",
+        role: pt ? "Engenheiro Atual" : "Current Engineer",
+        summary: pt ? "Trabalho atual." : "Current work.",
+        highlights: [],
+        technologies: ["React"],
+        period: { start: "2025-12", end: null, ongoing: true },
+      },
+      {
+        id: "exp-old",
+        company: "Then LLC",
+        role: pt ? "Engenheiro Antigo" : "Former Engineer",
+        summary: pt ? "Trabalho antigo." : "Past work.",
+        highlights: [],
+        technologies: ["Vue"],
+        period: { start: "2019-01", end: "2021-06", ongoing: false },
+      },
+    ];
+  };
+  return { mockExperiences };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ experiences: mockExperiences(locale) }),
+}));
+
+function renderWithLocale(locale: Locale) {
   return render(
     <LocaleProvider locale={locale}>
       <ExperienceSection />
@@ -28,20 +60,41 @@ describe("ExperienceSection", () => {
   });
 
   describe("timeline items", () => {
-    it("renders an item for each experience entry", () => {
+    it("renders one item per experience in the view, in order", () => {
       renderWithLocale("en");
-      for (const experience of experiences) {
-        expect(screen.getByTestId(`experience-${experience.id}`)).toBeInTheDocument();
-      }
+      const items = screen.getAllByTestId(/^experience-/);
+
+      expect(items.map((i) => i.dataset.testid)).toEqual([
+        "experience-exp-current",
+        "experience-exp-old",
+      ]);
     });
 
-    it("renders the present label in Portuguese for the current role", () => {
+    it("renders roles in Portuguese for pt-BR", () => {
       renderWithLocale("pt-BR");
-      const currentRole = experiences.find((e) => e.endDate === null);
-      if (currentRole) {
-        const item = screen.getByTestId(`experience-${currentRole.id}`);
-        expect(within(item).getByText(new RegExp(`\\b${ptBR.experience.present}\\b`, "i"))).toBeInTheDocument();
-      }
+      expect(screen.getByText("Engenheiro Atual")).toBeInTheDocument();
+      expect(screen.getByText("Engenheiro Antigo")).toBeInTheDocument();
+    });
+
+    it("shows the English Present label for the ongoing role", () => {
+      renderWithLocale("en");
+      const item = screen.getByTestId("experience-exp-current");
+      expect(item).toHaveTextContent(`2025-12 – ${en.experience.present}`);
+    });
+
+    it("shows the Portuguese Present label for the ongoing role", () => {
+      renderWithLocale("pt-BR");
+      const item = screen.getByTestId("experience-exp-current");
+      expect(item).toHaveTextContent(`2025-12 – ${ptBR.experience.present}`);
+    });
+
+    it("shows the end date, not Present, for an ended role", () => {
+      renderWithLocale("en");
+      const item = screen.getByTestId("experience-exp-old");
+      expect(item).toHaveTextContent("2019-01 – 2021-06");
+      expect(
+        within(item).queryByText(new RegExp(en.experience.present)),
+      ).not.toBeInTheDocument();
     });
   });
 });

@@ -1,12 +1,38 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { volunteers } from "@/data/resume";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { VolunteerView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { VolunteerSection } from "./VolunteerSection";
 
-function renderWithLocale(locale: "en" | "pt-BR") {
+const { mockVolunteers } = vi.hoisted(() => {
+  const mockVolunteers = (locale: "en" | "pt-BR"): VolunteerView[] => {
+    const pt = locale === "pt-BR";
+    return [
+      {
+        id: "vol-a",
+        organization: pt ? "Organização A" : "Org A",
+        role: pt ? "Professor" : "Teacher",
+        description: pt ? "Ensino." : "Teaching.",
+      },
+      {
+        id: "vol-b",
+        organization: pt ? "Organização B" : "Org B",
+        role: pt ? "Músico" : "Musician",
+        description: pt ? "Música." : "Music.",
+      },
+    ];
+  };
+  return { mockVolunteers };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ volunteers: mockVolunteers(locale) }),
+}));
+
+function renderWithLocale(locale: Locale) {
   return render(
     <LocaleProvider locale={locale}>
       <VolunteerSection />
@@ -38,11 +64,20 @@ describe("VolunteerSection", () => {
   });
 
   describe("volunteer cards", () => {
-    it("renders a card for each volunteer entry", () => {
+    it("renders one card per volunteer role in the view, in order", () => {
       renderWithLocale("en");
-      for (const entry of volunteers) {
-        expect(screen.getByTestId(`volunteer-${entry.id}`)).toBeInTheDocument();
-      }
+      const cards = screen.getAllByTestId(/^volunteer-/);
+
+      expect(cards.map((c) => c.dataset.testid)).toEqual([
+        "volunteer-vol-a",
+        "volunteer-vol-b",
+      ]);
+    });
+
+    it("renders volunteer roles in Portuguese for pt-BR", () => {
+      renderWithLocale("pt-BR");
+      expect(screen.getByText("Professor")).toBeInTheDocument();
+      expect(screen.getByText("Organização B")).toBeInTheDocument();
     });
   });
 
