@@ -3,10 +3,27 @@ import type { Locale } from "@/types";
 export const defaultLocale: Locale = "pt-BR";
 export const locales: Locale[] = ["en", "pt-BR"];
 
-export const localeLabels: Record<Locale, string> = {
-  en: "English",
-  "pt-BR": "Português",
+export interface LocaleInfo {
+  /** The language's name in that language, as shown in the switcher. */
+  label: string;
+  /** Path of the flag image under public/. */
+  flag: string;
+  /** Open Graph locale code, e.g. en_US. */
+  ogLocale: string;
+  /** The locale the language switcher goes to from this one. */
+  switchTo: Locale;
+}
+
+const localeFacts: Record<Locale, Omit<LocaleInfo, "switchTo">> = {
+  en: { label: "English", flag: "/flags/us.svg", ogLocale: "en_US" },
+  "pt-BR": { label: "Português", flag: "/flags/br.svg", ogLocale: "pt_BR" },
 };
+
+/** The facts about a locale. The switcher cycles through `locales` in order. */
+export function getLocaleInfo(locale: Locale): LocaleInfo {
+  const next = locales[(locales.indexOf(locale) + 1) % locales.length];
+  return { ...localeFacts[locale], switchTo: next };
+}
 
 export type LocaleResolution =
   | { kind: "locale"; locale: Locale }

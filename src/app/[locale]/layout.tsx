@@ -2,7 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { notFound } from "next/navigation";
-import { locales, resolveLocale } from "@/i18n/config";
+import {
+  defaultLocale,
+  getLocaleInfo,
+  locales,
+  resolveLocale,
+} from "@/i18n/config";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Analytics } from "@/components/Analytics";
@@ -41,9 +46,13 @@ export async function generateMetadata({
   const { locale } = resolved;
   const dict = getDictionary(locale);
   const url = `${siteUrl}/${locale}`;
-  const alternateLocale = locale === "en" ? "pt-BR" : "en";
-  const ogLocale = locale === "en" ? "en_US" : "pt_BR";
-  const alternateOgLocale = alternateLocale === "en" ? "en_US" : "pt_BR";
+  const languages = Object.fromEntries([
+    ...locales.map((l) => [l, `${siteUrl}/${l}`]),
+    ["x-default", `${siteUrl}/${defaultLocale}`],
+  ]);
+  const alternateOgLocales = locales
+    .filter((l) => l !== locale)
+    .map((l) => getLocaleInfo(l).ogLocale);
 
   return {
     title: dict.seo.title,
@@ -51,19 +60,15 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     alternates: {
       canonical: url,
-      languages: {
-        en: `${siteUrl}/en`,
-        "pt-BR": `${siteUrl}/pt-BR`,
-        "x-default": `${siteUrl}/pt-BR`,
-      },
+      languages,
     },
     openGraph: {
       type: "website",
       url,
       title: dict.seo.title,
       description: dict.seo.description,
-      locale: ogLocale,
-      alternateLocale: [alternateOgLocale],
+      locale: getLocaleInfo(locale).ogLocale,
+      alternateLocale: alternateOgLocales,
       siteName: "Matheus Laureano",
     },
     twitter: {
