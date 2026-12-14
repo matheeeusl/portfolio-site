@@ -38,6 +38,16 @@
     "showProjects": "Ver projetos",
     "hideProjects": "Ocultar projetos"
   },
+  "skills": {
+    "categories": {
+      "frontend": "Frontend & Fundamentos",
+      "backend": "Backend & Dados",
+      "state": "Gerenciamento de Estado",
+      "testing": "Testes",
+      "ecommerce": "E-commerce & Ferramentas de IA",
+      "devops": "DevOps & Liderança"
+    }
+  },
   "projects": {
     "viewCode": "Ver Código",
     "viewLive": "Ver Projeto",

@@ -1,9 +1,25 @@
-import { projects } from "@/data/resume";
-import type { Locale, Project } from "@/types";
+import { projects, skills } from "@/data/resume";
+import type { Locale, Project, Skill, SkillCategory } from "@/types";
 
 export interface ResumeData {
   projects: Project[];
+  skills: Skill[];
 }
+
+export interface SkillGroupView {
+  category: SkillCategory;
+  skills: string[];
+}
+
+/** The order skill groups are shown in, whatever the order in the data. */
+const SKILL_CATEGORY_ORDER: SkillCategory[] = [
+  "frontend",
+  "backend",
+  "state",
+  "testing",
+  "ecommerce",
+  "devops",
+];
 
 export interface ProjectView {
   id: string;
@@ -19,9 +35,19 @@ export interface ProjectView {
 
 export interface ResumeView {
   projects: ProjectView[];
+  skillGroups: SkillGroupView[];
 }
 
-const defaultData: ResumeData = { projects };
+const defaultData: ResumeData = { projects, skills };
+
+function toSkillGroups(skills: Skill[]): SkillGroupView[] {
+  return SKILL_CATEGORY_ORDER.map((category) => ({
+    category,
+    skills: skills
+      .filter((skill) => skill.category === category)
+      .map((skill) => skill.name),
+  })).filter((group) => group.skills.length > 0);
+}
 
 function toProjectView(project: Project, locale: Locale): ProjectView {
   return {
@@ -45,5 +71,6 @@ export function getResume(
     projects: data.projects
       .filter((project) => !project.hidden)
       .map((project) => toProjectView(project, locale)),
+    skillGroups: toSkillGroups(data.skills),
   };
 }

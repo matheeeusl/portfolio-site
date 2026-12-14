@@ -1,30 +1,31 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { skills } from "@/data/resume";
-import type { SkillCategory } from "@/types";
+import { render, screen, within } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { SkillGroupView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { SkillsSection } from "./SkillsSection";
 
-const CATEGORY_TITLES: Record<SkillCategory, string> = {
-  frontend: "Frontend & Core",
-  backend: "Backend & Data",
-  state: "State Management",
-  testing: "Testing",
-  ecommerce: "E-commerce & AI Tools",
-  devops: "DevOps & Leadership",
-};
+const { mockSkillGroups } = vi.hoisted(() => {
+  const mockSkillGroups: SkillGroupView[] = [
+    { category: "frontend", skills: ["Mock React", "Mock Vue"] },
+    { category: "testing", skills: ["Mock Vitest"] },
+  ];
+  return { mockSkillGroups };
+});
 
-function renderWithLocale(locale: "en" | "pt-BR") {
+vi.mock("@/lib/getResume", () => ({
+  getResume: () => ({ projects: [], skillGroups: mockSkillGroups }),
+}));
+
+function renderWithLocale(locale: Locale) {
   return render(
     <LocaleProvider locale={locale}>
       <SkillsSection />
     </LocaleProvider>,
   );
 }
-
-const categories = [...new Set(skills.map((s) => s.category))] as SkillCategory[];
 
 describe("SkillsSection", () => {
   describe("section title", () => {
@@ -40,35 +41,59 @@ describe("SkillsSection", () => {
   });
 
   describe("category groups", () => {
-    it("renders a group for each category with the correct title", () => {
+    it("renders one group per skill group in the view, in order", () => {
       renderWithLocale("en");
-      for (const category of categories) {
-        expect(
-          screen.getByRole("region", { name: CATEGORY_TITLES[category] }),
-        ).toBeInTheDocument();
-      }
+      const section = screen.getByRole("region", { name: en.sections.skills });
+      const groups = within(section).getAllByRole("region");
+
+      expect(groups.map((g) => g.getAttribute("aria-label"))).toEqual([
+        en.skills.categories.frontend,
+        en.skills.categories.testing,
+      ]);
     });
 
-    it("renders each skill inside its correct category group", () => {
+    it("shows English category titles in en", () => {
       renderWithLocale("en");
-      for (const category of categories) {
-        const group = screen.getByRole("region", { name: CATEGORY_TITLES[category] });
-        const categorySkills = skills.filter((s) => s.category === category);
-        for (const skill of categorySkills) {
-          expect(group).toHaveTextContent(skill.name);
-        }
-      }
+      expect(
+        screen.getByRole("heading", { name: en.skills.categories.frontend }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: en.skills.categories.testing }),
+      ).toBeInTheDocument();
     });
-  });
 
-  describe("skill items", () => {
-    it("renders all skill names", () => {
+    it("shows Portuguese category titles in pt-BR", () => {
+      renderWithLocale("pt-BR");
+      expect(
+        screen.getByRole("heading", { name: ptBR.skills.categories.frontend }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: ptBR.skills.categories.testing }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(en.skills.categories.testing),
+      ).not.toBeInTheDocument();
+    });
+
+    it("renders each skill inside its own group", () => {
       renderWithLocale("en");
-      for (const skill of skills) {
-        expect(
-          screen.getByTestId(`skill-${skill.name.trim().toLowerCase()}`),
-        ).toBeInTheDocument();
-      }
+      const frontend = screen.getByRole("region", {
+        name: en.skills.categories.frontend,
+      });
+      const testing = screen.getByRole("region", {
+        name: en.skills.categories.testing,
+      });
+
+      expect(
+        within(frontend)
+          .getAllByRole("listitem")
+          .map((li) => li.textContent),
+      ).toEqual(["Mock React", "Mock Vue"]);
+      expect(
+        within(testing)
+          .getAllByRole("listitem")
+          .map((li) => li.textContent),
+      ).toEqual(["Mock Vitest"]);
     });
   });
 });
