@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const navigation = vi.hoisted(() => ({ pathname: "/en" }));
@@ -133,5 +133,112 @@ describe("Analytics", () => {
     expect(sentBodies()).toEqual([
       { path: "/en", ref: "linkedin-post", referrer: "https://www.linkedin.com/" },
     ]);
+  });
+
+  describe("Clicks", () => {
+    function Page({ Analytics }: { Analytics: () => null }) {
+      return (
+        <>
+          <Analytics />
+          <a href="#projects" data-click-target="section:projects">
+            <span>Projects</span>
+          </a>
+          <button type="button">Theme</button>
+        </>
+      );
+    }
+
+    function clickBodies() {
+      return vi
+        .mocked(fetch)
+        .mock.calls.filter(([url]) => url === "/api/analytics/click")
+        .map(([, init]) => JSON.parse(String(init?.body)));
+    }
+
+    it("sends a click inside a marked element with its Click Target and the Visit id", async () => {
+      const Analytics = await loadAnalytics();
+      render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      fireEvent.click(screen.getByText("Projects"));
+
+      await vi.waitFor(() => expect(clickBodies()).toEqual([{ visitId: "visit-1", target: "section:projects" }]));
+      expect(fetch).toHaveBeenLastCalledWith(
+        "/api/analytics/click",
+        expect.objectContaining({ method: "POST", keepalive: true }),
+      );
+    });
+
+    it("sends nothing for an element that isn't marked", async () => {
+      const Analytics = await loadAnalytics();
+      render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      fireEvent.click(screen.getByText("Theme"));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      expect(clickBodies()).toEqual([]);
+    });
+
+    it("counts a middle-click (open in a new tab) but not a right-click", async () => {
+      const Analytics = await loadAnalytics();
+      render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      fireEvent(screen.getByText("Projects"), new MouseEvent("auxclick", { bubbles: true, button: 2 }));
+      fireEvent(screen.getByText("Projects"), new MouseEvent("auxclick", { bubbles: true, button: 1 }));
+
+      await vi.waitFor(() => expect(clickBodies()).toHaveLength(1));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      expect(clickBodies()).toHaveLength(1);
+    });
+
+    it("waits for the first Page View's Visit id before sending a quick click", async () => {
+      let answerFirst: (response: Response) => void = () => {};
+      vi.mocked(fetch).mockImplementationOnce(
+        () => new Promise<Response>((resolve) => (answerFirst = resolve)),
+      );
+      const Analytics = await loadAnalytics();
+      render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      fireEvent.click(screen.getByText("Projects"));
+      answerFirst(created("visit-1"));
+
+      await vi.waitFor(() => expect(clickBodies()).toEqual([{ visitId: "visit-1", target: "section:projects" }]));
+    });
+
+    it("sends no Click when there is no Visit (bot or cap)", async () => {
+      vi.mocked(fetch).mockImplementationOnce(async () => new Response(null, { status: 204 }));
+      const Analytics = await loadAnalytics();
+      render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      fireEvent.click(screen.getByText("Projects"));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      expect(clickBodies()).toEqual([]);
+    });
+
+    it("forgets a Visit id the server rejects on a Click, so the next view starts a new Visit", async () => {
+      const Analytics = await loadAnalytics();
+      const { rerender } = render(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+      vi.mocked(fetch).mockImplementationOnce(
+        async () => new Response(JSON.stringify({ error: "unknown-visit" }), { status: 400 }),
+      );
+      fireEvent.click(screen.getByText("Projects"));
+      await vi.waitFor(() => expect(clickBodies()).toHaveLength(1));
+
+      navigation.pathname = "/pt-BR";
+      rerender(<Page Analytics={Analytics} />);
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+      expect(sentBodies()[2]).toEqual({
+        path: "/pt-BR",
+        ref: "linkedin-post",
+        referrer: "https://www.linkedin.com/",
+      });
+    });
   });
 });
