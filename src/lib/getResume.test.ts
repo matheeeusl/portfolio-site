@@ -45,6 +45,7 @@ function educationEntry(
     degree: { en: `Degree ${overrides.id}`, "pt-BR": `Grau ${overrides.id}` },
     startYear: 2015,
     endYear: 2019,
+    location: "Test City",
     description: {
       en: `About ${overrides.id}`,
       "pt-BR": `Sobre ${overrides.id}`,
@@ -96,6 +97,8 @@ function volunteer(
       "pt-BR": `Org ${overrides.id} PT`,
     },
     role: { en: `Helper ${overrides.id}`, "pt-BR": `Ajudante ${overrides.id}` },
+    startDate: "2018-01",
+    endDate: null,
     description: {
       en: `Volunteer ${overrides.id}`,
       "pt-BR": `Voluntário ${overrides.id}`,
@@ -109,7 +112,7 @@ function data(projects: Project[], skills: Skill[] = []): ResumeData {
 }
 
 function skill(name: string, category: Skill["category"]): Skill {
-  return { name, category };
+  return { name, category, level: "advanced" };
 }
 
 describe("getResume", () => {

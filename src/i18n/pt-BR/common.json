@@ -34,7 +34,9 @@
     "present": "Em andamento"
   },
   "experience": {
-    "present": "Atual"
+    "present": "Atual",
+    "showProjects": "Ver projetos",
+    "hideProjects": "Ocultar projetos"
   },
   "skills": {
     "categories": {
@@ -65,7 +67,8 @@
   },
   "volunteer": {
     "title": "Além do Código",
-    "subtitle": "Atividades voluntárias e de comunidade que moldam quem sou fora do trabalho."
+    "subtitle": "Atividades voluntárias e de comunidade que moldam quem sou fora do trabalho.",
+    "present": "Atual"
   },
   "about": {
     "downloadResume": "Baixar Currículo"

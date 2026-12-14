@@ -34,7 +34,9 @@
     "present": "Present"
   },
   "experience": {
-    "present": "Present"
+    "present": "Present",
+    "showProjects": "Show projects",
+    "hideProjects": "Hide projects"
   },
   "skills": {
     "categories": {
@@ -65,7 +67,8 @@
   },
   "volunteer": {
     "title": "Beyond the Code",
-    "subtitle": "Volunteering & community activities that shape who I am outside of work."
+    "subtitle": "Volunteering & community activities that shape who I am outside of work.",
+    "present": "Present"
   },
   "about": {
     "downloadResume": "Download Resume"

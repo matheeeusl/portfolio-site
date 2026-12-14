@@ -1,3 +1,7 @@
+// Resume content. Some fields are not shown on the site yet but are kept on
+// purpose for future use (skill levels, per-job project lists, education
+// locations, volunteer dates). See the notes in src/types/resume.ts.
+// Only the Resume module (src/lib/getResume.ts) may import this file.
 import type {
   Locale,
   PersonalInfo,
@@ -78,6 +82,7 @@ export const experiences: Experience[] = [
       "Claude Code",
       "AI-Assisted Development",
     ],
+    projects: [],
   },
   {
     id: "exp-fullstacklabs",
@@ -136,6 +141,24 @@ export const experiences: Experience[] = [
       "Cline",
       "Claude Sonnet 4.6",
     ],
+    projects: [
+      {
+        name: "Lighthouse",
+        description: {
+          en: "Mortgage platform — refactored a 20+ question single-page form into a fluid multi-step flow with dynamic branching logic (e.g., military history hidden for non-veterans), measurably reducing form abandonment.",
+          "pt-BR":
+            "Plataforma de hipotecas — refatoração de formulário single-page com 20+ perguntas em fluxo multi-etapas com lógica de ramificação dinâmica (ex: histórico militar oculto para não-veteranos), reduzindo mensurável o abandono.",
+        },
+      },
+      {
+        name: "MGM Resorts",
+        description: {
+          en: "Entertainment & hospitality platform — ~1 year on Booking team, 2+ years on CART team. Implemented SVG seat map for real-time seat selection, built combined package features (show + accommodation), and engineered an agnostic cart architecture resolving Shadow DOM edge cases and mobile bugs.",
+          "pt-BR":
+            "Plataforma de entretenimento e hospitalidade — ~1 ano no time de Booking, 2+ anos no time de CART. Implementei mapa SVG interativo de assentos, construí features de pacotes combinados (show + acomodação) e implementei arquitetura agnóstica de carrinho resolvendo edge cases de Shadow DOM e bugs mobile.",
+        },
+      },
+    ],
   },
   {
     id: "exp-kyte",
@@ -172,6 +195,16 @@ export const experiences: Experience[] = [
       "Automated Testing",
       "LESS",
       "CSS",
+    ],
+    projects: [
+      {
+        name: "Kyte Platform",
+        description: {
+          en: "Web and mobile SaaS for 40k+ SMBs — contributed to Pro plan features and mobile app improvements.",
+          "pt-BR":
+            "SaaS web e mobile para 40k+ PMEs — contribuiu com funcionalidades do plano Pro e melhorias no app mobile.",
+        },
+      },
     ],
   },
   {
@@ -223,6 +256,32 @@ export const experiences: Experience[] = [
       "Magento",
       "OCC",
       "KnockoutJS",
+    ],
+    projects: [
+      {
+        name: "MiMercado (ABInBev Z-Tech)",
+        description: {
+          en: "B2B marketplace built with Vue.js / Vuestorefront for the Latin American market.",
+          "pt-BR":
+            "Marketplace B2B construído com Vue.js / Vuestorefront para o mercado latino-americano.",
+        },
+      },
+      {
+        name: "Zebra Technologies",
+        description: {
+          en: "B2B e-commerce portal on Oracle Commerce Cloud (OCC) — complex product catalog and ordering flows for a publicly recognized McFadyen client.",
+          "pt-BR":
+            "Portal B2B de e-commerce em Oracle Commerce Cloud (OCC) — catálogo de produtos complexo e fluxos de pedido para um cliente reconhecido publicamente pela McFadyen.",
+        },
+      },
+      {
+        name: "Other Clients",
+        description: {
+          en: "Indigo, Grupo Nazan, Gimba, Eletrozema, and Alpha — front-end implementations across Shopify, Magento, OCC, and KnockoutJS ecosystems.",
+          "pt-BR":
+            "Indigo, Grupo Nazan, Gimba, Eletrozema e Alpha — implementações front-end nos ecossistemas Shopify, Magento, OCC e KnockoutJS.",
+        },
+      },
     ],
   },
 ];
@@ -383,63 +442,64 @@ export const projects: Project[] = [
 
 export const skills: Skill[] = [
   // Frontend & Core
-  { name: "React", category: "frontend" },
-  { name: "Next.js", category: "frontend" },
-  { name: "TypeScript", category: "frontend" },
-  { name: "Functional Programming", category: "frontend" },
-  { name: "Vue.js", category: "frontend" },
-  { name: "Tailwind CSS", category: "frontend" },
-  { name: "Storybook", category: "frontend" },
-  { name: "knockoutjs", category: "frontend" },
-  { name: "JavaScript (ES6+)", category: "frontend" },
-  { name: "HTML5 / CSS3 / SASS", category: "frontend" },
-  { name: "React Native", category: "frontend" },
-  { name: "Vite", category: "frontend" },
-  { name: "Framer Motion", category: "frontend" },
-  { name: "shadcn/ui", category: "frontend" },
-  { name: "Recharts", category: "frontend" },
+  { name: "React", category: "frontend", level: "expert" },
+  { name: "Next.js", category: "frontend", level: "expert" },
+  { name: "TypeScript", category: "frontend", level: "expert" },
+  { name: "Functional Programming", category: "frontend", level: "advanced" },
+  { name: "Vue.js", category: "frontend", level: "advanced" },
+  { name: "Tailwind CSS", category: "frontend", level: "advanced" },
+  { name: "Storybook", category: "frontend", level: "advanced" },
+  { name: "knockoutjs", category: "frontend", level: "intermediate" },
+  { name: "JavaScript (ES6+)", category: "frontend", level: "expert" },
+  { name: "HTML5 / CSS3 / SASS", category: "frontend", level: "expert" },
+  { name: "React Native", category: "frontend", level: "advanced" },
+  { name: "Vite", category: "frontend", level: "advanced" },
+  { name: "Framer Motion", category: "frontend", level: "intermediate" },
+  { name: "shadcn/ui", category: "frontend", level: "advanced" },
+  { name: "Recharts", category: "frontend", level: "intermediate" },
 
   // Backend & Data
-  { name: "Node.js", category: "backend" },
-  { name: "PostgreSQL", category: "backend" },
-  { name: "Prisma", category: "backend" },
-  { name: "Supabase", category: "backend" },
-  { name: "REST APIs", category: "backend" },
-  { name: "GraphQL", category: "backend" },
-  { name: "Microservices", category: "backend" },
-  { name: "Python", category: "backend" },
-  { name: "Machine Learning", category: "backend" },
+  { name: "Node.js", category: "backend", level: "advanced" },
+  { name: "PostgreSQL", category: "backend", level: "intermediate" },
+  { name: "Prisma", category: "backend", level: "intermediate" },
+  { name: "Supabase", category: "backend", level: "intermediate" },
+  { name: "REST APIs", category: "backend", level: "advanced" },
+  { name: "GraphQL", category: "backend", level: "intermediate" },
+  { name: "Microservices", category: "backend", level: "intermediate" },
+  { name: "Python", category: "backend", level: "intermediate" },
+  { name: "Machine Learning", category: "backend", level: "beginner" },
 
   // State Management
-  { name: "Redux Toolkit", category: "state" },
-  { name: "RTK Query", category: "state" },
-  { name: "React Query", category: "state" },
-  { name: "Zustand", category: "state" },
-  { name: "React Hook Form", category: "state" },
-  { name: "Zod", category: "state" },
+  { name: "Redux Toolkit", category: "state", level: "advanced" },
+  { name: "RTK Query", category: "state", level: "advanced" },
+  { name: "React Query", category: "state", level: "intermediate" },
+  { name: "Zustand", category: "state", level: "intermediate" },
+  { name: "React Hook Form", category: "state", level: "advanced" },
+  { name: "Zod", category: "state", level: "advanced" },
 
   // Testing
-  { name: "Jest", category: "testing" },
-  { name: "React Testing Library", category: "testing" },
-  { name: "Vitest", category: "testing" },
-  { name: "Playwright", category: "testing" },
+  { name: "Jest", category: "testing", level: "advanced" },
+  { name: "React Testing Library", category: "testing", level: "advanced" },
+  { name: "Vitest", category: "testing", level: "advanced" },
+  { name: "Playwright", category: "testing", level: "intermediate" },
 
   // E-commerce & AI Tools
-  { name: "Oracle Commerce Cloud", category: "ecommerce" },
-  { name: "Shopify (Liquid)", category: "ecommerce" },
-  { name: "Magento", category: "ecommerce" },
-  { name: "Vuestorefront", category: "ecommerce" },
+  { name: "Oracle Commerce Cloud", category: "ecommerce", level: "advanced" },
+  { name: "Shopify (Liquid)", category: "ecommerce", level: "advanced" },
+  { name: "Magento", category: "ecommerce", level: "intermediate" },
+  { name: "Vuestorefront", category: "ecommerce", level: "advanced" },
   {
     name: "AI-Assisted Development",
     category: "ecommerce",
+    level: "advanced",
   },
-  { name: "Cline", category: "ecommerce" },
+  { name: "Cline", category: "ecommerce", level: "intermediate" },
 
   // DevOps & Leadership
-  { name: "Docker", category: "devops" },
-  { name: "Git", category: "devops" },
-  { name: "Mentoring", category: "devops" },
-  { name: "Agile (Scrum/Kanban)", category: "devops" },
+  { name: "Docker", category: "devops", level: "intermediate" },
+  { name: "Git", category: "devops", level: "advanced" },
+  { name: "Mentoring", category: "devops", level: "advanced" },
+  { name: "Agile (Scrum/Kanban)", category: "devops", level: "advanced" },
 ];
 
 export const volunteers: Volunteer[] = [
@@ -450,6 +510,8 @@ export const volunteers: Volunteer[] = [
       en: "Trumpet Teacher",
       "pt-BR": "Professor de Trompete",
     },
+    startDate: "2023-01",
+    endDate: null,
     description: {
       en: "Teach and mentor students of different skill levels, developing communication, patience, and leadership skills, while sharing my passion for music in a community I deeply care about.",
       "pt-BR":
@@ -463,6 +525,8 @@ export const volunteers: Volunteer[] = [
       en: "Orchestra Musician",
       "pt-BR": "Músico de Orquestra",
     },
+    startDate: "2018-01",
+    endDate: null,
     description: {
       en: "Perform in a collaborative orchestra environment, requiring teamwork, discipline, and consistency during live events, while contributing to meaningful moments through music in my community.",
       "pt-BR":
@@ -479,6 +543,8 @@ export const volunteers: Volunteer[] = [
       en: "Dedicated Practitioner",
       "pt-BR": "Praticante Dedicado",
     },
+    startDate: "2022-01",
+    endDate: null,
     description: {
       en: "Strengthening discipline and resilience through consistent training at the world-renowned Chute Boxe academy. A hobby that demands focus, regularity, and mastering fundamentals under pressure—high-performance principles I apply daily in software engineering to ensure consistent, high-quality delivery.",
       "pt-BR":
@@ -495,6 +561,8 @@ export const volunteers: Volunteer[] = [
       en: "Player & Worldbuilder",
       "pt-BR": "Jogador e Construtor de Mundos",
     },
+    startDate: "2012-01",
+    endDate: null,
     description: {
       en: "Collaborate in storytelling and worldbuilding, strengthening creativity, problem-solving, and real-time decision-making, while engaging in a hobby I genuinely enjoy and value.",
       "pt-BR":
@@ -516,6 +584,7 @@ export const education: Education[] = [
     },
     startYear: 2026,
     endYear: null,
+    location: "Florianópolis, Brazil",
     description: {
       en: "12-month program focused on practical AI engineering skills for experienced developers, covering LLM fundamentals, generative AI APIs and prompt engineering, autonomous agent development, AI-integrated systems architecture, data processing and model fine-tuning, and AI security and governance, taught by Google Developer Experts and industry practitioners.",
       "pt-BR":
@@ -534,6 +603,7 @@ export const education: Education[] = [
     },
     startYear: 2015,
     endYear: 2022,
+    location: "Florianópolis, Brazil",
     description: {
       en: "Solid foundation in computer science fundamentals, algorithms, and software engineering at one of Brazil's leading technical universities. Undergraduate thesis on AI applied to music: compared machine learning models trained on small datasets with traditional tuners for musical note detection, using Python and audio processing.",
       "pt-BR":
@@ -549,6 +619,7 @@ export const education: Education[] = [
     },
     startYear: 2012,
     endYear: 2014,
+    location: "Tubarão, Brazil",
     description: {
       en: "Early technical foundation focused on web development, programming logic, and digital design.",
       "pt-BR":
