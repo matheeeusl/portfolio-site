@@ -15,11 +15,6 @@ export interface PersonalInfo {
   bio: LocalizedString;
 }
 
-export interface ExperienceProject {
-  name: string;
-  description: LocalizedString;
-}
-
 export interface Experience {
   id: string;
   company: string;
@@ -29,7 +24,6 @@ export interface Experience {
   summary: LocalizedString;
   highlights: LocalizedString[];
   technologies: string[];
-  projects?: ExperienceProject[];
 }
 
 export interface Project {
@@ -48,7 +42,6 @@ export interface Project {
 export interface Skill {
   name: string;
   category: SkillCategory;
-  level: SkillLevel;
 }
 
 export interface Education {
@@ -57,7 +50,6 @@ export interface Education {
   degree: LocalizedString;
   startYear: number;
   endYear: number | null;
-  location: string;
   description: LocalizedString;
 }
 
@@ -65,8 +57,6 @@ export interface Volunteer {
   id: string;
   organization: LocalizedString;
   role: LocalizedString;
-  startDate: string;
-  endDate: string | null;
   description: LocalizedString;
 }
 
@@ -77,5 +67,3 @@ export type SkillCategory =
   | "testing"
   | "ecommerce"
   | "devops";
-
-export type SkillLevel = "beginner" | "intermediate" | "advanced" | "expert";
