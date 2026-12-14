@@ -1,7 +1,25 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { personalInfo } from "@/data/resume";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { PersonalInfoView } from "@/lib/getResume";
 import { Footer } from "./Footer";
+
+const { mockPersonalInfo } = vi.hoisted(() => {
+  const mockPersonalInfo = (locale: "en" | "pt-BR"): PersonalInfoView => ({
+    name: "Mock Person",
+    title: locale === "pt-BR" ? "Engenheiro de Testes" : "Test Engineer",
+    location: "Mock City",
+    email: "mock@example.com",
+    github: "https://github.com/mock-person",
+    linkedin: "https://linkedin.com/in/mock-person",
+    bio: "Mock bio",
+  });
+  return { mockPersonalInfo };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+}));
 
 describe("Footer", () => {
   describe("social links", () => {
@@ -18,7 +36,7 @@ describe("Footer", () => {
 
       expect(screen.getByRole("link", { name: /github/i })).toHaveAttribute(
         "href",
-        personalInfo.github,
+        "https://github.com/mock-person",
       );
     });
 
@@ -35,7 +53,7 @@ describe("Footer", () => {
 
       expect(screen.getByRole("link", { name: /linkedin/i })).toHaveAttribute(
         "href",
-        personalInfo.linkedin,
+        "https://linkedin.com/in/mock-person",
       );
     });
 
@@ -48,13 +66,22 @@ describe("Footer", () => {
         expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
       }
     });
+
+    it("Email link uses the email from the resume view", () => {
+      render(<Footer />);
+
+      expect(screen.getByRole("link", { name: /email/i })).toHaveAttribute(
+        "href",
+        "mailto:mock@example.com",
+      );
+    });
   });
 
   describe("copyright", () => {
     it("renders the developer name in the copyright", () => {
       render(<Footer />);
 
-      expect(screen.getByText(new RegExp(personalInfo.name))).toBeInTheDocument();
+      expect(screen.getByText(/Mock Person/)).toBeInTheDocument();
     });
 
     it("renders the current year in the copyright", () => {
