@@ -2,8 +2,9 @@
 
 import { createContext, useContext } from "react";
 import type { Locale } from "@/types";
+import { defaultLocale } from "@/i18n/config";
 
-const LocaleContext = createContext<Locale>("pt-BR");
+const LocaleContext = createContext<Locale>(defaultLocale);
 
 interface LocaleProviderProps {
   locale: Locale;
