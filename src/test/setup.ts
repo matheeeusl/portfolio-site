@@ -8,12 +8,15 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/en",
 }));
 
-// jsdom doesn't implement IntersectionObserver — provide a no-op stub
-Object.defineProperty(window, "IntersectionObserver", {
-  writable: true,
-  configurable: true,
-  value: class {
-    observe() {}
-    disconnect() {}
-  },
-});
+// jsdom doesn't implement IntersectionObserver — provide a no-op stub.
+// Skipped in files that opt into the node environment (route handlers).
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "IntersectionObserver", {
+    writable: true,
+    configurable: true,
+    value: class {
+      observe() {}
+      disconnect() {}
+    },
+  });
+}

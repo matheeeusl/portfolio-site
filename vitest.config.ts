@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     setupFiles: "./src/test/setup.ts",
     include: ["src/**/*.test.{ts,tsx}"],
+    // Integration tests need Postgres: pnpm test:integration.
+    exclude: ["src/**/*.integration.test.ts", "node_modules/**"],
   },
   resolve: {
     alias: {
