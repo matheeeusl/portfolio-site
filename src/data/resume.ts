@@ -19,6 +19,7 @@ export const personalInfo: PersonalInfo = {
     "pt-BR": "Engenheiro Full-Stack",
   },
   location: "Florianópolis, SC - Brazil",
+  address: { locality: "Florianópolis", region: "SC", country: "BR" },
   email: "matheuslaureanol1@gmail.com",
   github: "https://github.com/matheeeusl",
   linkedin: "https://www.linkedin.com/in/laureano-dev/",

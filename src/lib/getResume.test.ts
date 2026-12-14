@@ -28,6 +28,7 @@ const personalInfo: PersonalInfo = {
   name: "Test Person",
   title: { en: "Engineer", "pt-BR": "Engenheiro" },
   location: "Test City",
+  address: { locality: "Test City", region: "TS", country: "XX" },
   email: "test@example.com",
   github: "https://github.com/test",
   linkedin: "https://linkedin.com/in/test",
@@ -235,6 +236,19 @@ describe("getResume", () => {
         linkedin: "https://linkedin.com/in/test",
       });
     });
+
+    it.each(["en", "pt-BR"] as const)(
+      "passes through the structured address for %s",
+      (locale) => {
+        const { personalInfo: info } = getResume(locale, resumeData());
+
+        expect(info.address).toEqual({
+          locality: "Test City",
+          region: "TS",
+          country: "XX",
+        });
+      },
+    );
   });
 
   describe("resume PDF", () => {

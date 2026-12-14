@@ -24,6 +24,7 @@ const { mockResume } = vi.hoisted(() => {
         name: "Mock Person",
         title: pt ? "Engenheiro de Testes" : "Test Engineer",
         location: "Mock City",
+        address: { locality: "Mock City", region: "MC", country: "XX" },
         email: "mock@example.com",
         github: "https://github.com/mock-person",
         linkedin: "https://linkedin.com/in/mock-person",
