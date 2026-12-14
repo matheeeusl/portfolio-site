@@ -8,9 +8,8 @@ import { ProjectsSection } from "@/components/sections/Projects/ProjectsSection"
 import { SkillsSection } from "@/components/sections/Skills/SkillsSection";
 import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSection";
 import { getResume } from "@/lib/getResume";
+import { siteUrl } from "@/lib/site";
 import { resolveLocale } from "@/i18n/config";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlaureano.com.br";
 
 export default async function Home({
   params,
