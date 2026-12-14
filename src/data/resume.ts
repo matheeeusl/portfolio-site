@@ -1,3 +1,7 @@
+// Resume content. Some fields are not shown on the site yet but are kept on
+// purpose for future use (skill levels, per-job project lists, education
+// locations, volunteer dates). See the notes in src/types/resume.ts.
+// Only the Resume module (src/lib/getResume.ts) may import this file.
 import type {
   Locale,
   PersonalInfo,

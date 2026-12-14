@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { personalInfo } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ContactDropdown } from "./ContactDropdown";
 import { MobileNav } from "./MobileNav";
@@ -21,6 +21,7 @@ const NAV_LINKS = [
 export const Header = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { personalInfo } = getResume(locale);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
 

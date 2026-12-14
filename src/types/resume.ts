@@ -15,6 +15,10 @@ export interface PersonalInfo {
   bio: LocalizedString;
 }
 
+/**
+ * A project done within a job.
+ * Not shown on the site yet. Kept on purpose for future use: do not remove as unused.
+ */
 export interface ExperienceProject {
   name: string;
   description: LocalizedString;
@@ -29,6 +33,7 @@ export interface Experience {
   summary: LocalizedString;
   highlights: LocalizedString[];
   technologies: string[];
+  /** Projects done within this job. Not shown on the site yet. Kept on purpose for future use: do not remove as unused. */
   projects?: ExperienceProject[];
 }
 
@@ -48,6 +53,7 @@ export interface Project {
 export interface Skill {
   name: string;
   category: SkillCategory;
+  /** Not shown on the site yet. Kept on purpose for future use: do not remove as unused. */
   level: SkillLevel;
 }
 
@@ -57,6 +63,7 @@ export interface Education {
   degree: LocalizedString;
   startYear: number;
   endYear: number | null;
+  /** Not shown on the site yet. Kept on purpose for future use: do not remove as unused. */
   location: string;
   description: LocalizedString;
 }
@@ -65,7 +72,9 @@ export interface Volunteer {
   id: string;
   organization: LocalizedString;
   role: LocalizedString;
+  /** Not shown on the site yet. Kept on purpose for future use: do not remove as unused. */
   startDate: string;
+  /** No end date means the role is ongoing. Not shown on the site yet. Kept on purpose for future use: do not remove as unused. */
   endDate: string | null;
   description: LocalizedString;
 }

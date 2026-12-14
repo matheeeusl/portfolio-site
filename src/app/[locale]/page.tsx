@@ -7,7 +7,7 @@ import { ExperienceSection } from "@/components/sections/Experience/ExperienceSe
 import { ProjectsSection } from "@/components/sections/Projects/ProjectsSection";
 import { SkillsSection } from "@/components/sections/Skills/SkillsSection";
 import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSection";
-import { personalInfo } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlaureano.com.br";
 
@@ -17,12 +17,13 @@ export default async function Home({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
+  const { personalInfo } = getResume(locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: personalInfo.name,
-    jobTitle: personalInfo.title[locale],
+    jobTitle: personalInfo.title,
     url: siteUrl,
     email: personalInfo.email,
     sameAs: [personalInfo.github, personalInfo.linkedin],

@@ -1,9 +1,27 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { PersonalInfoView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { Header } from "./Header";
+
+const { mockPersonalInfo } = vi.hoisted(() => {
+  const mockPersonalInfo: PersonalInfoView = {
+    name: "Mock Person",
+    title: "Mock Title",
+    location: "Mock City",
+    email: "mock@example.com",
+    github: "https://github.com/mock-person",
+    linkedin: "https://linkedin.com/in/mock-person",
+    bio: "Mock bio",
+  };
+  return { mockPersonalInfo };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: () => ({ personalInfo: mockPersonalInfo }),
+}));
 
 function renderWithLocale(locale: "en" | "pt-BR") {
   return render(
@@ -14,6 +32,26 @@ function renderWithLocale(locale: "en" | "pt-BR") {
 }
 
 describe("Header", () => {
+  describe("contact links", () => {
+    it("uses the contact details from the resume view", () => {
+      renderWithLocale("en");
+      fireEvent.click(screen.getByTestId("contact-btn"));
+
+      expect(screen.getByTestId("contact-dropdown-email")).toHaveAttribute(
+        "href",
+        "mailto:mock@example.com",
+      );
+      expect(screen.getByTestId("contact-dropdown-github")).toHaveAttribute(
+        "href",
+        "https://github.com/mock-person",
+      );
+      expect(screen.getByTestId("contact-dropdown-linkedin")).toHaveAttribute(
+        "href",
+        "https://linkedin.com/in/mock-person",
+      );
+    });
+  });
+
   describe("nav links", () => {
     it("renders all nav links in English", () => {
       renderWithLocale("en");
