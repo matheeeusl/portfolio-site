@@ -38,6 +38,16 @@
     "showProjects": "Show projects",
     "hideProjects": "Hide projects"
   },
+  "skills": {
+    "categories": {
+      "frontend": "Frontend & Core",
+      "backend": "Backend & Data",
+      "state": "State Management",
+      "testing": "Testing",
+      "ecommerce": "E-commerce & AI Tools",
+      "devops": "DevOps & Leadership"
+    }
+  },
   "projects": {
     "viewCode": "View Code",
     "viewLive": "View Live",

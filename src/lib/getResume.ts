@@ -1,11 +1,25 @@
-import { education, personalInfo, projects, resumePdfs } from "@/data/resume";
-import type { Education, Locale, PersonalInfo, Project } from "@/types";
+import {
+  education,
+  personalInfo,
+  projects,
+  resumePdfs,
+  skills,
+} from "@/data/resume";
+import type {
+  Education,
+  Locale,
+  PersonalInfo,
+  Project,
+  Skill,
+  SkillCategory,
+} from "@/types";
 
 export interface ResumeData {
   personalInfo: PersonalInfo;
   education: Education[];
   projects: Project[];
   resumePdfs: Record<Locale, string>;
+  skills: Skill[];
 }
 
 /** A start and optional end. An entry with no end is ongoing. */
@@ -45,11 +59,27 @@ export interface ProjectView {
   wip: boolean;
 }
 
+export interface SkillGroupView {
+  category: SkillCategory;
+  skills: string[];
+}
+
+/** The order skill groups are shown in, whatever the order in the data. */
+const SKILL_CATEGORY_ORDER: SkillCategory[] = [
+  "frontend",
+  "backend",
+  "state",
+  "testing",
+  "ecommerce",
+  "devops",
+];
+
 export interface ResumeView {
   personalInfo: PersonalInfoView;
   resumeHref: string;
   education: EducationView[];
   projects: ProjectView[];
+  skillGroups: SkillGroupView[];
 }
 
 const defaultData: ResumeData = {
@@ -57,7 +87,17 @@ const defaultData: ResumeData = {
   education,
   projects,
   resumePdfs,
+  skills,
 };
+
+function toSkillGroups(skills: Skill[]): SkillGroupView[] {
+  return SKILL_CATEGORY_ORDER.map((category) => ({
+    category,
+    skills: skills
+      .filter((skill) => skill.category === category)
+      .map((skill) => skill.name),
+  })).filter((group) => group.skills.length > 0);
+}
 
 function toPeriod(start: string | number, end: string | number | null): Period {
   return {
@@ -117,5 +157,6 @@ export function getResume(
     projects: data.projects
       .filter((project) => !project.hidden)
       .map((project) => toProjectView(project, locale)),
+    skillGroups: toSkillGroups(data.skills),
   };
 }

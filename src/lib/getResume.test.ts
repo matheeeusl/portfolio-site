@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { Education, PersonalInfo, Project } from "@/types";
+import type { Education, PersonalInfo, Project, Skill } from "@/types";
 import { getResume } from "./getResume";
 import type { ResumeData } from "./getResume";
 
@@ -53,12 +53,17 @@ function resumeData(overrides: Partial<ResumeData> = {}): ResumeData {
     education: [],
     projects: [],
     resumePdfs: { en: "/cv-en.pdf", "pt-BR": "/cv-pt.pdf" },
+    skills: [],
     ...overrides,
   };
 }
 
-function data(projects: Project[]): ResumeData {
-  return resumeData({ projects });
+function data(projects: Project[], skills: Skill[] = []): ResumeData {
+  return resumeData({ projects, skills });
+}
+
+function skill(name: string, category: Skill["category"]): Skill {
+  return { name, category, level: "advanced" };
 }
 
 describe("getResume", () => {
@@ -264,6 +269,69 @@ describe("getResume", () => {
       );
 
       expect(resume.education.map((e) => e.id)).toEqual(["b", "a"]);
+    });
+  });
+
+  describe("skill groups", () => {
+    it("groups skills by category, keeping their order within a group", () => {
+      const resume = getResume(
+        "en",
+        data(
+          [],
+          [
+            skill("React", "frontend"),
+            skill("Node.js", "backend"),
+            skill("Vue", "frontend"),
+          ],
+        ),
+      );
+
+      expect(resume.skillGroups).toEqual([
+        { category: "frontend", skills: ["React", "Vue"] },
+        { category: "backend", skills: ["Node.js"] },
+      ]);
+    });
+
+    it("orders groups by the fixed category order, not by data order", () => {
+      const resume = getResume(
+        "en",
+        data(
+          [],
+          [
+            skill("Docker", "devops"),
+            skill("Vitest", "testing"),
+            skill("Redux", "state"),
+            skill("Shopify", "ecommerce"),
+            skill("Node.js", "backend"),
+            skill("React", "frontend"),
+          ],
+        ),
+      );
+
+      expect(resume.skillGroups.map((g) => g.category)).toEqual([
+        "frontend",
+        "backend",
+        "state",
+        "testing",
+        "ecommerce",
+        "devops",
+      ]);
+    });
+
+    it("leaves out categories with no skills", () => {
+      const resume = getResume(
+        "en",
+        data([], [skill("Vitest", "testing"), skill("React", "frontend")]),
+      );
+
+      expect(resume.skillGroups.map((g) => g.category)).toEqual([
+        "frontend",
+        "testing",
+      ]);
+    });
+
+    it("returns no groups when there are no skills", () => {
+      expect(getResume("en", data([])).skillGroups).toEqual([]);
     });
   });
 
