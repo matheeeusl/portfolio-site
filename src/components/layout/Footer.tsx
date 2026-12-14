@@ -2,6 +2,7 @@
 
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getResume } from "@/lib/getResume";
+import { clickTarget } from "@/lib/analytics/clickTarget";
 
 export const Footer = () => {
   const { personalInfo } = getResume(useLocale());
@@ -13,6 +14,7 @@ export const Footer = () => {
         <div className="flex gap-6">
           <a
             href={personalInfo.github}
+            data-click-target={clickTarget.contact("github")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -22,6 +24,7 @@ export const Footer = () => {
           </a>
           <a
             href={personalInfo.linkedin}
+            data-click-target={clickTarget.contact("linkedin")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -31,6 +34,7 @@ export const Footer = () => {
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
+            data-click-target={clickTarget.contact("email")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Email"

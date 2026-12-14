@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { clickTarget } from "@/lib/analytics/clickTarget";
 
 export const Logo = () => (
-  <a href="#hero" aria-label="ML">
+  <a href="#hero" aria-label="ML" data-click-target={clickTarget.section("hero")}>
     <Image
       src="/logo.svg"
       alt="ML"
