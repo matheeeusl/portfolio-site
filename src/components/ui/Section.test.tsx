@@ -68,4 +68,26 @@ describe("Section", () => {
       "two",
     );
   });
+
+  it("shows the subtitle inside the region when one is given", () => {
+    render(
+      <Section id="volunteer" title="Beyond the Code" subtitle="Giving back">
+        content
+      </Section>,
+    );
+
+    const region = screen.getByRole("region", { name: "Beyond the Code" });
+    expect(within(region).getByText("Giving back")).toBeInTheDocument();
+  });
+
+  it("shows no subtitle paragraph when none is given", () => {
+    render(
+      <Section id="skills" title="Skills">
+        <span>content</span>
+      </Section>,
+    );
+
+    const region = screen.getByRole("region", { name: "Skills" });
+    expect(region.querySelector("p")).toBeNull();
+  });
 });
