@@ -1,18 +1,19 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { canonicalLocalePath } from "@/i18n/canonicalLocalePath";
+import { localeRedirect } from "@/i18n/localeRedirect";
 
-// Wrong-case locales (/pt-br, /EN) get a permanent redirect to the canonical
-// spelling, keeping the rest of the path and the query string. This has to run
-// here: the [locale] segment sets dynamicParams = false, so those paths 404
-// before any layout or page could redirect them.
+// Locale redirects, keeping the query string:
+// - `/` → the default locale (307);
+// - wrong-case locales (/pt-br, /EN) → the canonical spelling (308). This has
+//   to run here: the [locale] segment sets dynamicParams = false, so those
+//   paths 404 before any layout or page could redirect them.
 export function proxy(request: NextRequest) {
-  const pathname = canonicalLocalePath(request.nextUrl.pathname);
-  if (pathname === null) return NextResponse.next();
+  const redirect = localeRedirect(request.nextUrl.pathname);
+  if (redirect === null) return NextResponse.next();
 
   const url = request.nextUrl.clone();
-  url.pathname = pathname;
-  return NextResponse.redirect(url, 308);
+  url.pathname = redirect.pathname;
+  return NextResponse.redirect(url, redirect.status);
 }
 
 export const config = {
