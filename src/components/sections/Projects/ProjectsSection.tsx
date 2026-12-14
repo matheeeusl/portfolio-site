@@ -4,21 +4,77 @@ import { useState } from "react";
 import Image from "next/image";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { projects } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
+import type { ProjectView } from "@/lib/getResume";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Card } from "@/components/ui/Card";
-import type { Project, Locale } from "@/types";
 
 type Dictionary = ReturnType<typeof getDictionary>;
 
+function WipBadge({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full bg-yellow-400/15 px-2 py-0.5 text-xs font-semibold text-yellow-500 dark:text-yellow-400">
+      {label}
+    </span>
+  );
+}
+
+function ProjectImage({
+  project,
+  sizes,
+  imageClassName,
+  fallbackTestId,
+}: {
+  project: ProjectView;
+  sizes: string;
+  imageClassName: string;
+  fallbackTestId?: string;
+}) {
+  if (project.imageUrl) {
+    return (
+      <Image
+        src={project.imageUrl}
+        alt={project.title}
+        fill
+        sizes={sizes}
+        className={imageClassName}
+      />
+    );
+  }
+
+  return (
+    <div
+      data-testid={fallbackTestId}
+      className="flex h-full w-full items-center justify-center bg-linear-to-br from-blue-500/20 to-slate-700/40"
+    >
+      <span className="text-4xl font-bold text-blue-400/40 select-none">
+        {project.title.slice(0, 2).toUpperCase()}
+      </span>
+    </div>
+  );
+}
+
+function TechTags({ technologies }: { technologies: string[] }) {
+  return (
+    <ul className="my-4 flex flex-wrap gap-2">
+      {technologies.map((tech) => (
+        <li
+          key={tech}
+          className="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-500 dark:text-blue-400"
+        >
+          {tech}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ProjectModal({
   project,
-  locale,
   t,
   onClose,
 }: {
-  project: Project;
-  locale: Locale;
+  project: ProjectView;
   t: Dictionary;
   onClose: () => void;
 }) {
@@ -41,11 +97,7 @@ function ProjectModal({
             className="flex flex-wrap items-center gap-2 text-lg font-semibold text-gray-900 dark:text-slate-100"
           >
             {project.title}
-            {project.wip && (
-              <span className="inline-flex items-center rounded-full bg-yellow-400/15 px-2 py-0.5 text-xs font-semibold text-yellow-500 dark:text-yellow-400">
-                {t.projects.wip}
-              </span>
-            )}
+            {project.wip && <WipBadge label={t.projects.wip} />}
           </h3>
           <button
             onClick={onClose}
@@ -68,25 +120,15 @@ function ProjectModal({
         </div>
 
         <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl">
-          {project.imageUrl ? (
-            <Image
-              src={project.imageUrl}
-              alt={project.title}
-              fill
-              sizes="512px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-blue-500/20 to-slate-700/40">
-              <span className="text-4xl font-bold text-blue-400/40 select-none">
-                {project.title.slice(0, 2).toUpperCase()}
-              </span>
-            </div>
-          )}
+          <ProjectImage
+            project={project}
+            sizes="512px"
+            imageClassName="object-cover"
+          />
         </div>
 
         <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          {project.description[locale]}
+          {project.description}
         </p>
       </div>
     </div>
@@ -96,12 +138,10 @@ function ProjectModal({
 function ProjectCard({
   project,
   index,
-  locale,
   t,
 }: {
-  project: Project;
+  project: ProjectView;
   index: number;
-  locale: Locale;
   t: Dictionary;
 }) {
   const [modalOpen, setModalOpen] = useState(false);
@@ -127,34 +167,18 @@ function ProjectCard({
             if (e.key === "Enter" || e.key === " ") setModalOpen(true);
           }}
         >
-          {project.imageUrl ? (
-            <Image
-              src={project.imageUrl}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <div
-              data-testid="project-image-fallback"
-              className="flex h-full w-full items-center justify-center bg-linear-to-br from-blue-500/20 to-slate-700/40"
-            >
-              <span className="text-4xl font-bold text-blue-400/40 select-none">
-                {project.title.slice(0, 2).toUpperCase()}
-              </span>
-            </div>
-          )}
+          <ProjectImage
+            project={project}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            imageClassName="object-cover transition-transform duration-300 group-hover:scale-105"
+            fallbackTestId="project-image-fallback"
+          />
         </div>
 
         <div className="flex flex-1 flex-col p-6">
           <h3 className="mb-2 flex flex-wrap items-center gap-2 font-semibold text-gray-900 dark:text-slate-100">
             {project.title}
-            {project.wip && (
-              <span className="inline-flex items-center rounded-full bg-yellow-400/15 px-2 py-0.5 text-xs font-semibold text-yellow-500 dark:text-yellow-400">
-                {t.projects.wip}
-              </span>
-            )}
+            {project.wip && <WipBadge label={t.projects.wip} />}
           </h3>
 
           <button
@@ -164,21 +188,12 @@ function ProjectCard({
             aria-label={t.projects.readMore}
           >
             <p className="line-clamp-4 text-sm leading-relaxed text-gray-500 dark:text-slate-400">
-              {project.description[locale]}
+              {project.description}
             </p>
           </button>
           <div className="flex-1" />
 
-          <ul className="my-4 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-500 dark:text-blue-400"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+          <TechTags technologies={project.technologies} />
 
           <div className="flex gap-3">
             <a
@@ -206,7 +221,6 @@ function ProjectCard({
       {modalOpen && (
         <ProjectModal
           project={project}
-          locale={locale}
           t={t}
           onClose={() => setModalOpen(false)}
         />
@@ -218,6 +232,7 @@ function ProjectCard({
 export const ProjectsSection = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { projects } = getResume(locale);
   const {
     ref: headingRef,
     className: headingClass,
@@ -246,17 +261,9 @@ export const ProjectsSection = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects
-            .filter((project) => !project.hidden)
-            .map((project, i) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={i}
-                locale={locale}
-                t={t}
-              />
-            ))}
+          {projects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} t={t} />
+          ))}
         </div>
       </div>
     </section>
