@@ -6,8 +6,8 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { getResume } from "@/lib/getResume";
 import type { ProjectView } from "@/lib/getResume";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Section";
 
 type Dictionary = ReturnType<typeof getDictionary>;
 
@@ -233,39 +233,14 @@ export const ProjectsSection = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
   const { projects } = getResume(locale);
-  const {
-    ref: headingRef,
-    className: headingClass,
-    style: headingStyle,
-  } = useScrollReveal({ delay: 0 });
 
   return (
-    <section
-      id="projects"
-      className="scroll-mt-14 py-16"
-      aria-labelledby="projects-heading"
-    >
-      <div className="mx-auto max-w-5xl px-4">
-        <div
-          ref={headingRef}
-          className={`mb-10 ${headingClass}`}
-          style={headingStyle}
-        >
-          <h2
-            id="projects-heading"
-            className="text-3xl font-bold text-gray-900 dark:text-slate-100"
-          >
-            {t.sections.projects}
-          </h2>
-          <div className="mt-2 h-0.5 w-10 rounded-full bg-blue-500" />
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} t={t} />
-          ))}
-        </div>
+    <Section id="projects" title={t.sections.projects}>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, i) => (
+          <ProjectCard key={project.id} project={project} index={i} t={t} />
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
