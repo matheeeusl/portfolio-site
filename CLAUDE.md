@@ -7,7 +7,7 @@ Personal portfolio/resume website with bilingual support (en, pt-BR), dark mode,
 - Framework: Next.js 16 (App Router)
 - Language: TypeScript (strict mode, no `any`)
 - Styling: Tailwind CSS 4 (no CSS modules, no styled-components)
-- Auth: NextAuth.js (GitHub OAuth, Google OAuth, Magic Link)
+- Auth: NextAuth.js (GitHub OAuth only, for the Owner's Backstage)
 - Database: PostgreSQL + Prisma ORM
 - Testing: Vitest + Testing Library (co-located)
 - Package manager: pnpm
