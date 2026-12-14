@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
-import type { Locale } from "@/types";
-import { locales } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import { locales, resolveLocale } from "@/i18n/config";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Analytics } from "@/components/Analytics";
@@ -35,7 +35,10 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale };
+  const resolved = resolveLocale((await params).locale);
+  // Wrong-case locales are handled as not found until they redirect (#17).
+  if (resolved.kind !== "locale") notFound();
+  const { locale } = resolved;
   const dict = getDictionary(locale);
   const url = `${siteUrl}/${locale}`;
   const alternateLocale = locale === "en" ? "pt-BR" : "en";
@@ -74,6 +77,10 @@ export async function generateMetadata({
   };
 }
 
+// Any locale not listed by generateStaticParams is a 404, served by
+// app/global-not-found.tsx without rendering this layout.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -85,7 +92,10 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = (await params) as { locale: Locale };
+  const resolved = resolveLocale((await params).locale);
+  // Wrong-case locales are handled as not found until they redirect (#17).
+  if (resolved.kind !== "locale") notFound();
+  const { locale } = resolved;
   const dict = getDictionary(locale);
 
   return (

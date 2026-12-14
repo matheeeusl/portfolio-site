@@ -86,5 +86,11 @@
   "seo": {
     "title": "Matheus Laureano | Full-Stack Engineer",
     "description": "Full-Stack Engineer with 10 years delivering scalable web products for enterprise clients across e-commerce, fintech, and SaaS. Deep front-end expertise in React, Next.js, TypeScript, and Node.js backend services."
+  },
+  "notFound": {
+    "title": "Page not found | Matheus Laureano",
+    "heading": "Page not found",
+    "description": "The page you are looking for does not exist. Choose a language to go to the home page.",
+    "languages": "Home page languages"
   }
 }

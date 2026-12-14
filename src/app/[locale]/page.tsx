@@ -1,4 +1,4 @@
-import type { Locale } from "@/types";
+import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero/Hero";
@@ -8,15 +8,19 @@ import { ProjectsSection } from "@/components/sections/Projects/ProjectsSection"
 import { SkillsSection } from "@/components/sections/Skills/SkillsSection";
 import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSection";
 import { getResume } from "@/lib/getResume";
+import { resolveLocale } from "@/i18n/config";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlaureano.com.br";
 
 export default async function Home({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const resolved = resolveLocale((await params).locale);
+  // Wrong-case locales are handled as not found until they redirect (#17).
+  if (resolved.kind !== "locale") notFound();
+  const { locale } = resolved;
   const { personalInfo } = getResume(locale);
 
   const jsonLd = {
