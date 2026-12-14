@@ -1,58 +1,57 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import type { Project } from "@/types";
+import type { Locale } from "@/types";
+import type { ProjectView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import en from "@/i18n/en/common.json";
 import ptBR from "@/i18n/pt-BR/common.json";
 import { ProjectsSection } from "./ProjectsSection";
 
-const mockProjects = vi.hoisted((): Project[] => [
-  {
-    id: "mock-proj-with-image",
-    title: "Mock Project Alpha",
-    description: {
+const { mockProjects } = vi.hoisted(() => {
+  const descriptions: Record<string, Record<"en" | "pt-BR", string>> = {
+    "mock-proj-with-image": {
       en: "Alpha English description",
       "pt-BR": "Descrição alfa em português",
     },
-    technologies: ["React", "TypeScript"],
-    githubUrl: "https://github.com/mock/alpha",
-    liveUrl: "https://alpha.example.com",
-    imageUrl: "/alpha.jpg",
-    featured: true,
-    wip: true,
-  },
-  {
-    id: "mock-proj-without-image",
-    title: "Mock Project Beta",
-    description: {
+    "mock-proj-without-image": {
       en: "Beta English description",
       "pt-BR": "Descrição beta em português",
     },
-    technologies: ["Vue", "JavaScript"],
-    githubUrl: "https://github.com/mock/beta",
-    featured: false,
-  },
-  {
-    id: "mock-proj-hidden",
-    title: "Mock Project Hidden",
-    description: {
-      en: "Hidden English description",
-      "pt-BR": "Descrição oculta em português",
+  };
+
+  const mockProjects = (locale: "en" | "pt-BR"): ProjectView[] => [
+    {
+      id: "mock-proj-with-image",
+      title: "Mock Project Alpha",
+      description: descriptions["mock-proj-with-image"][locale],
+      technologies: ["React", "TypeScript"],
+      githubUrl: "https://github.com/mock/alpha",
+      liveUrl: "https://alpha.example.com",
+      imageUrl: "/alpha.jpg",
+      featured: true,
+      wip: true,
     },
-    technologies: ["Python"],
-    githubUrl: "https://github.com/mock/hidden",
-    liveUrl: "https://hidden.example.com",
-    featured: false,
-    hidden: true,
-  },
-]);
+    {
+      id: "mock-proj-without-image",
+      title: "Mock Project Beta",
+      description: descriptions["mock-proj-without-image"][locale],
+      technologies: ["Vue", "JavaScript"],
+      githubUrl: "https://github.com/mock/beta",
+      featured: false,
+      wip: false,
+    },
+  ];
 
-const visibleProjects = mockProjects.filter((p) => !p.hidden);
+  return { mockProjects };
+});
 
-vi.mock("@/data/resume", () => ({
-  projects: mockProjects,
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ projects: mockProjects(locale) }),
 }));
+
+const visibleProjects = mockProjects("en");
+const visibleProjectsPt = mockProjects("pt-BR");
 
 function renderWithLocale(locale: "en" | "pt-BR") {
   return render(
@@ -78,13 +77,9 @@ describe("ProjectsSection", () => {
   });
 
   describe("project cards", () => {
-    it("does not render hidden projects", () => {
+    it("renders one card per project in the resume view", () => {
       renderWithLocale("en");
 
-      expect(screen.queryByText("Mock Project Hidden")).not.toBeInTheDocument();
-      expect(
-        screen.queryByText("Hidden English description"),
-      ).not.toBeInTheDocument();
       expect(screen.getAllByRole("article")).toHaveLength(
         visibleProjects.length,
       );
@@ -102,17 +97,15 @@ describe("ProjectsSection", () => {
       renderWithLocale("en");
 
       for (const project of visibleProjects) {
-        expect(screen.getByText(project.description.en)).toBeInTheDocument();
+        expect(screen.getByText(project.description)).toBeInTheDocument();
       }
     });
 
     it("renders all project descriptions in Portuguese", () => {
       renderWithLocale("pt-BR");
 
-      for (const project of visibleProjects) {
-        expect(
-          screen.getByText(project.description["pt-BR"]),
-        ).toBeInTheDocument();
+      for (const project of visibleProjectsPt) {
+        expect(screen.getByText(project.description)).toBeInTheDocument();
       }
     });
 
@@ -199,11 +192,12 @@ describe("ProjectsSection", () => {
     it("renders a WIP badge for projects with wip: true", () => {
       renderWithLocale("en");
 
-      const wipProject = visibleProjects.find((p) => p.wip);
-      const wipBadges = screen.getAllByText(en.projects.wip);
+      const wipProject = visibleProjects.find((p) => p.wip)!;
+      const wipCard = screen
+        .getAllByRole("article")
+        .find((card) => within(card).queryByText(wipProject.title))!;
 
-      expect(wipBadges.length).toBeGreaterThan(0);
-      expect(wipProject).toBeDefined();
+      expect(within(wipCard).getByText(en.projects.wip)).toBeInTheDocument();
     });
 
     it("does not render a WIP badge for projects without wip flag", () => {
@@ -223,8 +217,9 @@ describe("ProjectsSection", () => {
     it("renders WIP badge in Portuguese", () => {
       renderWithLocale("pt-BR");
 
-      const wipBadges = screen.getAllByText(ptBR.projects.wip);
-      expect(wipBadges.length).toBeGreaterThan(0);
+      expect(screen.getAllByText(ptBR.projects.wip)).toHaveLength(
+        visibleProjectsPt.filter((p) => p.wip).length,
+      );
     });
 
     it("shows WIP badge in the modal header for wip projects", async () => {
@@ -256,7 +251,7 @@ describe("ProjectsSection", () => {
       const modal = screen.getByRole("dialog");
       expect(modal).toBeInTheDocument();
       expect(
-        within(modal).getByText(firstProject.description.en),
+        within(modal).getByText(firstProject.description),
       ).toBeInTheDocument();
     });
 
