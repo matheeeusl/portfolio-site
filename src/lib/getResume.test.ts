@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { Project, Skill } from "@/types";
+import type { Education, PersonalInfo, Project, Skill } from "@/types";
 import { getResume } from "./getResume";
 import type { ResumeData } from "./getResume";
 
@@ -17,8 +17,49 @@ function project(overrides: Partial<Project> & Pick<Project, "id">): Project {
   };
 }
 
+const personalInfo: PersonalInfo = {
+  name: "Test Person",
+  title: { en: "Engineer", "pt-BR": "Engenheiro" },
+  location: "Test City",
+  email: "test@example.com",
+  github: "https://github.com/test",
+  linkedin: "https://linkedin.com/in/test",
+  bio: { en: "English bio", "pt-BR": "Bio em português" },
+};
+
+function educationEntry(
+  overrides: Partial<Education> & Pick<Education, "id">,
+): Education {
+  return {
+    institution: {
+      en: `Institution ${overrides.id}`,
+      "pt-BR": `Instituição ${overrides.id}`,
+    },
+    degree: { en: `Degree ${overrides.id}`, "pt-BR": `Grau ${overrides.id}` },
+    startYear: 2015,
+    endYear: 2019,
+    location: "Test City",
+    description: {
+      en: `About ${overrides.id}`,
+      "pt-BR": `Sobre ${overrides.id}`,
+    },
+    ...overrides,
+  };
+}
+
+function resumeData(overrides: Partial<ResumeData> = {}): ResumeData {
+  return {
+    personalInfo,
+    education: [],
+    projects: [],
+    resumePdfs: { en: "/cv-en.pdf", "pt-BR": "/cv-pt.pdf" },
+    skills: [],
+    ...overrides,
+  };
+}
+
 function data(projects: Project[], skills: Skill[] = []): ResumeData {
-  return { projects, skills };
+  return resumeData({ projects, skills });
 }
 
 function skill(name: string, category: Skill["category"]): Skill {
@@ -116,6 +157,118 @@ describe("getResume", () => {
       );
 
       expect(resume.projects).toEqual([]);
+    });
+  });
+
+  describe("personal info", () => {
+    it("returns the English title and bio for en", () => {
+      const { personalInfo: info } = getResume("en", resumeData());
+
+      expect(info.title).toBe("Engineer");
+      expect(info.bio).toBe("English bio");
+    });
+
+    it("returns the Portuguese title and bio for pt-BR", () => {
+      const { personalInfo: info } = getResume("pt-BR", resumeData());
+
+      expect(info.title).toBe("Engenheiro");
+      expect(info.bio).toBe("Bio em português");
+    });
+
+    it("passes through name, location and contact links", () => {
+      const { personalInfo: info } = getResume("en", resumeData());
+
+      expect(info).toMatchObject({
+        name: "Test Person",
+        location: "Test City",
+        email: "test@example.com",
+        github: "https://github.com/test",
+        linkedin: "https://linkedin.com/in/test",
+      });
+    });
+  });
+
+  describe("resume PDF", () => {
+    it("links the English PDF for en", () => {
+      expect(getResume("en", resumeData()).resumeHref).toBe("/cv-en.pdf");
+    });
+
+    it("links the Portuguese PDF for pt-BR", () => {
+      expect(getResume("pt-BR", resumeData()).resumeHref).toBe("/cv-pt.pdf");
+    });
+  });
+
+  describe("education", () => {
+    it("returns institution, degree and description in English for en", () => {
+      const resume = getResume(
+        "en",
+        resumeData({ education: [educationEntry({ id: "u" })] }),
+      );
+
+      expect(resume.education[0]).toMatchObject({
+        id: "u",
+        institution: "Institution u",
+        degree: "Degree u",
+        description: "About u",
+      });
+    });
+
+    it("returns institution, degree and description in Portuguese for pt-BR", () => {
+      const resume = getResume(
+        "pt-BR",
+        resumeData({ education: [educationEntry({ id: "u" })] }),
+      );
+
+      expect(resume.education[0]).toMatchObject({
+        institution: "Instituição u",
+        degree: "Grau u",
+        description: "Sobre u",
+      });
+    });
+
+    it("gives an ended entry a period that is not ongoing", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          education: [
+            educationEntry({ id: "done", startYear: 2015, endYear: 2022 }),
+          ],
+        }),
+      );
+
+      expect(resume.education[0].period).toEqual({
+        start: "2015",
+        end: "2022",
+        ongoing: false,
+      });
+    });
+
+    it("gives an entry with no end year an ongoing period", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          education: [
+            educationEntry({ id: "now", startYear: 2026, endYear: null }),
+          ],
+        }),
+      );
+
+      expect(resume.education[0].period).toEqual({
+        start: "2026",
+        end: null,
+        ongoing: true,
+      });
+    });
+
+    it("keeps the original order of education entries", () => {
+      const resume = getResume(
+        "en",
+        resumeData({
+          education: [educationEntry({ id: "b" }), educationEntry({ id: "a" })],
+        }),
+      );
+
+      expect(resume.education.map((e) => e.id)).toEqual(["b", "a"]);
     });
   });
 

@@ -2,7 +2,7 @@
 
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { personalInfo, education } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { AboutBio } from "./AboutBio";
 import { EducationItem } from "./EducationItem";
@@ -10,6 +10,7 @@ import { EducationItem } from "./EducationItem";
 export const About = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { personalInfo, education, resumeHref } = getResume(locale);
 
   const {
     ref: headingRef,
@@ -26,11 +27,6 @@ export const About = () => {
     className: eduHeadingClass,
     style: eduHeadingStyle,
   } = useScrollReveal({ delay: 0 });
-
-  const resumeHref =
-    locale === "en"
-      ? "/Matheus_Laureano_CV_EN.pdf"
-      : "/Matheus_Laureano_CV.pdf";
 
   return (
     <section
@@ -56,7 +52,7 @@ export const About = () => {
         <div className="grid gap-10 lg:grid-cols-2">
           <div ref={bioRef} className={bioClass} style={bioStyle}>
             <AboutBio
-              bio={personalInfo.bio[locale]}
+              bio={personalInfo.bio}
               downloadLabel={t.about.downloadResume}
               resumeHref={resumeHref}
             />
@@ -76,7 +72,6 @@ export const About = () => {
                   key={entry.id}
                   entry={entry}
                   index={i}
-                  locale={locale}
                   presentLabel={t.education.present}
                 />
               ))}
