@@ -4,6 +4,7 @@ import { resolveLocale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
 import { deviceClass } from "./deviceClass";
 import { isBot } from "./isBot";
+import { findLiveVisit } from "./liveVisit";
 import { source } from "./source";
 
 export interface PageViewInput {
@@ -31,9 +32,6 @@ const maxVisitsPerDay = 5000;
 
 const siteHost = new URL(siteUrl).hostname;
 
-/** A Visit id stops being accepted this long after the Visit started. */
-const visitLifetimeMs = 24 * 60 * 60 * 1000;
-
 /** Records a Page View in its Visit, starting the Visit on the first one. */
 export async function recordPageView(input: PageViewInput): Promise<PageViewResult> {
   const { path, now } = input;
@@ -51,13 +49,8 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
   }
 
   if (input.visitId !== undefined) {
-    const visit = await db.visit.findUnique({
-      where: { id: input.visitId },
-      include: { _count: { select: { pageViews: true } } },
-    });
-    if (visit === null || now.getTime() - visit.startedAt.getTime() >= visitLifetimeMs) {
-      return { kind: "rejected", reason: "unknown-visit" };
-    }
+    const visit = await findLiveVisit(input.visitId, now);
+    if (visit === null) return { kind: "rejected", reason: "unknown-visit" };
     if (visit._count.pageViews >= maxPageViewsPerVisit) return { kind: "capped" };
     await db.pageView.create({ data: { visitId: input.visitId, locale, createdAt: now } });
     return { kind: "recorded", visitId: input.visitId };
