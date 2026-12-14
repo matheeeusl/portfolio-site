@@ -30,9 +30,10 @@ src/
 ├── app/
 │   ├── [locale]/          # Public pages (pt-BR, en)
 │   ├── api/analytics/     # Page view analytics endpoint
+│   ├── global-not-found.tsx # 404 page for unknown routes and locales
 │   └── page.tsx           # Redirect to default locale
 ├── components/
-│   ├── layout/            # Header, Footer, Logo, LocaleSwitcher, MobileNav, ContactDropdown
+│   ├── layout/            # Header, Footer, Logo, LocaleSwitcher, MobileNav, ContactDropdown, NotFound
 │   ├── sections/          # Hero, About (includes Education), Experience, Projects, Skills, Volunteer
 │   │   └── [section]/     # Sub-components (AboutBio, EducationItem, …)
 │   └── ui/                # Card, ThemeToggle
@@ -41,13 +42,14 @@ src/
 ├── i18n/
 │   ├── en/                # English translations (JSON per section)
 │   ├── pt-BR/             # Portuguese translations (JSON per section)
-│   ├── config.ts          # Locale config
+│   ├── config.ts          # Locale module: locales, default, resolveLocale
+│   ├── canonicalLocalePath.ts # Wrong-case locale path → canonical path
 │   ├── getDictionary.ts   # Dictionary loader
 │   └── LocaleProvider.tsx # Locale context
 ├── lib/                   # db.ts (Prisma client)
 ├── test/                  # Global test setup + accessibility tests
 ├── types/                 # Shared global types only
-└── middleware.ts          # Locale redirect
+└── proxy.ts               # Redirects wrong-case locales (/pt-br → /pt-BR)
 prisma/
 └── schema.prisma          # Database schema
 ```
@@ -97,7 +99,9 @@ If a component is purely presentational with no state/effects, keep it as a serv
 
 ## Security
 
-- middleware.ts handles locale redirect
+- Locale validation: `resolveLocale` (src/i18n/config.ts) is the only way to read a locale from the URL; never cast the route param to `Locale`
+- Unknown locales 404 via `dynamicParams = false` on `[locale]` + `app/global-not-found.tsx`
+- `src/proxy.ts` (Next 16 request proxy) 308-redirects wrong-case locales to the canonical spelling
 - Never expose API keys or secrets in client components
 - Use environment variables for all sensitive config
 - Prisma client only in server-side code (lib/, api/, server components)
