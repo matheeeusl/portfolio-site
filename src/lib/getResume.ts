@@ -1,17 +1,21 @@
 import {
   education,
+  experiences,
   personalInfo,
   projects,
   resumePdfs,
   skills,
+  volunteers,
 } from "@/data/resume";
 import type {
   Education,
+  Experience,
   Locale,
   PersonalInfo,
   Project,
   Skill,
   SkillCategory,
+  Volunteer,
 } from "@/types";
 
 export interface ResumeData {
@@ -20,6 +24,8 @@ export interface ResumeData {
   projects: Project[];
   resumePdfs: Record<Locale, string>;
   skills: Skill[];
+  experiences: Experience[];
+  volunteers: Volunteer[];
 }
 
 /** A start and optional end. An entry with no end is ongoing. */
@@ -45,6 +51,23 @@ export interface EducationView {
   degree: string;
   description: string;
   period: Period;
+}
+
+export interface ExperienceView {
+  id: string;
+  company: string;
+  role: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+  period: Period;
+}
+
+export interface VolunteerView {
+  id: string;
+  organization: string;
+  role: string;
+  description: string;
 }
 
 export interface ProjectView {
@@ -80,6 +103,8 @@ export interface ResumeView {
   education: EducationView[];
   projects: ProjectView[];
   skillGroups: SkillGroupView[];
+  experiences: ExperienceView[];
+  volunteers: VolunteerView[];
 }
 
 const defaultData: ResumeData = {
@@ -88,6 +113,8 @@ const defaultData: ResumeData = {
   projects,
   resumePdfs,
   skills,
+  experiences,
+  volunteers,
 };
 
 function toSkillGroups(skills: Skill[]): SkillGroupView[] {
@@ -132,6 +159,27 @@ function toEducationView(entry: Education, locale: Locale): EducationView {
   };
 }
 
+function toExperienceView(entry: Experience, locale: Locale): ExperienceView {
+  return {
+    id: entry.id,
+    company: entry.company,
+    role: entry.role[locale],
+    summary: entry.summary[locale],
+    highlights: entry.highlights.map((highlight) => highlight[locale]),
+    technologies: entry.technologies,
+    period: toPeriod(entry.startDate, entry.endDate),
+  };
+}
+
+function toVolunteerView(entry: Volunteer, locale: Locale): VolunteerView {
+  return {
+    id: entry.id,
+    organization: entry.organization[locale],
+    role: entry.role[locale],
+    description: entry.description[locale],
+  };
+}
+
 function toProjectView(project: Project, locale: Locale): ProjectView {
   return {
     id: project.id,
@@ -158,5 +206,9 @@ export function getResume(
       .filter((project) => !project.hidden)
       .map((project) => toProjectView(project, locale)),
     skillGroups: toSkillGroups(data.skills),
+    experiences: data.experiences.map((entry) =>
+      toExperienceView(entry, locale),
+    ),
+    volunteers: data.volunteers.map((entry) => toVolunteerView(entry, locale)),
   };
 }

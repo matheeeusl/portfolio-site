@@ -1,45 +1,22 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import type { Volunteer } from "@/types";
+import type { VolunteerView } from "@/lib/getResume";
 import { VolunteerCard } from "./VolunteerCard";
 
-const entry: Volunteer = {
+const entry: VolunteerView = {
   id: "vol-test",
-  organization: { en: "Test Org", "pt-BR": "Organização Teste" },
-  role: { en: "Test Role", "pt-BR": "Função Teste" },
-  startDate: "2023-01",
-  endDate: null,
-  description: { en: "Test description.", "pt-BR": "Descrição de teste." },
+  organization: "Test Org",
+  role: "Test Role",
+  description: "Test description.",
 };
 
 describe("VolunteerCard", () => {
-  it("renders the organization name", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="en" />);
-    expect(screen.getByText("Test Org")).toBeInTheDocument();
-  });
+  it("renders the organization, role and description", () => {
+    render(<VolunteerCard entry={entry} index={0} />);
+    const card = screen.getByTestId("volunteer-vol-test");
 
-  it("renders the role in English", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="en" />);
-    expect(screen.getByText("Test Role")).toBeInTheDocument();
-  });
-
-  it("renders the role in Portuguese", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="pt-BR" />);
-    expect(screen.getByText("Função Teste")).toBeInTheDocument();
-  });
-
-  it("renders the description in English", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="en" />);
-    expect(screen.getByText("Test description.")).toBeInTheDocument();
-  });
-
-  it("renders the description in Portuguese", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="pt-BR" />);
-    expect(screen.getByText("Descrição de teste.")).toBeInTheDocument();
-  });
-
-  it("has the correct data-testid", () => {
-    render(<VolunteerCard entry={entry} index={0} locale="en" />);
-    expect(screen.getByTestId("volunteer-vol-test")).toBeInTheDocument();
+    expect(within(card).getByText("Test Org")).toBeInTheDocument();
+    expect(within(card).getByText("Test Role")).toBeInTheDocument();
+    expect(within(card).getByText("Test description.")).toBeInTheDocument();
   });
 });

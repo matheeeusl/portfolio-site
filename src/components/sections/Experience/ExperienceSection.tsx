@@ -2,13 +2,14 @@
 
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
-import { experiences } from "@/data/resume";
+import { getResume } from "@/lib/getResume";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ExperienceItem } from "./ExperienceItem";
 
 export const ExperienceSection = () => {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const { experiences } = getResume(locale);
   const { ref: headingRef, className: headingClass, style: headingStyle } = useScrollReveal({ delay: 0 });
 
   return (
@@ -27,7 +28,6 @@ export const ExperienceSection = () => {
               key={experience.id}
               experience={experience}
               index={i}
-              locale={locale}
               presentLabel={t.experience.present}
             />
           ))}
