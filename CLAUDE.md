@@ -107,3 +107,17 @@ If a component is purely presentational with no state/effects, keep it as a serv
 - Commit messages in English, semantic format: feat:, fix:, perf:, test:, docs:
 - One commit per logical change, keep them small
 - Always run lint and tests before committing
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues for matheeeusl/portfolio-site, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Uses the five default triage labels (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
