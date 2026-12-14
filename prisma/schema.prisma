@@ -6,56 +6,31 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String?   @unique
-  emailVerified DateTime?
-  image         String?
-  accounts      Account[]
-  sessions      Session[]
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-}
+// Analytics vocabulary: GLOSSARY.md. Privacy rules: docs/adr/0001.
 
-model Account {
-  id                String  @id @default(cuid())
-  userId            String
-  type              String
-  provider          String
-  providerAccountId String
-  refresh_token     String?
-  access_token      String?
-  expires_at        Int?
-  token_type        String?
-  scope             String?
-  id_token          String?
-  session_state     String?
-  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+/// One load of the site in a browser tab. Anonymous: no IP, no user agent.
+model Visit {
+  id          String     @id @default(cuid())
+  source      String
+  deviceClass String
+  startedAt   DateTime
+  pageViews   PageView[]
 
-  @@unique([provider, providerAccountId])
-}
-
-model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
-  userId       String
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model VerificationToken {
-  identifier String
-  token      String   @unique
-  expires    DateTime
-
-  @@unique([identifier, token])
+  @@index([startedAt])
 }
 
 model PageView {
   id        String   @id @default(cuid())
-  path      String
+  visitId   String
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
   locale    String
-  userAgent String?
-  createdAt DateTime @default(now())
+  createdAt DateTime
+
+  @@index([visitId])
+}
+
+/// How many Bot Views there were on a day (UTC). Nothing else is kept.
+model BotViewDay {
+  day   DateTime @id @db.Date
+  count Int
 }

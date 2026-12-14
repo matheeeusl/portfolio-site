@@ -20,6 +20,7 @@ Personal portfolio/resume website with bilingual support (en, pt-BR), dark mode,
 - Test: `pnpm test`
 - Test watch: `pnpm test:watch`
 - Test coverage: `pnpm test:coverage`
+- Integration tests: `pnpm test:integration` (`*.integration.test.ts`, against the docker Postgres on port 5433; needs `docker compose up -d`)
 - Prisma generate: `pnpm prisma generate`
 - Prisma migrate: `pnpm prisma migrate dev`
 
