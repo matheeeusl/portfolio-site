@@ -1,4 +1,6 @@
 import type { Locale } from "@/types";
+import { defaultLocale } from "@/i18n/config";
+import { getResume } from "@/lib/getResume";
 
 const fallbackSiteUrl = "https://mlaureano.com.br";
 
@@ -18,4 +20,28 @@ export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 /** The absolute URL of a locale's home page. */
 export function localeUrl(locale: Locale): string {
   return `${siteUrl}/${locale}`;
+}
+
+/** The site's name: the person's name, which is the same in every locale. */
+export const siteName = getResume(defaultLocale).personalInfo.name;
+
+/** The schema.org Person the home page describes, as JSON-LD. */
+export function getPersonJsonLd(locale: Locale) {
+  const { personalInfo } = getResume(locale);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: personalInfo.name,
+    jobTitle: personalInfo.title,
+    url: siteUrl,
+    email: personalInfo.email,
+    sameAs: [personalInfo.github, personalInfo.linkedin],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: personalInfo.address.locality,
+      addressRegion: personalInfo.address.region,
+      addressCountry: personalInfo.address.country,
+    },
+  };
 }

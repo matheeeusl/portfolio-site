@@ -5,10 +5,21 @@ export interface LocalizedString {
   "pt-BR": string;
 }
 
+/** A postal address, as structured data (schema.org PostalAddress). */
+export interface Address {
+  locality: string;
+  region: string;
+  /** ISO 3166-1 alpha-2 country code, e.g. BR. */
+  country: string;
+}
+
 export interface PersonalInfo {
   name: string;
   title: LocalizedString;
+  /** Display text for the location. */
   location: string;
+  /** The same location as structured data. */
+  address: Address;
   email: string;
   github: string;
   linkedin: string;

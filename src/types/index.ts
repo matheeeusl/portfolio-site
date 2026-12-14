@@ -1,4 +1,5 @@
 export type {
+  Address,
   Locale,
   LocalizedString,
   PersonalInfo,

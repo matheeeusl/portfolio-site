@@ -8,6 +8,7 @@ import {
   volunteers,
 } from "@/data/resume";
 import type {
+  Address,
   Education,
   Experience,
   Locale,
@@ -39,6 +40,7 @@ export interface PersonalInfoView {
   name: string;
   title: string;
   location: string;
+  address: Address;
   email: string;
   github: string;
   linkedin: string;
@@ -142,6 +144,7 @@ function toPersonalInfoView(
     name: info.name,
     title: info.title[locale],
     location: info.location,
+    address: info.address,
     email: info.email,
     github: info.github,
     linkedin: info.linkedin,

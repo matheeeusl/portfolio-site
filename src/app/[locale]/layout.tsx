@@ -11,7 +11,7 @@ import {
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Analytics } from "@/components/Analytics";
-import { localeUrl, siteUrl } from "@/lib/site";
+import { localeUrl, siteName, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,7 +69,7 @@ export async function generateMetadata({
       description: dict.seo.description,
       locale: getLocaleInfo(locale).ogLocale,
       alternateLocale: alternateOgLocales,
-      siteName: "Matheus Laureano",
+      siteName,
     },
     twitter: {
       card: "summary_large_image",

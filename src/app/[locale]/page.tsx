@@ -7,8 +7,7 @@ import { ExperienceSection } from "@/components/sections/Experience/ExperienceSe
 import { ProjectsSection } from "@/components/sections/Projects/ProjectsSection";
 import { SkillsSection } from "@/components/sections/Skills/SkillsSection";
 import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSection";
-import { getResume } from "@/lib/getResume";
-import { siteUrl } from "@/lib/site";
+import { getPersonJsonLd } from "@/lib/site";
 import { resolveLocale } from "@/i18n/config";
 
 export default async function Home({
@@ -21,29 +20,14 @@ export default async function Home({
   // src/proxy.ts redirects wrong-case ones. Kept to narrow the type safely.
   if (resolved.kind !== "locale") notFound();
   const { locale } = resolved;
-  const { personalInfo } = getResume(locale);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: personalInfo.name,
-    jobTitle: personalInfo.title,
-    url: siteUrl,
-    email: personalInfo.email,
-    sameAs: [personalInfo.github, personalInfo.linkedin],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Florianópolis",
-      addressRegion: "SC",
-      addressCountry: "BR",
-    },
-  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getPersonJsonLd(locale)),
+        }}
       />
       <Header />
       <main id="content">

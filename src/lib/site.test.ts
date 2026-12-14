@@ -1,6 +1,32 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import type { Locale } from "@/types";
+import type { PersonalInfoView } from "@/lib/getResume";
 import { locales } from "@/i18n/config";
-import { localeUrl, resolveSiteUrl, siteUrl } from "./site";
+import {
+  getPersonJsonLd,
+  localeUrl,
+  resolveSiteUrl,
+  siteName,
+  siteUrl,
+} from "./site";
+
+const { mockPersonalInfo } = vi.hoisted(() => {
+  const mockPersonalInfo = (locale: Locale): PersonalInfoView => ({
+    name: "Mock Person",
+    title: locale === "pt-BR" ? "Engenheira de Testes" : "Test Engineer",
+    location: "Mock City, MC - Mockland",
+    address: { locality: "Mock City", region: "MC", country: "XX" },
+    email: "mock@example.com",
+    github: "https://github.com/mock-person",
+    linkedin: "https://linkedin.com/in/mock-person",
+    bio: "Mock bio",
+  });
+  return { mockPersonalInfo };
+});
+
+vi.mock("@/lib/getResume", () => ({
+  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+}));
 
 describe("Site module", () => {
   describe("resolveSiteUrl", () => {
@@ -36,6 +62,47 @@ describe("Site module", () => {
   describe("localeUrl", () => {
     it.each(locales)("builds the home URL of %s", (locale) => {
       expect(localeUrl(locale)).toBe(`${siteUrl}/${locale}`);
+    });
+  });
+
+  describe("siteName", () => {
+    it("is the person's name from the resume", () => {
+      expect(siteName).toBe("Mock Person");
+    });
+  });
+
+  describe("getPersonJsonLd", () => {
+    it("describes the person as a schema.org Person", () => {
+      expect(getPersonJsonLd("en")).toMatchObject({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Mock Person",
+        url: siteUrl,
+        email: "mock@example.com",
+      });
+    });
+
+    it.each([
+      ["en", "Test Engineer"],
+      ["pt-BR", "Engenheira de Testes"],
+    ] as const)("uses the %s job title", (locale, jobTitle) => {
+      expect(getPersonJsonLd(locale).jobTitle).toBe(jobTitle);
+    });
+
+    it("links the GitHub and LinkedIn profiles", () => {
+      expect(getPersonJsonLd("en").sameAs).toEqual([
+        "https://github.com/mock-person",
+        "https://linkedin.com/in/mock-person",
+      ]);
+    });
+
+    it("builds a PostalAddress from the structured address", () => {
+      expect(getPersonJsonLd("en").address).toEqual({
+        "@type": "PostalAddress",
+        addressLocality: "Mock City",
+        addressRegion: "MC",
+        addressCountry: "XX",
+      });
     });
   });
 });
