@@ -12,6 +12,7 @@ import { ExperienceSection } from "@/components/sections/Experience/ExperienceSe
 import { ProjectsSection } from "@/components/sections/Projects/ProjectsSection";
 import { SkillsSection } from "@/components/sections/Skills/SkillsSection";
 import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSection";
+import { Dashboard } from "@/components/backstage/Dashboard";
 
 // A full resume view covering every case a section renders: ongoing and
 // ended periods, a WIP project, a project without an image, several skill
@@ -145,6 +146,49 @@ describe("Accessibility (WCAG AA)", () => {
     "has no violations for the Portuguese locale",
     async () => {
       const { container } = renderPage("pt-BR");
+      const results = await axe(container, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      });
+      expect(results).toHaveNoViolations();
+    },
+    15000,
+  );
+
+  it(
+    "has no violations on the Backstage dashboard",
+    async () => {
+      const at = (iso: string) => new Date(iso);
+      const { container } = render(
+        <main>
+          <Dashboard
+            range="30d"
+            source="linkedin"
+            data={{
+              pageViewsPerDay: [
+                { day: "2026-12-14", count: 3 },
+                { day: "2026-12-15", count: 1 },
+              ],
+              pageViewsPerLocale: [{ key: "en", count: 4 }],
+              pageViewsPerDeviceClass: [{ key: "mobile", count: 4 }],
+              sources: [{ source: "linkedin", visits: 2, visitsWithClick: 1 }],
+              clicks: [{ group: "project", targets: [{ key: "project:shop:repo", count: 1 }] }],
+              botViews: 5,
+            }}
+            visits={[
+              {
+                id: "v1",
+                source: "linkedin",
+                deviceClass: "mobile",
+                startedAt: at("2026-12-14T12:00:00Z"),
+                events: [
+                  { kind: "page-view", locale: "en", at: at("2026-12-14T12:00:00Z") },
+                  { kind: "click", target: "project:shop:repo", at: at("2026-12-14T12:00:42Z") },
+                ],
+              },
+            ]}
+          />
+        </main>,
+      );
       const results = await axe(container, {
         runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
       });
