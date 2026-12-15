@@ -30,6 +30,10 @@ _Avoid_: Link click, event, interaction, conversion
 The stable name of something on the site a visitor can click that the Owner wants to know about, independent of its URL: a section link, a project's repo, live demo or details, a contact channel (including copying the email), or the resume download.
 _Avoid_: Link target, URL, href, destination
 
+**Engaged Visit**:
+A Visit with at least one Click on something other than a section link: a project, a contact channel or the resume. It counts as the visitor having acted, not just looked around.
+_Avoid_: Visit with a Click, conversion, active visit
+
 **Bot View**:
 A load of a locale page by a known bot. Not a Page View: only how many there were each day is kept.
 _Avoid_: Bot hit, filtered view
