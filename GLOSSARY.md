@@ -41,5 +41,5 @@ The one person allowed into Backstage, identified by their GitHub account.
 _Avoid_: Admin, user
 
 **Backstage**:
-The private, unlocalized area of the site, at `/backstage`, where the Owner reads the Page Views.
+The private, unlocalized area of the site, at `/backstage`, where the Owner reads the Page Views and Clicks.
 _Avoid_: Admin panel, dashboard (as a name), analytics subdomain
