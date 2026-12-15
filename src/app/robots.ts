@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/backstage/", "/api/"],
+      // Backstage isn't listed: it says noindex itself, which crawlers can only
+      // read if they may fetch it.
+      disallow: ["/api/"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };

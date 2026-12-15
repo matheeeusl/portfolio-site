@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ownerAccess } from "@/lib/backstage/ownerAccess";
 
 /** Bodies larger than this are refused before parsing. */
 const maxBodyBytes = 1024;
@@ -11,6 +12,20 @@ function isFromOwnPage(request: Request): boolean {
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite !== null) return fetchSite === "same-origin";
   return request.headers.get("origin") === new URL(request.url).origin;
+}
+
+/**
+ * Whether the request carries the Owner's session. If the session can't be
+ * read (say, AUTH_SECRET is missing), it's logged and the request counts as
+ * anyone's: a broken sign-in setup mustn't stop recording.
+ */
+async function isOwner(): Promise<boolean> {
+  try {
+    return (await ownerAccess()) === "dashboard";
+  } catch (error) {
+    console.error("Reading the session for analytics failed", error);
+    return false;
+  }
 }
 
 function parseJson(text: string): unknown {
@@ -32,8 +47,9 @@ export interface Recording<Body, Result> {
 
 /**
  * The HTTP side every analytics endpoint shares. It records nothing outside
- * production, refuses other sites (403) and bodies over 1 KB (413), answers
- * 400 to a malformed body, and 503 instead of crashing when recording fails.
+ * production or for the Owner (204), refuses other sites (403) and bodies
+ * over 1 KB (413), answers 400 to a malformed body, and 503 instead of
+ * crashing when recording fails.
  */
 export async function handleRecording<Body, Result>(
   request: Request,
@@ -43,6 +59,9 @@ export async function handleRecording<Body, Result>(
   if (process.env.VERCEL_ENV !== "production") return new NextResponse(null, { status: 204 });
 
   if (!isFromOwnPage(request)) return new NextResponse(null, { status: 403 });
+
+  // The Owner's own browsing isn't counted.
+  if (await isOwner()) return new NextResponse(null, { status: 204 });
 
   const declaredLength = Number(request.headers.get("content-length") ?? 0);
   if (declaredLength > maxBodyBytes) return new NextResponse(null, { status: 413 });

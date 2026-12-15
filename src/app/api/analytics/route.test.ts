@@ -4,6 +4,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { recordPageView } = vi.hoisted(() => ({ recordPageView: vi.fn() }));
 vi.mock("@/lib/analytics/recordPageView", () => ({ recordPageView }));
 
+// The session cookie is read through Auth.js; no session unless a test says so.
+const { auth } = vi.hoisted(() => ({ auth: vi.fn() }));
+vi.mock("@/auth", () => ({ auth }));
+
 import { POST } from "./route";
 
 const chrome =
@@ -26,6 +30,8 @@ describe("POST /api/analytics", () => {
   beforeEach(() => {
     vi.stubEnv("VERCEL_ENV", "production");
     recordPageView.mockReset();
+    auth.mockReset().mockResolvedValue(null);
+    vi.stubEnv("OWNER_GITHUB_ID", "1234567");
   });
 
   afterEach(() => {
@@ -177,6 +183,43 @@ describe("POST /api/analytics", () => {
       referrer: "https://www.linkedin.com/",
       userAgent: chrome,
       now: expect.any(Date),
+    });
+  });
+  describe("leaves out the Owner's own Page Views", () => {
+    beforeEach(() => {
+      recordPageView.mockResolvedValue({ kind: "capped" });
+    });
+
+    it("answers 204 without recording when the request carries the Owner's session", async () => {
+      auth.mockResolvedValue({ user: { githubId: "1234567" } });
+
+      const response = await POST(post({ path: "/en" }));
+
+      expect(response.status).toBe(204);
+      expect(recordPageView).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["no session", null],
+      ["another account's session", { user: { githubId: "7654321" } }],
+    ])("records with %s", async (_name, session) => {
+      auth.mockResolvedValue(session);
+
+      await POST(post({ path: "/en" }));
+
+      expect(recordPageView).toHaveBeenCalledOnce();
+    });
+
+    it("records as usual, and logs, when the session can't be read", async () => {
+      const error = new Error("MissingSecret");
+      auth.mockRejectedValue(error);
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      await POST(post({ path: "/en" }));
+
+      expect(recordPageView).toHaveBeenCalledOnce();
+      expect(consoleError).toHaveBeenCalledWith(expect.any(String), error);
+      consoleError.mockRestore();
     });
   });
 });

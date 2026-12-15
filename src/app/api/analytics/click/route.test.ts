@@ -4,6 +4,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { recordClick } = vi.hoisted(() => ({ recordClick: vi.fn() }));
 vi.mock("@/lib/analytics/recordClick", () => ({ recordClick }));
 
+// The session cookie is read through Auth.js; no session unless a test says so.
+const { auth } = vi.hoisted(() => ({ auth: vi.fn() }));
+vi.mock("@/auth", () => ({ auth }));
+
 import { POST } from "./route";
 
 const chrome =
@@ -26,6 +30,8 @@ describe("POST /api/analytics/click", () => {
   beforeEach(() => {
     vi.stubEnv("VERCEL_ENV", "production");
     recordClick.mockReset();
+    auth.mockReset().mockResolvedValue(null);
+    vi.stubEnv("OWNER_GITHUB_ID", "1234567");
   });
 
   afterEach(() => {
@@ -92,6 +98,43 @@ describe("POST /api/analytics/click", () => {
       );
 
       expect(response.status).toBe(403);
+    });
+  });
+  describe("leaves out the Owner's own Clicks", () => {
+    beforeEach(() => {
+      recordClick.mockResolvedValue({ kind: "capped" });
+    });
+
+    it("answers 204 without recording when the request carries the Owner's session", async () => {
+      auth.mockResolvedValue({ user: { githubId: "1234567" } });
+
+      const response = await POST(post({ visitId: "visit-1", target: "section:about" }));
+
+      expect(response.status).toBe(204);
+      expect(recordClick).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["no session", null],
+      ["another account's session", { user: { githubId: "7654321" } }],
+    ])("records with %s", async (_name, session) => {
+      auth.mockResolvedValue(session);
+
+      await POST(post({ visitId: "visit-1", target: "section:about" }));
+
+      expect(recordClick).toHaveBeenCalledOnce();
+    });
+
+    it("records as usual, and logs, when the session can't be read", async () => {
+      const error = new Error("MissingSecret");
+      auth.mockRejectedValue(error);
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      await POST(post({ visitId: "visit-1", target: "section:about" }));
+
+      expect(recordClick).toHaveBeenCalledOnce();
+      expect(consoleError).toHaveBeenCalledWith(expect.any(String), error);
+      consoleError.mockRestore();
     });
   });
 });

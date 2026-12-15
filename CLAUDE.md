@@ -30,9 +30,12 @@ Personal portfolio/resume website with bilingual support (en, pt-BR), dark mode,
 src/
 ├── app/
 │   ├── [locale]/          # Public pages (pt-BR, en)
-│   ├── api/analytics/     # Page view analytics endpoint
+│   ├── backstage/         # The Owner's analytics: own root layout, English only, noindex
+│   ├── api/analytics/     # Page View and Click recording endpoints
+│   ├── api/auth/          # Auth.js endpoints (Backstage sign-in)
 │   └── global-not-found.tsx # 404 page for unknown routes and locales
 ├── components/
+│   ├── backstage/         # Backstage dashboard: bars, filters, Visit timelines
 │   ├── layout/            # Header, Footer, Logo, LocaleSwitcher, MobileNav, ContactDropdown, NotFound
 │   ├── sections/          # Hero, About (includes Education), Experience, Projects, Skills, Volunteer
 │   │   └── [section]/     # Sub-components (AboutBio, EducationItem, …)
@@ -47,9 +50,10 @@ src/
 │   ├── localeRedirect.ts  # Which locale redirect a path needs (/ and wrong case)
 │   ├── getDictionary.ts   # Dictionary loader
 │   └── LocaleProvider.tsx # Locale context
-├── lib/                   # db.ts (Prisma client)
+├── lib/                   # db.ts (Prisma client), analytics/ (recording), backstage/ (Owner rule, readers)
 ├── test/                  # Global test setup + accessibility tests
 ├── types/                 # Shared global types only
+├── auth.ts                # Auth.js: GitHub only, JWT sessions, only the Owner signs in
 └── proxy.ts               # Locale redirects: / → default locale, /pt-br → /pt-BR
 prisma/
 └── schema.prisma          # Database schema
@@ -89,6 +93,7 @@ If a component is purely presentational with no state/effects, keep it as a serv
 - One JSON file per section (common.json, hero.json, about.json, etc.)
 - All user-facing text MUST use the translation system, never hardcode strings
 - Type-safe: translation keys are typed
+- Exception: Backstage (`app/backstage/`) is the Owner's English-only area, so its text is written in place
 
 ## Styling Rules
 
@@ -105,6 +110,7 @@ If a component is purely presentational with no state/effects, keep it as a serv
 - `src/proxy.ts` (Next 16 request proxy) applies `localeRedirect`: `/` → default locale (307), wrong-case locales → canonical spelling (308)
 - Never expose API keys or secrets in client components
 - Use environment variables for all sensitive config
+- Backstage access: `backstageAccess` (src/lib/backstage/) is the only place the Owner rule lives; it fails closed when `OWNER_GITHUB_ID` is unset. Env vars: `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `OWNER_GITHUB_ID` (see `.env.example`)
 - Prisma client only in server-side code (lib/, api/, server components)
 
 ## Git
