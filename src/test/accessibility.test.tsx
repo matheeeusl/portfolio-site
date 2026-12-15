@@ -154,38 +154,43 @@ describe("Accessibility (WCAG AA)", () => {
     15000,
   );
 
-  it(
-    "has no violations on the Backstage dashboard",
-    async () => {
+  it.each(["breakdown", "visits"] as const)(
+    "has no violations on the Backstage dashboard's %s tab",
+    async (view) => {
       const at = (iso: string) => new Date(iso);
+      const visit = (id: string, target: string) => ({
+        id,
+        source: "linkedin",
+        deviceClass: "mobile",
+        startedAt: at("2026-12-14T12:00:00Z"),
+        events: [
+          { kind: "page-view" as const, locale: "en", at: at("2026-12-14T12:00:00Z") },
+          { kind: "click" as const, target, at: at("2026-12-14T12:00:42Z") },
+        ],
+      });
       const { container } = render(
         <main>
           <Dashboard
             range="30d"
             source="linkedin"
+            view={view}
+            now={at("2026-12-15T19:00:00Z")}
             data={{
-              pageViewsPerDay: [
-                { day: "2026-12-14", count: 3 },
-                { day: "2026-12-15", count: 1 },
+              visitsPerDay: [
+                { day: "2026-12-14", visits: 3, engaged: 1 },
+                { day: "2026-12-15", visits: 1, engaged: 0 },
+              ],
+              sources: [{ source: "linkedin", visits: 2, engaged: 1 }],
+              clicks: [
+                { group: "project", targets: [{ key: "project:shop:repo", count: 1 }] },
+                { group: "section", targets: [{ key: "section:about", count: 1 }] },
               ],
               pageViewsPerLocale: [{ key: "en", count: 4 }],
-              pageViewsPerDeviceClass: [{ key: "mobile", count: 4 }],
-              sources: [{ source: "linkedin", visits: 2, visitsWithClick: 1 }],
-              clicks: [{ group: "project", targets: [{ key: "project:shop:repo", count: 1 }] }],
+              visitsPerDeviceClass: [{ key: "mobile", count: 4 }],
               botViews: 5,
+              lastVisitAt: at("2026-12-15T16:00:00Z"),
             }}
-            visits={[
-              {
-                id: "v1",
-                source: "linkedin",
-                deviceClass: "mobile",
-                startedAt: at("2026-12-14T12:00:00Z"),
-                events: [
-                  { kind: "page-view", locale: "en", at: at("2026-12-14T12:00:00Z") },
-                  { kind: "click", target: "project:shop:repo", at: at("2026-12-14T12:00:42Z") },
-                ],
-              },
-            ]}
+            visits={[visit("v1", "project:shop:repo"), visit("v2", "section:about")]}
           />
         </main>,
       );

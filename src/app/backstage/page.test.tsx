@@ -19,12 +19,13 @@ vi.mock("@/auth", () => ({ signIn: vi.fn(), signOut: vi.fn() }));
 import BackstagePage from "./page";
 
 const empty: Dashboard = {
-  pageViewsPerDay: [{ day: "2026-12-15", count: 0 }],
-  pageViewsPerLocale: [],
-  pageViewsPerDeviceClass: [],
+  visitsPerDay: [{ day: "2026-12-15", visits: 0, engaged: 0 }],
   sources: [],
   clicks: [],
+  pageViewsPerLocale: [],
+  visitsPerDeviceClass: [],
   botViews: 0,
+  lastVisitAt: null,
 };
 
 async function renderPage(searchParams: Record<string, string | string[]> = {}) {
@@ -58,13 +59,31 @@ describe("Backstage page", () => {
   it("shows the Owner the dashboard for the range and Source in the URL", async () => {
     ownerAccess.mockResolvedValue("dashboard");
 
-    await renderPage({ range: "7d", source: "linkedin" });
+    await renderPage({ range: "30d", source: "linkedin" });
 
-    expect(readDashboard).toHaveBeenCalledWith(expect.objectContaining({ key: "7d" }));
-    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "7d" }), source: "linkedin" });
+    expect(readDashboard).toHaveBeenCalledWith(expect.objectContaining({ key: "30d" }), "linkedin");
+    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "30d" }), source: "linkedin" });
     expect(screen.getByRole("heading", { level: 1, name: "Backstage" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Visits from linkedin" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source: linkedin, remove filter" })).toBeInTheDocument();
+  });
+
+  it("opens on the Breakdown", async () => {
+    ownerAccess.mockResolvedValue("dashboard");
+
+    await renderPage();
+
+    expect(screen.getByRole("link", { name: "Breakdown" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("region", { name: "Visits per day" })).toBeInTheDocument();
+  });
+
+  it("shows the Visits tab for view=visits", async () => {
+    ownerAccess.mockResolvedValue("dashboard");
+
+    await renderPage({ view: "visits" });
+
+    expect(screen.getByRole("link", { name: "Visits (0)" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("region", { name: "Visits per day" })).not.toBeInTheDocument();
   });
 
   it("reads all Sources and the default range when the URL has none", async () => {
@@ -72,7 +91,7 @@ describe("Backstage page", () => {
 
     await renderPage();
 
-    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "30d" }), source: undefined });
+    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "7d" }), source: undefined });
   });
 
   it("uses the first Source when the param is repeated", async () => {
