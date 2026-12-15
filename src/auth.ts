@@ -32,7 +32,11 @@ function githubIdOf(profile: Profile | undefined): string | undefined {
  * AUTH_GITHUB_SECRET; the Owner is OWNER_GITHUB_ID.
  */
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [GitHub],
+  providers: [
+    // GitHub's sign-in callback names its issuer (RFC 9207) and Auth.js checks
+    // it; @auth/core before 0.41.3 leaves it unset and refuses every callback.
+    GitHub({ issuer: "https://github.com/login/oauth" }),
+  ],
   session: { strategy: "jwt" },
   pages: {
     signIn: "/backstage",
