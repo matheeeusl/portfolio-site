@@ -35,7 +35,7 @@ src/
 │   ├── api/auth/          # Auth.js endpoints (Backstage sign-in)
 │   └── global-not-found.tsx # 404 page for unknown routes and locales
 ├── components/
-│   ├── backstage/         # Backstage dashboard: bars, filters, Visit timelines
+│   ├── backstage/         # Backstage dashboard: headline, Breakdown (chart, tables), Visits by day
 │   ├── layout/            # Header, Footer, Logo, LocaleSwitcher, MobileNav, ContactDropdown, NotFound
 │   ├── sections/          # Hero, About (includes Education), Experience, Projects, Skills, Volunteer
 │   │   └── [section]/     # Sub-components (AboutBio, EducationItem, …)
