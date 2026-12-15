@@ -1,88 +1,69 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import type { Dashboard as DashboardData } from "@/lib/backstage/readDashboard";
+import type { VisitSummary } from "@/lib/backstage/readVisits";
 import { Dashboard } from "./Dashboard";
 
+// Tue 15 Dec 2026, 16:00 in Brasília.
+const now = new Date("2026-12-15T19:00:00Z");
+
 const data: DashboardData = {
-  pageViewsPerDay: [
-    { day: "2026-12-14", count: 3 },
-    { day: "2026-12-15", count: 1 },
+  visitsPerDay: [
+    { day: "2026-12-14", visits: 3, engaged: 1 },
+    { day: "2026-12-15", visits: 2, engaged: 1 },
   ],
-  pageViewsPerLocale: [
-    { key: "en", count: 3 },
-    { key: "pt-BR", count: 1 },
-  ],
-  pageViewsPerDeviceClass: [{ key: "mobile", count: 4 }],
   sources: [
-    { source: "linkedin", visits: 3, visitsWithClick: 2 },
-    { source: "direct", visits: 1, visitsWithClick: 0 },
+    { source: "linkedin", visits: 3, engaged: 2 },
+    { source: "direct", visits: 2, engaged: 0 },
   ],
-  clicks: [
-    { group: "project", targets: [{ key: "project:shop:repo", count: 2 }] },
-    { group: "contact", targets: [{ key: "contact:email-copy", count: 1 }] },
-  ],
+  clicks: [{ group: "contact", targets: [{ key: "contact:email-copy", count: 1 }] }],
+  pageViewsPerLocale: [{ key: "en", count: 6 }],
+  visitsPerDeviceClass: [{ key: "mobile", count: 5 }],
   botViews: 17,
+  lastVisitAt: new Date("2026-12-15T16:00:00Z"),
 };
 
-function section(name: string) {
-  return screen.getByRole("region", { name });
-}
+const visit: VisitSummary = {
+  id: "v1",
+  source: "linkedin",
+  deviceClass: "mobile",
+  startedAt: new Date("2026-12-15T16:00:00Z"),
+  events: [{ kind: "page-view", locale: "en", at: new Date("2026-12-15T16:00:00Z") }],
+};
 
 describe("Dashboard", () => {
-  it("shows Page Views per day, locale and Device Class", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
+  it("leads with the last Visit and the range's totals", () => {
+    render(<Dashboard data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
 
-    expect(within(section("Page Views per day")).getByText("4 Page Views")).toBeInTheDocument();
-    expect(within(section("Locales")).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["en3", "pt-BR1"]);
-    expect(within(section("Device Classes")).getByRole("listitem")).toHaveTextContent("mobile4");
+    expect(screen.getByTestId("headline")).toHaveTextContent("Last Visit 3 h ago · 5 Visits · 2 Engaged");
   });
 
-  it("shows Visits per Source, and those with a Click, leaving out Sources without one", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
+  it("opens on the Breakdown: the chart, Sources, Clicks and small print", () => {
+    render(<Dashboard data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
 
-    const sources = section("Sources");
-    expect(within(sources).getByRole("list", { name: "Visits per Source" }).textContent).toBe("linkedin3direct1");
-    expect(within(sources).getByRole("list", { name: "Visits with a Click per Source" }).textContent).toBe("linkedin2");
+    expect(screen.getByRole("region", { name: "Visits per day" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Sources" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Clicks" })).toBeInTheDocument();
+    expect(screen.getByTestId("small-print")).toHaveTextContent("17 Bot Views, not counted");
+    expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
 
-  it("scales Visits with a Click to the busiest Source's Visits, so the two lists compare", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
+  it("shows the Visits on their tab, with the range's total for the cap", () => {
+    render(<Dashboard data={data} visits={[visit]} range="7d" view="visits" now={now} />);
 
-    const list = within(section("Sources")).getByRole("list", { name: "Visits with a Click per Source" });
-    expect(within(list).getByTestId("bar").style.width).toBe(`${(2 / 3) * 100}%`);
+    expect(screen.getByRole("link", { name: "Visits (5)" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("article")).toHaveTextContent("13:00 · linkedin · mobile");
+    expect(screen.getByText("Newest 1 of 5 Visits")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Visits per day" })).not.toBeInTheDocument();
   });
 
-  it("shows Clicks per group, naming targets without the group", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
+  it("keeps the Source filter in every link", () => {
+    render(<Dashboard data={data} visits={[]} range="30d" source="linkedin" view="breakdown" now={now} />);
 
-    const clicks = section("Clicks");
-    expect(within(clicks).getByRole("list", { name: "Projects" }).textContent).toBe("shop:repo2");
-    expect(within(clicks).getByRole("list", { name: "Contact" }).textContent).toBe("email-copy1");
-    expect(within(clicks).queryByRole("list", { name: "Sections" })).not.toBeInTheDocument();
-  });
-
-  it("says so when the range has no Clicks", () => {
-    render(<Dashboard data={{ ...data, clicks: [] }} visits={[]} range="30d" />);
-
-    expect(within(section("Clicks")).getByText("Nothing in this range.")).toBeInTheDocument();
-  });
-
-  it("shows the Bot View count", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
-
-    expect(within(section("Bot Views")).getByText("17")).toBeInTheDocument();
-  });
-
-  it("offers the range's Sources as filters and lists the Visits", () => {
-    render(<Dashboard data={data} visits={[]} range="7d" source="linkedin" />);
-
-    expect(screen.getByRole("link", { name: "direct" })).toHaveAttribute("href", "/backstage?range=7d&source=direct");
-    expect(within(section("Visits from linkedin")).getByText("No Visits in this range.")).toBeInTheDocument();
-  });
-
-  it("titles the Visits list without a filter", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" />);
-
-    expect(section("Latest Visits")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source: linkedin, remove filter" })).toHaveAttribute("href", "/backstage?range=30d");
+    expect(screen.getByRole("link", { name: "Visits (5)" })).toHaveAttribute(
+      "href",
+      "/backstage?range=30d&source=linkedin&view=visits",
+    );
   });
 });

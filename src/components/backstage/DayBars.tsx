@@ -1,58 +1,92 @@
+import type { DayCount } from "@/lib/backstage/readDashboard";
+import { engagedBg, muted, nothing, visitBg } from "./styles";
+
 interface DayBarsProps {
-  /** One entry per UTC day, `YYYY-MM-DD`, in order. */
-  days: { day: string; count: number }[];
+  /** One entry per Brasília day, in order. */
+  days: DayCount[];
+  /** Today's Brasília day, `YYYY-MM-DD`, to label it. */
+  today: string;
+}
+
+/** `Mon` for a `YYYY-MM-DD` day. */
+function weekday(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
 }
 
 /**
- * Page Views per day as columns from one baseline. Only the total, the
- * busiest day and the first and last dates are written out; each column's
- * count is on hover, and every day is in a table for screen readers.
+ * Visits per day as columns, the Engaged ones at the bottom of each. On a
+ * week each column's number and weekday are written out; on longer ranges the
+ * number is on hover. Every day is in a table for screen readers.
  */
-export const DayBars = ({ days }: DayBarsProps) => {
-  const total = days.reduce((sum, d) => sum + d.count, 0);
-  if (total === 0) {
-    return <p className="text-sm text-gray-500 dark:text-slate-400">No Page Views in this range.</p>;
-  }
+export const DayBars = ({ days, today }: DayBarsProps) => {
+  const busiest = Math.max(0, ...days.map((d) => d.visits));
+  if (busiest === 0) return <p className={`text-sm ${muted}`}>{nothing}</p>;
 
-  const busiest = days.reduce((top, d) => (d.count > top.count ? d : top));
+  const written = days.length <= 7;
 
   return (
     <figure>
-      <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-2" aria-hidden="true">
-        <span className="text-2xl font-semibold tabular-nums">{total} Page Views</span>
-        <span className="text-sm text-gray-500 dark:text-slate-400">
-          Busiest day: {busiest.day}, {busiest.count}
-        </span>
-      </figcaption>
-      <div className="flex h-32 items-end gap-0.5 border-b border-gray-200 dark:border-slate-800" aria-hidden="true">
+      <div className="flex h-44 items-end gap-1 border-b border-gray-200 dark:border-slate-800" aria-hidden="true">
         {days.map((d) => (
-          <div key={d.day} className="flex h-full min-w-0 flex-1 items-end justify-center">
+          <div
+            key={d.day}
+            data-testid="day-column"
+            title={`${d.day}: ${d.visits} Visits, ${d.engaged} Engaged`}
+            className="flex h-full min-w-0 flex-1 flex-col items-center justify-end hover:opacity-80"
+          >
+            {written && <span className="mb-1 text-xs tabular-nums text-gray-600 dark:text-slate-300">{d.visits}</span>}
             <div
               data-testid="day-bar"
-              title={`${d.day}: ${d.count}`}
-              className="w-full max-w-6 rounded-t bg-blue-500 hover:bg-blue-600 dark:bg-blue-400 dark:hover:bg-blue-300"
-              style={{ height: `${(d.count / busiest.count) * 100}%` }}
-            />
+              className={`flex w-full ${written ? "max-w-12" : "max-w-5"} flex-col-reverse overflow-hidden rounded-t`}
+              style={{ height: `${(d.visits / busiest) * 100}%` }}
+            >
+              <div
+                data-testid="engaged-part"
+                className={engagedBg}
+                style={{ height: `${d.visits === 0 ? 0 : (d.engaged / d.visits) * 100}%` }}
+              />
+              <div className={`flex-1 ${visitBg}`} />
+            </div>
           </div>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-xs text-gray-500 dark:text-slate-400" aria-hidden="true">
-        <span>{days[0].day}</span>
-        <span>{days[days.length - 1].day}</span>
+      <div className={`mt-1 flex text-xs ${muted}`} aria-hidden="true">
+        {written ? (
+          days.map((d) => (
+            <span key={d.day} data-testid="day-label" className="flex-1 text-center">
+              {d.day === today ? "today" : weekday(d.day)}
+            </span>
+          ))
+        ) : (
+          <>
+            <span className="flex-1">{days[0].day}</span>
+            <span>today</span>
+          </>
+        )}
       </div>
+      <figcaption className={`mt-3 flex gap-4 text-xs ${muted}`} aria-hidden="true">
+        <span className="flex items-center gap-1.5">
+          <span className={`size-2.5 rounded-sm ${visitBg}`} /> Visits
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className={`size-2.5 rounded-sm ${engagedBg}`} /> Engaged Visits
+        </span>
+      </figcaption>
       <table className="sr-only">
-        <caption>Page Views per day</caption>
+        <caption>Visits per day</caption>
         <thead>
           <tr>
             <th scope="col">Day</th>
-            <th scope="col">Page Views</th>
+            <th scope="col">Visits</th>
+            <th scope="col">Engaged</th>
           </tr>
         </thead>
         <tbody>
           {days.map((d) => (
             <tr key={d.day}>
               <td>{d.day}</td>
-              <td>{d.count}</td>
+              <td>{d.visits}</td>
+              <td>{d.engaged}</td>
             </tr>
           ))}
         </tbody>

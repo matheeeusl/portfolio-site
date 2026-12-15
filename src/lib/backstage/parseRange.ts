@@ -1,17 +1,17 @@
+import { addDays, brasiliaDay, startOfBrasiliaDay } from "./backstageTime";
+
 const rangeDays = { "7d": 7, "30d": 30, "90d": 90 } as const;
 
 export type RangeKey = keyof typeof rangeDays;
 
-export const defaultRange: RangeKey = "30d";
+export const defaultRange: RangeKey = "7d";
 
-/** Whole UTC days ending today: from `start` (inclusive) to `end` (exclusive). */
+/** Whole Brasília days ending today: from `start` (inclusive) to `end` (exclusive). */
 export interface Range {
   key: RangeKey;
   start: Date;
   end: Date;
 }
-
-const dayMs = 24 * 60 * 60 * 1000;
 
 function isRangeKey(value: string): value is RangeKey {
   return Object.hasOwn(rangeDays, value);
@@ -28,13 +28,10 @@ export function parseRange(
   const value = Array.isArray(param) ? param[0] : param;
   const key = value !== undefined && isRangeKey(value) ? value : defaultRange;
 
-  const today = Date.UTC(
-    now.getUTCFullYear(),
-    now.getUTCMonth(),
-    now.getUTCDate(),
-  );
-  const end = new Date(today + dayMs);
-  const start = new Date(end.getTime() - rangeDays[key] * dayMs);
-
-  return { key, start, end };
+  const today = brasiliaDay(now);
+  return {
+    key,
+    start: startOfBrasiliaDay(addDays(today, 1 - rangeDays[key])),
+    end: startOfBrasiliaDay(addDays(today, 1)),
+  };
 }
