@@ -33,6 +33,12 @@ describe("BarList", () => {
     expect(bars.map((bar) => bar.style.width)).toEqual(["100%", "25%"]);
   });
 
+  it("can scale bars to a given maximum, to compare with another list", () => {
+    render(<BarList label="Visits with a Click" items={[{ key: "linkedin", count: 2 }]} scaleTo={8} />);
+
+    expect(screen.getByTestId("bar").style.width).toBe("25%");
+  });
+
   it("can show a label other than the key", () => {
     render(<BarList label="Clicks" items={[{ key: "project:shop:repo", count: 1 }]} labelOf={() => "shop · repo"} />);
 

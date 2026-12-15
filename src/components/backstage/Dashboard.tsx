@@ -66,7 +66,11 @@ export const Dashboard = ({ data, visits, range, source }: DashboardProps) => {
           </div>
           <div>
             <h3 className="mb-2 text-sm font-medium">Visits with a Click</h3>
-            <BarList label="Visits with a Click per Source" items={clickingPerSource} />
+            <BarList
+              label="Visits with a Click per Source"
+              items={clickingPerSource}
+              scaleTo={Math.max(0, ...visitsPerSource.map((s) => s.count))}
+            />
           </div>
         </div>
       </Panel>

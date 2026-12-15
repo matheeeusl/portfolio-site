@@ -45,6 +45,13 @@ describe("Dashboard", () => {
     expect(within(sources).getByRole("list", { name: "Visits with a Click per Source" }).textContent).toBe("linkedin2");
   });
 
+  it("scales Visits with a Click to the busiest Source's Visits, so the two lists compare", () => {
+    render(<Dashboard data={data} visits={[]} range="30d" />);
+
+    const list = within(section("Sources")).getByRole("list", { name: "Visits with a Click per Source" });
+    expect(within(list).getByTestId("bar").style.width).toBe(`${(2 / 3) * 100}%`);
+  });
+
   it("shows Clicks per group, naming targets without the group", () => {
     render(<Dashboard data={data} visits={[]} range="30d" />);
 
