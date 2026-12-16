@@ -38,6 +38,17 @@ export interface CatalogEntry {
   years?: { start: number; end?: number };
 }
 
+/** A degree in her Education: its text is under the same id in the dictionaries. */
+export type EducationEntryId = keyof MelissaDictionary["education"]["entries"];
+
+export interface EducationEntry {
+  id: EducationEntryId;
+  /** The Dewey class of the degree's field, e.g. "020.711" (library science education). */
+  callNumber: string;
+  /** The year she finished. Unknown: a placeholder shows. */
+  year?: number;
+}
+
 export interface MelissaData {
   /** Her name as the hero writes it, on two lines. */
   name: { first: string; last: string };
@@ -46,6 +57,8 @@ export interface MelissaData {
   portrait?: MelissaPhoto;
   /** Every post she has held, in any order: the Catalog shows newest first. */
   catalog: CatalogEntry[];
+  /** Her degrees, in the order the Education section shows them. */
+  education: EducationEntry[];
 }
 
 export const melissa: MelissaData = {
@@ -59,5 +72,10 @@ export const melissa: MelissaData = {
     { id: "masc", callNumber: "069" },
     { id: "pharmacy", callNumber: "615.4" },
     { id: "bakery", callNumber: "641.8653" },
+  ],
+  education: [
+    { id: "libraryScience", callNumber: "020.711" },
+    { id: "pedagogy", callNumber: "370.711" },
+    { id: "libraryManagement", callNumber: "025.1" },
   ],
 };

@@ -15,6 +15,10 @@ vi.mock("@/data/melissa", () => ({
       { id: "catarinense", callNumber: "027.8", years: { start: 2026 } },
       { id: "masc", callNumber: "069" },
     ],
+    education: [
+      { id: "libraryScience", callNumber: "020.711", year: 2020 },
+      { id: "libraryManagement", callNumber: "025.1" },
+    ],
   },
 }));
 
@@ -72,6 +76,14 @@ describe("Melissa's home page", () => {
 
     expect(screen.getByRole("main")).toContainElement(
       screen.getByRole("region", { name: "Catalog" }),
+    );
+  });
+
+  it("follows the Catalog with her Education", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "Education" }),
     );
   });
 });
