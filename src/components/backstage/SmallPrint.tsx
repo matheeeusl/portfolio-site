@@ -13,12 +13,12 @@ function shares(counts: Count[]): string {
   return counts.map((c) => `${c.key} ${c.count} (${Math.round((c.count / total) * 100)}%)`).join(" · ");
 }
 
-/** Locales, Device Classes and Bot Views in one line: there when wanted, out of the way. */
+/** Locales, Device Classes and Bot Views in one line; Bot Views have no Site, so they cover the domain. */
 export const SmallPrint = ({ locales, deviceClasses, botViews }: SmallPrintProps) => {
   const parts = [
     locales.length > 0 ? `Page Views: ${shares(locales)}` : null,
     deviceClasses.length > 0 ? `Visits: ${shares(deviceClasses)}` : null,
-    `${botViews} Bot Views, not counted`,
+    `${botViews} Bot Views on the whole domain (both Sites), not counted`,
   ].filter((p) => p !== null);
 
   return (

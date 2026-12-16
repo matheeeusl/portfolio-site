@@ -19,13 +19,13 @@ describe("SmallPrint", () => {
     );
 
     expect(screen.getByTestId("small-print")).toHaveTextContent(
-      "Page Views: pt-BR 41 (62%) · en 25 (38%) | Visits: desktop 3 (75%) · mobile 1 (25%) | 14 Bot Views, not counted",
+      "Page Views: pt-BR 41 (62%) · en 25 (38%) | Visits: desktop 3 (75%) · mobile 1 (25%) | 14 Bot Views on the whole domain (both Sites), not counted",
     );
   });
 
   it("gives only the Bot Views when the range had no Visits", () => {
     render(<SmallPrint locales={[]} deviceClasses={[]} botViews={2} />);
 
-    expect(screen.getByTestId("small-print")).toHaveTextContent(/^2 Bot Views, not counted$/);
+    expect(screen.getByTestId("small-print")).toHaveTextContent(/^2 Bot Views on the whole domain \(both Sites\), not counted$/);
   });
 });

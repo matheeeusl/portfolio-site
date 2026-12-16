@@ -2,6 +2,7 @@ import { brasiliaDay, clockTime, dayHeading, fullTime } from "@/lib/backstage/ba
 import { isEngagedClick } from "@/lib/backstage/isEngagedClick";
 import type { VisitEvent, VisitSummary } from "@/lib/backstage/readVisits";
 import { clickTargetLabel } from "./clickTargetLabel";
+import { sourceText } from "./SourceName";
 import { engagedText, muted, nothing } from "./styles";
 
 /** Time since the Visit started, as `+m:ss`. */
@@ -46,7 +47,7 @@ const VisitHeading = ({ visit }: { visit: VisitSummary }) => (
     </span>
     <span className={muted}>
       {" · "}
-      {visit.source} · {visit.deviceClass}
+      {sourceText(visit.source)} · {visit.deviceClass}
     </span>
   </h4>
 );

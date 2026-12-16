@@ -62,6 +62,14 @@ describe("VisitList", () => {
     ]);
   });
 
+  it("names a Visit from the other Site by that Site", () => {
+    render(<VisitList visits={[{ ...engaged, source: "site:melissa" }]} total={1} now={now} />);
+
+    expect(within(screen.getByRole("article")).getByRole("heading", { level: 4 })).toHaveTextContent(
+      "09:00 · Melissa's Site · mobile",
+    );
+  });
+
   it("folds any other Visit into one line that opens to its timeline", () => {
     render(<VisitList visits={[browsing]} total={1} now={now} />);
 

@@ -1,3 +1,4 @@
+import type { Site } from "@/types";
 import { db } from "@/lib/db";
 import type { Range } from "./parseRange";
 
@@ -19,13 +20,21 @@ export interface VisitSummary {
 const maxVisits = 50;
 
 /**
- * The newest Visits that started in the range, optionally only those from
- * one Source, each with its timeline. Page Views and Clicks are capped per
+ * The newest Visits to a Site that started in the range, optionally only
+ * those from one Source, each with its timeline. Page Views and Clicks are capped per
  * Visit when recorded, so a timeline stays short.
  */
-export async function readVisits({ range, source }: { range: Range; source?: string }): Promise<VisitSummary[]> {
+export async function readVisits({
+  range,
+  site,
+  source,
+}: {
+  range: Range;
+  site: Site;
+  source?: string;
+}): Promise<VisitSummary[]> {
   const visits = await db.visit.findMany({
-    where: { startedAt: { gte: range.start, lt: range.end }, source },
+    where: { startedAt: { gte: range.start, lt: range.end }, site, source },
     orderBy: [{ startedAt: "desc" }, { id: "desc" }],
     take: maxVisits,
     select: {

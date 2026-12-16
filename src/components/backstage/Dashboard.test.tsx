@@ -33,23 +33,23 @@ const visit: VisitSummary = {
 
 describe("Dashboard", () => {
   it("leads with the last Visit and the range's totals", () => {
-    render(<Dashboard data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
+    render(<Dashboard site="matheus" data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
 
     expect(screen.getByTestId("headline")).toHaveTextContent("Last Visit 3 h ago · 5 Visits · 2 Engaged");
   });
 
   it("opens on the Breakdown: the chart, Sources, Clicks and small print", () => {
-    render(<Dashboard data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
+    render(<Dashboard site="matheus" data={data} visits={[visit]} range="7d" view="breakdown" now={now} />);
 
     expect(screen.getByRole("region", { name: "Visits per day" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Sources" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Clicks" })).toBeInTheDocument();
-    expect(screen.getByTestId("small-print")).toHaveTextContent("17 Bot Views, not counted");
+    expect(screen.getByTestId("small-print")).toHaveTextContent("17 Bot Views on the whole domain (both Sites), not counted");
     expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
 
   it("shows the Visits on their tab, with the range's total for the cap", () => {
-    render(<Dashboard data={data} visits={[visit]} range="7d" view="visits" now={now} />);
+    render(<Dashboard site="matheus" data={data} visits={[visit]} range="7d" view="visits" now={now} />);
 
     expect(screen.getByRole("link", { name: "Visits (5)" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("article")).toHaveTextContent("13:00 · linkedin · mobile");
@@ -58,7 +58,7 @@ describe("Dashboard", () => {
   });
 
   it("keeps the Source filter in every link", () => {
-    render(<Dashboard data={data} visits={[]} range="30d" source="linkedin" view="breakdown" now={now} />);
+    render(<Dashboard site="matheus" data={data} visits={[]} range="30d" source="linkedin" view="breakdown" now={now} />);
 
     expect(screen.getByRole("link", { name: "Source: linkedin, remove filter" })).toHaveAttribute("href", "/backstage?range=30d");
     expect(screen.getByRole("link", { name: "Visits (5)" })).toHaveAttribute(

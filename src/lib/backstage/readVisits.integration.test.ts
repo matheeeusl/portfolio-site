@@ -45,7 +45,7 @@ async function click(visitId: string, target: string, now: Date) {
 
 describe("readVisits", () => {
   it("is empty when nothing was recorded", async () => {
-    expect(await readVisits({ range })).toEqual([]);
+    expect(await readVisits({ range, site: "matheus" })).toEqual([]);
   });
 
   it("shows a Visit with its Page Views and Clicks in the order they happened", async () => {
@@ -54,7 +54,7 @@ describe("readVisits", () => {
     await view(id, "/matheus/pt-BR", at("2026-12-14T12:01:00Z"));
     await click(id, "contact:email-copy", at("2026-12-14T12:02:00Z"));
 
-    expect(await readVisits({ range })).toEqual([
+    expect(await readVisits({ range, site: "matheus" })).toEqual([
       {
         id,
         source: "linkedin",
@@ -74,7 +74,7 @@ describe("readVisits", () => {
     const id = await startVisit({ now: at("2026-12-14T12:00:00Z") });
     await click(id, "section:about", at("2026-12-14T12:00:00Z"));
 
-    const [visit] = await readVisits({ range });
+    const [visit] = await readVisits({ range, site: "matheus" });
     expect(visit.events.map((e) => e.kind)).toEqual(["page-view", "click"]);
   });
 
@@ -82,7 +82,7 @@ describe("readVisits", () => {
     const older = await startVisit({ now: at("2026-12-13T09:00:00Z") });
     const newer = await startVisit({ now: at("2026-12-15T09:00:00Z") });
 
-    expect((await readVisits({ range })).map((v) => v.id)).toEqual([newer, older]);
+    expect((await readVisits({ range, site: "matheus" })).map((v) => v.id)).toEqual([newer, older]);
   });
 
   it("only lists Visits that started in the range", async () => {
@@ -90,7 +90,7 @@ describe("readVisits", () => {
     const inside = await startVisit({ now: at("2026-12-13T00:00:00Z") });
     await startVisit({ now: at("2026-12-16T00:00:00Z") });
 
-    expect((await readVisits({ range })).map((v) => v.id)).toEqual([inside]);
+    expect((await readVisits({ range, site: "matheus" })).map((v) => v.id)).toEqual([inside]);
   });
 
   it("filters by Source", async () => {
@@ -98,9 +98,17 @@ describe("readVisits", () => {
     await startVisit({ referrer: "https://www.google.com/" });
     await startVisit();
 
-    expect((await readVisits({ range, source: "linkedin" })).map((v) => v.id)).toEqual([fromLinkedIn]);
-    expect(await readVisits({ range, source: "nowhere" })).toEqual([]);
+    expect((await readVisits({ range, site: "matheus", source: "linkedin" })).map((v) => v.id)).toEqual([fromLinkedIn]);
+    expect(await readVisits({ range, site: "matheus", source: "nowhere" })).toEqual([]);
   });
+  it("lists only the chosen Site's Visits", async () => {
+    const mine = await startVisit({ path: "/matheus/en" });
+    const hers = await startVisit({ path: "/melissa/es" });
+
+    expect((await readVisits({ range, site: "matheus" })).map((v) => v.id)).toEqual([mine]);
+    expect((await readVisits({ range, site: "melissa" })).map((v) => v.id)).toEqual([hers]);
+  });
+
 
   it("shows at most the newest 50 Visits", async () => {
     const ids: string[] = [];
@@ -109,7 +117,7 @@ describe("readVisits", () => {
       ids.push(await startVisit({ now: time }));
     }
 
-    const listed = (await readVisits({ range })).map((v) => v.id);
+    const listed = (await readVisits({ range, site: "matheus" })).map((v) => v.id);
     expect(listed).toHaveLength(50);
     expect(listed[0]).toBe(ids[50]);
     expect(listed).not.toContain(ids[0]);

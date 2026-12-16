@@ -1,3 +1,4 @@
+import type { Site } from "@/types";
 import { db } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { addDays, backstageTimeZone, brasiliaDay } from "./backstageTime";
@@ -23,30 +24,38 @@ export interface DayCount {
 }
 
 /** Click Targets by kind, in the order Backstage shows them: what people acted on first. */
-export const clickGroups = ["project", "contact", "resume", "section"] as const;
+export const clickGroups = ["project", "contact", "site", "resume", "section"] as const;
 export type ClickGroup = (typeof clickGroups)[number];
 
 export interface Dashboard {
   /** One entry per Brasília day of the range, days without any as 0. */
   visitsPerDay: DayCount[];
-  /** Every Source with Visits in the range, filtered or not, most Visits first. */
+  /** Every Source with Visits to the Site in the range, filtered or not, most Visits first. */
   sources: SourceCount[];
   /** Only groups with Clicks; each group's targets most clicked first. */
   clicks: { group: ClickGroup; targets: Count[] }[];
   pageViewsPerLocale: Count[];
   visitsPerDeviceClass: Count[];
-  /** Summed over the stored (UTC) days the range covers; bots have no Source. */
+  /** Summed over the stored (UTC) days the range covers; bots have no Source or Site: domain-wide. */
   botViews: number;
-  /** When the newest Visit started, in or out of the range, or null if there are none. */
+  /** When the Site's newest Visit started, in or out of the range, or null if there are none. */
   lastVisitAt: Date | null;
 }
 
 /**
- * Everything the Backstage dashboard shows for a range, optionally for one
- * Source, counted in the database. "Engaged" repeats isEngagedClick's rule:
- * a Click on anything but a section link.
+ * Everything the Backstage dashboard shows for one Site and range, optionally
+ * for one Source, counted in the database. "Engaged" repeats isEngagedClick's
+ * rule: a Click on anything but a section link. Bot Views stay domain-wide.
  */
-export async function readDashboard({ start, end }: Range, source?: string): Promise<Dashboard> {
+export async function readDashboard({
+  range: { start, end },
+  site,
+  source,
+}: {
+  range: Range;
+  site: Site;
+  source?: string;
+}): Promise<Dashboard> {
   const sourceParam = source ?? null;
   const inRange = { gte: start, lt: end };
 
@@ -56,7 +65,7 @@ export async function readDashboard({ start, end }: Range, source?: string): Pro
              count(*)::int AS visits,
              (count(*) FILTER (WHERE ${engagedSql}))::int AS engaged
       FROM "Visit" v
-      WHERE v."startedAt" >= ${start} AND v."startedAt" < ${end}
+      WHERE v.site = ${site} AND v."startedAt" >= ${start} AND v."startedAt" < ${end}
         AND (${sourceParam}::text IS NULL OR v.source = ${sourceParam})
       GROUP BY day`,
     db.$queryRaw<SourceCount[]>`
@@ -64,28 +73,28 @@ export async function readDashboard({ start, end }: Range, source?: string): Pro
              count(*)::int AS visits,
              (count(*) FILTER (WHERE ${engagedSql}))::int AS engaged
       FROM "Visit" v
-      WHERE v."startedAt" >= ${start} AND v."startedAt" < ${end}
+      WHERE v.site = ${site} AND v."startedAt" >= ${start} AND v."startedAt" < ${end}
       GROUP BY v.source`,
     db.click.groupBy({
       by: ["target"],
-      where: { createdAt: inRange, visit: { source } },
+      where: { createdAt: inRange, visit: { site, source } },
       _count: { _all: true },
     }),
     db.pageView.groupBy({
       by: ["locale"],
-      where: { createdAt: inRange, visit: { source } },
+      where: { createdAt: inRange, visit: { site, source } },
       _count: { _all: true },
     }),
     db.visit.groupBy({
       by: ["deviceClass"],
-      where: { startedAt: inRange, source },
+      where: { startedAt: inRange, site, source },
       _count: { _all: true },
     }),
     db.botViewDay.aggregate({
       where: { day: { gte: utcDate(brasiliaDay(start)), lt: utcDate(brasiliaDay(end)) } },
       _sum: { count: true },
     }),
-    db.visit.findFirst({ where: { source }, orderBy: { startedAt: "desc" }, select: { startedAt: true } }),
+    db.visit.findFirst({ where: { site, source }, orderBy: { startedAt: "desc" }, select: { startedAt: true } }),
   ]);
 
   const onDay = new Map(perDay.map((row) => [row.day, row]));

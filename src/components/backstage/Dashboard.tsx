@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Site } from "@/types";
 import { brasiliaDay } from "@/lib/backstage/backstageTime";
 import type { RangeKey } from "@/lib/backstage/parseRange";
 import type { Dashboard as DashboardData } from "@/lib/backstage/readDashboard";
@@ -15,6 +16,7 @@ import { ViewTabs } from "./ViewTabs";
 import { muted } from "./styles";
 
 interface DashboardProps {
+  site: Site;
   data: DashboardData;
   visits: VisitSummary[];
   range: RangeKey;
@@ -35,19 +37,19 @@ const Region = ({ title, children }: { title: string; children: ReactNode }) => 
   );
 };
 
-/** Everything Backstage shows for a range: the headline, then the Breakdown or the Visits. */
-export const Dashboard = ({ data, visits, range, source, view, now }: DashboardProps) => {
+/** Everything Backstage shows for a Site and range: the headline, then the Breakdown or the Visits. */
+export const Dashboard = ({ site, data, visits, range, source, view, now }: DashboardProps) => {
   const total = data.visitsPerDay.reduce((sum, d) => sum + d.visits, 0);
   const engaged = data.visitsPerDay.reduce((sum, d) => sum + d.engaged, 0);
 
   return (
     <div className="space-y-6">
       <div className="space-y-4 rounded-2xl bg-gray-50 p-6 dark:bg-slate-900/60">
-        <Headline visits={total} engaged={engaged} lastVisitAt={data.lastVisitAt} range={range} source={source} now={now} />
-        <Filters range={range} source={source} view={view} />
+        <Headline site={site} visits={total} engaged={engaged} lastVisitAt={data.lastVisitAt} range={range} source={source} now={now} />
+        <Filters site={site} range={range} source={source} view={view} />
       </div>
 
-      <ViewTabs range={range} source={source} view={view} visits={total} />
+      <ViewTabs site={site} range={range} source={source} view={view} visits={total} />
 
       {view === "visits" ? (
         <VisitList visits={visits} total={total} now={now} />
@@ -58,7 +60,7 @@ export const Dashboard = ({ data, visits, range, source, view, now }: DashboardP
           </Region>
           <div className="grid gap-8 md:grid-cols-2">
             <Region title="Sources">
-              <SourcesTable sources={data.sources} range={range} source={source} view={view} />
+              <SourcesTable site={site} sources={data.sources} range={range} source={source} view={view} />
             </Region>
             <Region title="Clicks">
               <ClicksTable clicks={data.clicks} />

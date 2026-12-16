@@ -171,6 +171,7 @@ describe("Accessibility (WCAG AA)", () => {
       const { container } = render(
         <main>
           <Dashboard
+            site="matheus"
             range="30d"
             source="linkedin"
             view={view}
@@ -180,9 +181,13 @@ describe("Accessibility (WCAG AA)", () => {
                 { day: "2026-12-14", visits: 3, engaged: 1 },
                 { day: "2026-12-15", visits: 1, engaged: 0 },
               ],
-              sources: [{ source: "linkedin", visits: 2, engaged: 1 }],
+              sources: [
+                { source: "linkedin", visits: 2, engaged: 1 },
+                { source: "site:melissa", visits: 1, engaged: 0 },
+              ],
               clicks: [
                 { group: "project", targets: [{ key: "project:shop:repo", count: 1 }] },
+                { group: "site", targets: [{ key: "site:melissa", count: 1 }] },
                 { group: "section", targets: [{ key: "section:about", count: 1 }] },
               ],
               pageViewsPerLocale: [{ key: "en", count: 4 }],
