@@ -116,5 +116,29 @@
         "text": "Fazia bolos. [Uma frase sobre quais, e o que a cozinha me ensinou.]"
       }
     }
+  },
+  "education": {
+    "kicker": "003 · Ex Libris · Formação",
+    "title": "Formação",
+    "intro": "Minhas formações, como ex-libris: a etiqueta colada dentro do livro para dizer de quem ele é.",
+    "exLibris": "EX LIBRIS",
+    "yearPlaceholder": "[Ano]",
+    "entries": {
+      "libraryScience": {
+        "title": "Biblioteconomia",
+        "degree": "Bacharelado · Habilitação em Gestão da Informação",
+        "institution": "UDESC"
+      },
+      "pedagogy": {
+        "title": "Pedagogia",
+        "degree": "Licenciatura",
+        "institution": "UDESC"
+      },
+      "libraryManagement": {
+        "title": "Gestão de Bibliotecas",
+        "degree": "Pós-graduação (especialização)",
+        "institution": "[Universidade]"
+      }
+    }
   }
 }

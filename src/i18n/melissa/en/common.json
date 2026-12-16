@@ -116,5 +116,29 @@
         "text": "Made cakes. [A line on what kind, and what the kitchen taught me.]"
       }
     }
+  },
+  "education": {
+    "kicker": "003 · Ex Libris · Education",
+    "title": "Education",
+    "intro": "My degrees, as bookplates: the label pasted inside a book to say whose it is.",
+    "exLibris": "EX LIBRIS",
+    "yearPlaceholder": "[Year]",
+    "entries": {
+      "libraryScience": {
+        "title": "Library Science",
+        "degree": "Bachelor’s · Information Management track",
+        "institution": "UDESC"
+      },
+      "pedagogy": {
+        "title": "Pedagogy",
+        "degree": "Teaching degree (Licenciatura)",
+        "institution": "UDESC"
+      },
+      "libraryManagement": {
+        "title": "Library Management",
+        "degree": "Postgraduate specialization",
+        "institution": "[University]"
+      }
+    }
   }
 }

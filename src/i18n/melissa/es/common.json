@@ -116,5 +116,29 @@
         "text": "Hacía tortas. [Una frase sobre cuáles, y lo que la cocina me enseñó.]"
       }
     }
+  },
+  "education": {
+    "kicker": "003 · Ex Libris · Formación",
+    "title": "Formación",
+    "intro": "Mis títulos, como ex libris: la etiqueta pegada dentro de un libro para decir de quién es.",
+    "exLibris": "EX LIBRIS",
+    "yearPlaceholder": "[Año]",
+    "entries": {
+      "libraryScience": {
+        "title": "Bibliotecología",
+        "degree": "Licenciatura · Mención en Gestión de la Información",
+        "institution": "UDESC"
+      },
+      "pedagogy": {
+        "title": "Pedagogía",
+        "degree": "Profesorado (Licenciatura)",
+        "institution": "UDESC"
+      },
+      "libraryManagement": {
+        "title": "Gestión de Bibliotecas",
+        "degree": "Especialización de posgrado",
+        "institution": "[Universidad]"
+      }
+    }
   }
 }
