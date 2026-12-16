@@ -50,7 +50,7 @@ const at = (iso: string) => new Date(iso);
 /** Starts a Visit the real way, by its first Page View. */
 async function startVisit(overrides: Partial<PageViewInput> = {}): Promise<string> {
   const result = await recordPageView({
-    path: "/en",
+    path: "/matheus/en",
     ref: null,
     referrer: null,
     userAgent: desktop,
@@ -61,7 +61,7 @@ async function startVisit(overrides: Partial<PageViewInput> = {}): Promise<strin
   return result.visitId;
 }
 
-async function view(visitId: string, now: Date, path = "/en") {
+async function view(visitId: string, now: Date, path = "/matheus/en") {
   const result = await recordPageView({ path, visitId, ref: null, referrer: null, userAgent: desktop, now });
   if (result.kind !== "recorded") throw new Error(`no Page View: ${result.kind}`);
 }
@@ -196,9 +196,9 @@ describe("readDashboard", () => {
   });
 
   it("counts Page Views per locale, most first", async () => {
-    const a = await startVisit({ path: "/pt-BR" });
-    await view(a, t(1), "/pt-BR");
-    await view(a, t(2), "/en");
+    const a = await startVisit({ path: "/matheus/pt-BR" });
+    await view(a, t(1), "/matheus/pt-BR");
+    await view(a, t(2), "/matheus/en");
 
     expect((await readDashboard(range)).pageViewsPerLocale).toEqual([
       { key: "pt-BR", count: 2 },
@@ -220,11 +220,11 @@ describe("readDashboard", () => {
   });
 
   it("follows a Source filter everywhere but the Sources and Bot Views", async () => {
-    const fromLinkedin = await startVisit({ ref: "linkedin", userAgent: phone, path: "/pt-BR" });
+    const fromLinkedin = await startVisit({ ref: "linkedin", userAgent: phone, path: "/matheus/pt-BR" });
     await click(fromLinkedin, "contact:email", t(1));
-    const direct = await startVisit({ path: "/en" });
+    const direct = await startVisit({ path: "/matheus/en" });
     await click(direct, "resume:download", t(2));
-    await recordPageView({ path: "/en", ref: null, referrer: null, userAgent: bot, now: t(3) });
+    await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: bot, now: t(3) });
 
     const dashboard = await readDashboard(range, "linkedin");
     expect(dashboard.visitsPerDay[1]).toEqual({ day: "2026-12-14", visits: 1, engaged: 1 });
@@ -267,7 +267,7 @@ describe("readDashboard", () => {
       "2026-12-15T11:00:00Z",
       "2026-12-16T10:00:00Z", // after the range
     ]) {
-      await recordPageView({ path: "/en", ref: null, referrer: null, userAgent: bot, now: at(iso) });
+      await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: bot, now: at(iso) });
     }
 
     expect((await readDashboard(range)).botViews).toBe(3);

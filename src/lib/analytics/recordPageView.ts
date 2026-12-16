@@ -2,13 +2,14 @@ import type { Locale } from "@/types";
 import { db } from "@/lib/db";
 import { resolveLocale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
+import { ownerSitePath } from "@/lib/ownerSite";
 import { deviceClass } from "./deviceClass";
 import { isBot } from "./isBot";
 import { findLiveVisit } from "./liveVisit";
 import { source } from "./source";
 
 export interface PageViewInput {
-  /** The page's path, e.g. /en. */
+  /** The page's path, e.g. /matheus/en. */
   path: string;
   /** The Visit id the server gave this page load, absent on its first Page View. */
   visitId?: string;
@@ -71,12 +72,14 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
 }
 
 /**
- * The locale of a locale page's path (/en, /pt-BR), or null for any other
- * path. Wrong-case locales count as other paths: the proxy redirects them.
+ * The locale of an Owner's Site locale page's path (/matheus/en,
+ * /matheus/pt-BR), or null for any other path. Old root paths and wrong-case
+ * ones count as other paths: the proxy redirects them.
  */
 function localeOfPage(path: string): Locale | null {
-  if (!path.startsWith("/")) return null;
-  const resolved = resolveLocale(path.slice(1));
+  const prefix = `${ownerSitePath}/`;
+  if (!path.startsWith(prefix)) return null;
+  const resolved = resolveLocale(path.slice(prefix.length));
   return resolved.kind === "locale" ? resolved.locale : null;
 }
 

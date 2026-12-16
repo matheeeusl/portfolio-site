@@ -41,7 +41,7 @@ describe("NotFound", () => {
       link.getAttribute("href"),
     );
 
-    expect(hrefs).toEqual(["/en", "/pt-BR"]);
+    expect(hrefs).toEqual(["/matheus/en", "/matheus/pt-BR"]);
   });
 
   it("names each locale link by its language", () => {
@@ -49,11 +49,11 @@ describe("NotFound", () => {
 
     expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
       "href",
-      "/en",
+      "/matheus/en",
     );
     expect(screen.getByRole("link", { name: "Português" })).toHaveAttribute(
       "href",
-      "/pt-BR",
+      "/matheus/pt-BR",
     );
   });
 });

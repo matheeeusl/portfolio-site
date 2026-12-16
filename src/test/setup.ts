@@ -5,7 +5,7 @@ expect.extend(vitestAxeMatchers);
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
-  usePathname: () => "/en",
+  usePathname: () => "/matheus/en",
 }));
 
 // jsdom doesn't implement IntersectionObserver — provide a no-op stub.

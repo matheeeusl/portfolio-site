@@ -22,7 +22,7 @@ const at = (iso: string) => new Date(iso);
 /** Starts a Visit the real way, by its first Page View. */
 async function startVisit(overrides: Partial<PageViewInput> = {}): Promise<string> {
   const result = await recordPageView({
-    path: "/en",
+    path: "/matheus/en",
     ref: null,
     referrer: null,
     userAgent: desktop,
@@ -51,7 +51,7 @@ describe("readVisits", () => {
   it("shows a Visit with its Page Views and Clicks in the order they happened", async () => {
     const id = await startVisit({ ref: "linkedin", userAgent: phone, now: at("2026-12-14T12:00:00Z") });
     await click(id, "section:projects", at("2026-12-14T12:00:05Z"));
-    await view(id, "/pt-BR", at("2026-12-14T12:01:00Z"));
+    await view(id, "/matheus/pt-BR", at("2026-12-14T12:01:00Z"));
     await click(id, "contact:email-copy", at("2026-12-14T12:02:00Z"));
 
     expect(await readVisits({ range })).toEqual([

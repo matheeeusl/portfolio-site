@@ -1,6 +1,7 @@
 import type { Locale } from "@/types";
 import { getLocaleInfo, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { ownerLocalePath } from "@/lib/ownerSite";
 
 export const NotFound = ({ locale }: { locale: Locale }) => {
   const { notFound } = getDictionary(locale);
@@ -21,7 +22,7 @@ export const NotFound = ({ locale }: { locale: Locale }) => {
           {locales.map((target) => (
             <li key={target}>
               <a
-                href={`/${target}`}
+                href={ownerLocalePath(target)}
                 lang={target}
                 className="inline-block rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold transition-colors duration-200 hover:border-blue-500 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:border-slate-800 dark:hover:border-blue-400 dark:hover:text-blue-400"
               >

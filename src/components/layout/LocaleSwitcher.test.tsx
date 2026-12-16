@@ -1,7 +1,14 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+
+const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push }),
+  usePathname: () => "/matheus/en",
+}));
 
 function renderWithLocale(locale: "en" | "pt-BR") {
   return render(
@@ -38,8 +45,15 @@ describe("LocaleSwitcher", () => {
     ).toBeInTheDocument();
   });
 
-  it("is clickable without throwing", () => {
-    renderWithLocale("en");
-    expect(() => fireEvent.click(screen.getByRole("button"))).not.toThrow();
+  it.each([
+    ["en", "/matheus/pt-BR"],
+    ["pt-BR", "/matheus/en"],
+  ] as const)("goes from %s to the other locale's page at %s", (locale, target) => {
+    push.mockClear();
+    renderWithLocale(locale);
+
+    fireEvent.click(screen.getByRole("button"));
+
+    expect(push).toHaveBeenCalledWith(target);
   });
 });
