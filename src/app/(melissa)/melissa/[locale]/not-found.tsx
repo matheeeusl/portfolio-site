@@ -19,16 +19,16 @@ export default function MelissaNotFound() {
       id="content"
       className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 px-4 text-center"
     >
-      <p className="font-(family-name:--font-ibm-plex-mono) text-sm text-[#A84C2A] dark:text-[#E39A78]">
+      <p className="font-mel-mono text-sm text-mel-accent">
         404
       </p>
-      <h1 className="font-(family-name:--font-instrument-serif) text-4xl">
+      <h1 className="font-mel-serif text-4xl">
         {notFound.heading}
       </h1>
-      <p className="text-stone-600 dark:text-stone-300">{notFound.description}</p>
+      <p className="text-mel-soft">{notFound.description}</p>
       <a
         href={sitePath("melissa", locale)}
-        className="rounded-lg border border-[#A84C2A] px-4 py-2 text-sm font-semibold text-[#A84C2A] focus-visible:ring-2 focus-visible:ring-[#A84C2A] focus-visible:outline-none dark:border-[#E39A78] dark:text-[#E39A78]"
+        className="inline-flex min-h-11 items-center rounded-[10px] border border-mel-dash px-4 text-sm font-semibold text-mel-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mel-accent"
       >
         {notFound.home}
       </a>

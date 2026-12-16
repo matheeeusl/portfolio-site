@@ -36,7 +36,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F8F1EB" },
-    { media: "(prefers-color-scheme: dark)", color: "#1C1917" },
+    { media: "(prefers-color-scheme: dark)", color: "#1E1714" },
   ],
 };
 
@@ -71,7 +71,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/** Melissa's Site root layout: her fonts and warm cream/terracotta tokens. */
+/** Melissa's Site root layout: her fonts and Card Catalog tokens (src/app/melissa.css). */
 export default async function MelissaLayout({
   children,
   params,
@@ -88,11 +88,11 @@ export default async function MelissaLayout({
         <ThemeScript />
       </head>
       <body
-        className={`${instrumentSerif.variable} ${manrope.variable} ${ibmPlexMono.variable} min-h-screen antialiased font-(family-name:--font-manrope) bg-[#F8F1EB] text-stone-900 dark:bg-stone-900 dark:text-stone-100`}
+        className={`${instrumentSerif.variable} ${manrope.variable} ${ibmPlexMono.variable} min-h-screen bg-mel-bg font-mel-sans text-mel-text antialiased transition-colors duration-300`}
       >
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#A84C2A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-mel-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mel-on-accent focus:outline-none"
         >
           {dict.a11y.skipToContent}
         </a>

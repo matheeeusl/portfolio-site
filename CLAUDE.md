@@ -34,10 +34,12 @@ src/
 │   ├── backstage/         # The Owner's analytics: own root layout, English only, noindex
 │   ├── api/analytics/     # Page View and Click recording endpoints
 │   ├── api/auth/          # Auth.js endpoints (Backstage sign-in)
+│   ├── melissa.css        # Melissa's Site tokens: --mel-* (light/dark) → bg-mel-*, text-mel-*, font-mel-*
 │   └── global-not-found.tsx # Neutral 404 for unknown routes and locales, links to both Sites
 ├── components/
 │   ├── backstage/         # Backstage dashboard: Site switch, headline, Breakdown (chart, tables), Visits by day
 │   ├── layout/            # Header, Footer, Logo, LocaleSwitcher, MobileNav, ContactDropdown, NotFound
+│   ├── melissa/           # Melissa's Site (Card Catalog): SectionBand, SectionHeader, ButtonLink, …
 │   ├── sections/          # Hero, About (includes Education), Experience, Projects, Skills, Volunteer
 │   │   └── [section]/     # Sub-components (AboutBio, EducationItem, …)
 │   └── ui/                # Card, Section, ThemeToggle, ThemeScript (pre-paint theme)
@@ -103,6 +105,7 @@ If a component is purely presentational with no state/effects, keep it as a serv
 - Start with CSS transitions/animations
 - Add Framer Motion only when CSS is not sufficient
 - Support dark mode using Tailwind `dark:` variant
+- Melissa's Site uses only her `mel-` tokens (src/app/melissa.css), never raw hex or the Owner's palette; `melissa.test.ts` checks every text/background pair is at least 4.5:1 in both themes
 - Mobile-first responsive design (default = mobile, `md:` = tablet, `lg:` = desktop)
 
 ## Security
