@@ -1,0 +1,57 @@
+import { render, fireEvent, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { axe } from "vitest-axe";
+import type { MelissaLocale } from "@/types";
+import { Header } from "@/components/melissa/Header";
+import { Hero } from "@/components/melissa/Hero";
+
+// Controlled data: a portrait and a status with a place, so every branch the
+// hero renders is checked. Her sections join this page as they are built.
+vi.mock("@/data/melissa", () => ({
+  melissa: {
+    name: { first: "Ana Maria", last: "Souza Lima" },
+    status: { kind: "checkedOut", place: "City Library" },
+    portrait: { src: "/melissa/mock.jpg", width: 800, height: 800 },
+  },
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+function renderPage(locale: MelissaLocale) {
+  return render(
+    <>
+      <Header locale={locale} />
+      <main id="content">
+        <Hero locale={locale} />
+      </main>
+    </>,
+  );
+}
+
+const wcagAA = {
+  runOnly: {
+    type: "tag" as const,
+    values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+  },
+};
+
+describe("Accessibility of Melissa's Site (WCAG AA)", () => {
+  it.each(["pt-BR", "en", "es"] as const)(
+    "has no violations in %s",
+    async (locale) => {
+      const { container } = renderPage(locale);
+
+      expect(await axe(container, wcagAA)).toHaveNoViolations();
+    },
+    15000,
+  );
+
+  it("has no violations with the phone menu open", async () => {
+    const { container } = renderPage("en");
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+
+    expect(await axe(container, wcagAA)).toHaveNoViolations();
+  }, 15000);
+});

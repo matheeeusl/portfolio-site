@@ -6,10 +6,6 @@
   "a11y": {
     "skipToContent": "Skip to content"
   },
-  "placeholder": {
-    "heading": "Melissa Laureano",
-    "body": "This site is under construction."
-  },
   "notFound": {
     "title": "Page not found | Melissa Laureano",
     "heading": "Page not found",
@@ -35,5 +31,30 @@
   "theme": {
     "light": "Switch to light theme",
     "dark": "Switch to dark theme"
+  },
+  "hero": {
+    "kicker": "Call no. 020.92 LAU · Florianópolis, Brazil",
+    "lead": "Librarian and educator. I tell stories to the youngest readers, build children’s corners in libraries and keep every collection catalogued and within reach.",
+    "portraitAlt": "Melissa smiling",
+    "record": {
+      "label": "Catalog record",
+      "subjects": "Subjects",
+      "subjectsValue": "School & public libraries — Education — Music — Baking",
+      "languages": "Languages",
+      "languagesValue": "Português (native) — English — Español (intermediate)",
+      "family": "Family",
+      "familyValue": "Levi’s mother · married to the",
+      "familyLink": "other M. Laureano",
+      "status": "Status"
+    },
+    "browse": "Browse the catalog",
+    "contact": "Contact"
+  },
+  "status": {
+    "available": "Available: open to new projects",
+    "checkedOut": "Checked out",
+    "checkedOutAt": "Checked out: currently at {place}",
+    "onHold": "On hold: at home with Levi",
+    "onHoldUntil": "On hold: at home with Levi, back in {date}"
   }
 }

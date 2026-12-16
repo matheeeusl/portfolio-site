@@ -7,27 +7,36 @@ vi.mock("next/navigation", async (importOriginal) => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
+vi.mock("@/data/melissa", () => ({
+  melissa: {
+    name: { first: "Ana Maria", last: "Souza Lima" },
+    status: { kind: "available" },
+  },
+}));
+
 async function renderPage(locale: string) {
   render(await MelissaHome({ params: Promise.resolve({ locale }) }));
 }
 
-describe("Melissa's Site placeholder page", () => {
-  it("names her", async () => {
+describe("Melissa's home page", () => {
+  it("opens the main content with her hero, named by her name", async () => {
     await renderPage("pt-BR");
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Melissa Laureano" }),
-    ).toBeInTheDocument();
+    const heading = screen.getByRole("heading", {
+      level: 1,
+      name: "Ana Maria Souza Lima",
+    });
+    expect(screen.getByRole("main")).toContainElement(heading);
   });
 
   it.each([
-    ["pt-BR", "Este site está em construção."],
-    ["en", "This site is under construction."],
-    ["es", "Este sitio está en construcción."],
-  ])("says the site is coming in %s", async (locale, text) => {
+    ["pt-BR", /^Bibliotecária e educadora\./],
+    ["en", /^Librarian and educator\./],
+    ["es", /^Bibliotecaria y educadora\./],
+  ])("introduces her in %s", async (locale, lead) => {
     await renderPage(locale);
 
-    expect(screen.getByText(text)).toBeInTheDocument();
+    expect(screen.getByText(lead)).toBeInTheDocument();
   });
 
   it("marks the main content as the skip-link target", async () => {
@@ -40,6 +49,9 @@ describe("Melissa's Site placeholder page", () => {
     await renderPage("es");
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 });
