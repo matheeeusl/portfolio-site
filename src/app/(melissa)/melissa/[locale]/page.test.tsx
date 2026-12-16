@@ -54,4 +54,12 @@ describe("Melissa's home page", () => {
       "true",
     );
   });
+
+  it("follows the hero with her About section", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "About" }),
+    );
+  });
 });

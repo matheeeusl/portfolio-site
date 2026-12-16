@@ -88,11 +88,11 @@ export default async function MelissaLayout({
         <ThemeScript />
       </head>
       <body
-        className={`${instrumentSerif.variable} ${manrope.variable} ${ibmPlexMono.variable} min-h-screen bg-mel-bg font-mel-sans text-mel-text antialiased transition-colors duration-300`}
+        className={`${instrumentSerif.variable} ${manrope.variable} ${ibmPlexMono.variable} bg-mel-bg font-mel-sans text-mel-text min-h-screen antialiased transition-colors duration-300`}
       >
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-mel-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mel-on-accent focus:outline-none"
+          className="focus:bg-mel-accent focus:text-mel-on-accent sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:outline-none"
         >
           {dict.a11y.skipToContent}
         </a>

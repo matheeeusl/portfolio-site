@@ -35,4 +35,17 @@ describe("statusLine", () => {
       line,
     );
   });
+
+  it.each([
+    ["en", "On hold: at home with Levi, back in [month/year]"],
+    ["pt-BR", "Em casa com o Levi, de volta em [mês/ano]"],
+    ["es", "En casa con Levi, de vuelta en [mes/año]"],
+  ] as const)(
+    "asks for the return month with a placeholder in %s, while she reviews",
+    (locale, line) => {
+      expect(
+        statusLine({ kind: "onHold", returnMonth: "placeholder" }, locale),
+      ).toBe(line);
+    },
+  );
 });

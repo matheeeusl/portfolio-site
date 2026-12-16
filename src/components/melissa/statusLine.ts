@@ -25,12 +25,13 @@ export function statusLine(
       return status.place
         ? text.checkedOutAt.replace("{place}", status.place)
         : text.checkedOut;
-    case "onHold":
-      return status.returnMonth
-        ? text.onHoldUntil.replace(
-            "{date}",
-            formatMonth(status.returnMonth, locale),
-          )
-        : text.onHold;
+    case "onHold": {
+      if (!status.returnMonth) return text.onHold;
+      const date =
+        status.returnMonth === "placeholder"
+          ? text.returnPlaceholder
+          : formatMonth(status.returnMonth, locale);
+      return text.onHoldUntil.replace("{date}", date);
+    }
   }
 }

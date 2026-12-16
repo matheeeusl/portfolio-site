@@ -17,11 +17,14 @@ describe("Melissa's Site root layout", () => {
     ]);
   });
 
-  it.each(["pt-BR", "en", "es"])("keeps search engines out in %s until she approves", async (locale) => {
-    const metadata = await generateMetadata(params(locale));
+  it.each(["pt-BR", "en", "es"])(
+    "keeps search engines out in %s until she approves",
+    async (locale) => {
+      const metadata = await generateMetadata(params(locale));
 
-    expect(metadata.robots).toEqual({ index: false, follow: false });
-  });
+      expect(metadata.robots).toEqual({ index: false, follow: false });
+    },
+  );
 
   it("uses her own title and description", async () => {
     const metadata = await generateMetadata(params("es"));
