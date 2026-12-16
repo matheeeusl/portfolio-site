@@ -66,5 +66,55 @@
       "I’m a librarian with degrees in Library Science, with a track in Information Management, and in Pedagogy. I’ve worked in two school libraries, running one of them on my own, and in a public library: cataloguing, technical processing, acquisitions, loans and returns, in Pergamum and Biblivre.",
       "My teacher’s side shows in all of it: storytelling for preschool and primary classes, activities designed for each age group, and close work with teachers and parents. At the Balneário Camboriú Public Library I set up the children’s section. Before libraries, my path also ran through a museum, a pharmacy and a bakery kitchen."
     ]
+  },
+  "catalog": {
+    "kicker": "002 · Holdings · Work",
+    "title": "Catalog",
+    "intro": "Where I’ve worked, one index card per post. My career doesn’t sit on one shelf: each card carries the call number of its subject.",
+    "yearsPlaceholder": "[Year]–[Year]",
+    "entries": {
+      "catarinense": {
+        "subject": "School library",
+        "role": "Library assistant",
+        "place": "Colégio Catarinense · Florianópolis, SC",
+        "text": "Storytelling and read-alouds for children and students, most of my days. Processed and shelved new books as they arrived."
+      },
+      "fatima": {
+        "subject": "School library",
+        "role": "Head librarian",
+        "place": "Colégio Salvatoriano Nossa Senhora de Fátima · Florianópolis, SC",
+        "text": "In charge of the whole school library. Storytelling and read-alouds for preschool and early primary classes, activities for each age group, and close work with teachers and parents. Catalogued the collection, ran loans and returns, and chose what to buy."
+      },
+      "balneario": {
+        "subject": "Public library",
+        "role": "Librarian",
+        "place": "Balneário Camboriú Public Library · Balneário Camboriú, SC",
+        "text": "Set up the library’s children’s section. Catalogued and processed the collection in every format, photographs included, handled acquisitions and ran social media for the city’s library system."
+      },
+      "criativo": {
+        "subject": "Teaching",
+        "role": "Student teacher",
+        "place": "Colégio Criativo · Florianópolis, SC",
+        "text": "Supported the lead teacher in class, taught supervised lesson plans, joined pedagogical meetings and helped prepare teaching materials."
+      },
+      "masc": {
+        "subject": "Museum",
+        "role": "[Role at the museum]",
+        "place": "Museu de Arte de Santa Catarina (MASC) · Florianópolis, SC",
+        "text": "While the museum was closed for renovation, I catalogued and filed its artworks and gathered quotes from suppliers for the work."
+      },
+      "pharmacy": {
+        "subject": "Compounding",
+        "role": "Compounding assistant",
+        "place": "[Compounding pharmacy] · [City]",
+        "text": "Weighed, measured and prepared compounded medications in the lab, following each prescription to the milligram."
+      },
+      "bakery": {
+        "subject": "Cakes",
+        "role": "Baker",
+        "place": "[Bakery] · Balneário Camboriú, SC",
+        "text": "Made cakes. [A line on what kind, and what the kitchen taught me.]"
+      }
+    }
   }
 }

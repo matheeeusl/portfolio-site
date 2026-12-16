@@ -66,5 +66,55 @@
       "Soy bibliotecaria, licenciada en Bibliotecología, con mención en Gestión de la Información, y en Pedagogía. Trabajé en dos bibliotecas escolares, una de ellas a mi cargo, y en una biblioteca pública: catalogación, procesamiento técnico, adquisiciones, préstamos y devoluciones, en Pergamum y Biblivre.",
       "Mi lado docente se nota en todo: cuentacuentos para grupos de educación infantil y primaria, actividades pensadas para cada edad y un trabajo cercano con docentes y familias. En la Biblioteca Pública de Balneário Camboriú armé la sección infantil. Antes de las bibliotecas, mi camino también pasó por un museo, una farmacia y la cocina de una pastelería."
     ]
+  },
+  "catalog": {
+    "kicker": "002 · Fondos · Trabajo",
+    "title": "Catálogo",
+    "intro": "Dónde he trabajado, una ficha por puesto. Mi carrera no cabe en un solo estante: cada ficha lleva la signatura de su materia.",
+    "yearsPlaceholder": "[Año]–[Año]",
+    "entries": {
+      "catarinense": {
+        "subject": "Biblioteca escolar",
+        "role": "Auxiliar de biblioteca",
+        "place": "Colégio Catarinense · Florianópolis, SC",
+        "text": "Cuentacuentos y lecturas en voz alta para niños y estudiantes, la mayor parte de mis días. Procesé y ordené en los estantes los libros nuevos que llegaban."
+      },
+      "fatima": {
+        "subject": "Biblioteca escolar",
+        "role": "Bibliotecaria jefa",
+        "place": "Colégio Salvatoriano Nossa Senhora de Fátima · Florianópolis, SC",
+        "text": "A cargo de toda la biblioteca escolar. Cuentacuentos y lecturas en voz alta para educación infantil y los primeros años de primaria, actividades para cada edad y un trabajo cercano con docentes y familias. Catalogué la colección, gestioné préstamos y devoluciones y elegí qué comprar."
+      },
+      "balneario": {
+        "subject": "Biblioteca pública",
+        "role": "Bibliotecaria",
+        "place": "Biblioteca Pública de Balneário Camboriú · Balneário Camboriú, SC",
+        "text": "Armé la sección infantil de la biblioteca. Catalogué y procesé la colección en todos los formatos, fotografías incluidas, me encargué de las adquisiciones y de las redes sociales del sistema de bibliotecas de la ciudad."
+      },
+      "criativo": {
+        "subject": "Enseñanza",
+        "role": "Docente en prácticas",
+        "place": "Colégio Criativo · Florianópolis, SC",
+        "text": "Apoyé al docente titular en clase, di clases supervisadas, participé en reuniones pedagógicas y ayudé a preparar materiales didácticos."
+      },
+      "masc": {
+        "subject": "Museo",
+        "role": "[Cargo en el museo]",
+        "place": "Museu de Arte de Santa Catarina (MASC) · Florianópolis, SC",
+        "text": "Con el museo cerrado por reformas, catalogué y archivé sus obras y reuní presupuestos de proveedores para la obra."
+      },
+      "pharmacy": {
+        "subject": "Farmacia magistral",
+        "role": "Auxiliar de farmacia magistral",
+        "place": "[Farmacia magistral] · [Ciudad]",
+        "text": "Pesé, medí y preparé medicamentos magistrales en el laboratorio, siguiendo cada receta al miligramo."
+      },
+      "bakery": {
+        "subject": "Tortas",
+        "role": "Pastelera",
+        "place": "[Pastelería] · Balneário Camboriú, SC",
+        "text": "Hacía tortas. [Una frase sobre cuáles, y lo que la cocina me enseñó.]"
+      }
+    }
   }
 }

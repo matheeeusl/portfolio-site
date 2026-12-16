@@ -5,6 +5,7 @@ import type { MelissaLocale } from "@/types";
 import { Header } from "@/components/melissa/Header";
 import { Hero } from "@/components/melissa/Hero";
 import { About } from "@/components/melissa/About";
+import { Catalog } from "@/components/melissa/Catalog";
 
 // Controlled data: a portrait and a status with a place, so every branch the
 // hero renders is checked. Her sections join this page as they are built.
@@ -12,6 +13,10 @@ vi.mock("@/data/melissa", () => ({
   melissa: {
     name: { first: "Ana Maria", last: "Souza Lima" },
     status: { kind: "checkedOut", place: "City Library" },
+    catalog: [
+      { id: "catarinense", callNumber: "027.8", years: { start: 2026 } },
+      { id: "masc", callNumber: "069" },
+    ],
     portrait: { src: "/melissa/mock.jpg", width: 800, height: 800 },
   },
 }));
@@ -27,6 +32,7 @@ function renderPage(locale: MelissaLocale) {
       <main id="content">
         <Hero locale={locale} />
         <About locale={locale} />
+        <Catalog locale={locale} />
       </main>
     </>,
   );

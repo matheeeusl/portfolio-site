@@ -21,6 +21,7 @@ vi.mock("next/image", () => ({
 const base: MelissaData = {
   name: { first: "Ana Maria", last: "Souza Lima" },
   status: { kind: "available" },
+  catalog: [],
 };
 
 /** The value next to a term of her catalog record. */
