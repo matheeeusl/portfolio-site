@@ -79,12 +79,17 @@ describe("Melissa's Circulation desk", () => {
     expect(instagram).toHaveAttribute("data-click-target", "contact:instagram");
   });
 
-  it("offers to copy the email", () => {
+  it("offers to copy the email with a button at the end of its line", () => {
     render(<CirculationDesk locale="pt-BR" />);
 
-    expect(
-      within(valueOf("E-mail")).getByRole("button", { name: "Copiar e-mail" }),
-    ).toHaveAttribute("data-click-target", "contact:email-copy");
+    const value = valueOf("E-mail");
+    const button = within(value).getByRole("button", { name: "Copiar e-mail" });
+    expect(button).toHaveAttribute("data-click-target", "contact:email-copy");
+    expect(value).toHaveClass("justify-between");
+    expect(within(value).getByRole("link")).toHaveAttribute(
+      "href",
+      "mailto:ana@example.com",
+    );
   });
 
   it.each([

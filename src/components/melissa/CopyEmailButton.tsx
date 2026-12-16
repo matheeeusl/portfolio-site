@@ -5,7 +5,7 @@ import { melissaClickTarget } from "@/lib/analytics/clickTarget";
 
 interface CopyEmailButtonProps {
   email: string;
-  /** The button's label. */
+  /** The button's name for screen readers: it shows only an icon. */
   copy: string;
   /** Said for two seconds after copying. */
   copied: string;
@@ -39,12 +39,34 @@ export const CopyEmailButton = ({
       <button
         type="button"
         onClick={handleClick}
+        aria-label={copy}
+        title={copy}
+        data-copied={done || undefined}
         data-click-target={melissaClickTarget.contact("email-copy")}
-        className="border-mel-line text-mel-soft hover:text-mel-text focus-visible:outline-mel-accent font-mel-mono inline-flex min-h-11 cursor-pointer items-center rounded px-2 text-xs underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="text-mel-muted hover:text-mel-accent data-copied:text-mel-accent focus-visible:outline-mel-accent -my-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded focus-visible:outline-2"
       >
-        {copy}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {done ? (
+            <path d="M20 6 9 17l-5-5" />
+          ) : (
+            <>
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </>
+          )}
+        </svg>
       </button>
-      <span role="status" className="text-mel-accent font-mel-mono text-xs">
+      <span role="status" className="sr-only">
         {done ? copied : ""}
       </span>
     </>

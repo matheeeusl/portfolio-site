@@ -40,13 +40,11 @@ export const CirculationDesk = ({ locale }: CirculationDeskProps) => {
           </p>
           <dl className="font-mel-mono grid grid-cols-[auto_1fr] gap-x-4 text-sm sm:grid-cols-[120px_1fr] sm:gap-x-0">
             <dt className={`${row} text-mel-muted`}>{contact.email}</dt>
-            <dd
-              className={`${row} flex flex-wrap items-center gap-x-2 break-all`}
-            >
+            <dd className={`${row} flex items-center justify-between gap-x-2`}>
               <a
                 href={`mailto:${email}`}
                 data-click-target={melissaClickTarget.contact("email")}
-                className={link}
+                className={`${link} min-w-0 break-all`}
               >
                 {email}
               </a>
