@@ -14,4 +14,10 @@ describe("Melissa's footer", () => {
       "Souza, Ana Maria Lima, 1990- — 020.92",
     );
   });
+
+  it("signs off with the year and her handle", () => {
+    render(<Footer />);
+
+    expect(screen.getByText("2026 · m.laureano")).toBeInTheDocument();
+  });
 });
