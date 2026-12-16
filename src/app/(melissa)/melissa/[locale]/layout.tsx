@@ -90,6 +90,8 @@ export async function generateMetadata({
       title: seo.title,
       description: seo.description,
     },
+    // Her own favicon: book spines from her Shelf.
+    icons: { icon: "/melissa/icon.svg" },
     // Kept out of search engines (and the sitemap) until she approves it.
     robots: { index: false, follow: false },
   };
