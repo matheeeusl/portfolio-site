@@ -68,4 +68,23 @@ describe("Melissa's Site tokens", () => {
       expect(contrast(onBand.accent, values.band)).toBeGreaterThanOrEqual(4.5);
     });
   });
+
+  // Paper colors are the same in both themes (the spines, the sticky note).
+  describe("fixed paper colors", () => {
+    const fixed = Object.fromEntries(
+      [...css.matchAll(/--color-mel-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map(([, name, hex]) => [
+        name,
+        hex,
+      ]),
+    );
+
+    it.each([
+      ["paper", "deep"],
+      ["ink", "clay"],
+      ["ink", "sand"],
+      ["ink", "sticky"],
+    ])("gives %s text on %s at least 4.5:1", (fg, bg) => {
+      expect(contrast(fixed[fg], fixed[bg])).toBeGreaterThanOrEqual(4.5);
+    });
+  });
 });

@@ -140,5 +140,23 @@
         "institution": "[Universidad]"
       }
     }
+  },
+  "shelf": {
+    "kicker": "004 · Obras de referencia",
+    "title": "Habilidades",
+    "intro": "Lo que sé, ordenado en el estante como libros.",
+    "skills": {
+      "storytelling": "Cuentacuentos",
+      "cataloguing": "Catalogación",
+      "pergamum": "Pergamum",
+      "biblivre": "Biblivre",
+      "libraryManagement": "Gestión de bibliotecas",
+      "youthServices": "Servicios juveniles",
+      "digitalLibraries": "Bibliotecas digitales",
+      "lessonPlanning": "Planificación de clases",
+      "artCataloguing": "Catalogación de arte",
+      "compounding": "Farmacia magistral",
+      "cakeMaking": "Repostería"
+    }
   }
 }

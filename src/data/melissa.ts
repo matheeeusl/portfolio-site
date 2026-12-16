@@ -49,6 +49,9 @@ export interface EducationEntry {
   year?: number;
 }
 
+/** A skill on her Shelf: its label is under the same id in the dictionaries. */
+export type SkillId = keyof MelissaDictionary["shelf"]["skills"];
+
 export interface MelissaData {
   /** Her name as the hero writes it, on two lines. */
   name: { first: string; last: string };
@@ -59,6 +62,8 @@ export interface MelissaData {
   catalog: CatalogEntry[];
   /** Her degrees, in the order the Education section shows them. */
   education: EducationEntry[];
+  /** Her main skills, one spine each, left to right. The first is the featured spine. */
+  shelf: SkillId[];
 }
 
 export const melissa: MelissaData = {
@@ -77,5 +82,18 @@ export const melissa: MelissaData = {
     { id: "libraryScience", callNumber: "020.711" },
     { id: "pedagogy", callNumber: "370.711" },
     { id: "libraryManagement", callNumber: "025.1" },
+  ],
+  shelf: [
+    "storytelling",
+    "cataloguing",
+    "pergamum",
+    "biblivre",
+    "libraryManagement",
+    "youthServices",
+    "digitalLibraries",
+    "lessonPlanning",
+    "artCataloguing",
+    "compounding",
+    "cakeMaking",
   ],
 };

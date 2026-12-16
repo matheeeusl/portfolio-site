@@ -23,6 +23,7 @@ const base: MelissaData = {
   status: { kind: "available" },
   catalog: [],
   education: [],
+  shelf: [],
 };
 
 /** The value next to a term of her catalog record. */
