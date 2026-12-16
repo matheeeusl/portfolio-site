@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { generateMetadata, generateStaticParams } from "./layout";
 import { siteUrl } from "@/lib/site";
@@ -61,5 +63,15 @@ describe("Melissa's Site root layout", () => {
       locale: "pt_BR",
       alternateLocale: ["en_US", "es_ES"],
     });
+  });
+
+  it("uses her own favicon, the book spines, not the Owner's", async () => {
+    const metadata = await generateMetadata(params("en"));
+
+    expect(metadata.icons).toEqual({ icon: "/melissa/icon.svg" });
+    const file = join(process.cwd(), "public/melissa/icon.svg");
+    expect(existsSync(file)).toBe(true);
+    // Shapes only: a favicon can't load her web fonts.
+    expect(readFileSync(file, "utf8")).not.toMatch(/<text/);
   });
 });
