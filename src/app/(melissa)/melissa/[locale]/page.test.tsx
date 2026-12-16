@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import MelissaHome from "./page";
+
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 async function renderPage(locale: string) {
   render(await MelissaHome({ params: Promise.resolve({ locale }) }));
@@ -29,5 +34,12 @@ describe("Melissa's Site placeholder page", () => {
     await renderPage("en");
 
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
+  });
+
+  it("opens with her header, in the page's language", async () => {
+    await renderPage("es");
+
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute("aria-pressed", "true");
   });
 });
