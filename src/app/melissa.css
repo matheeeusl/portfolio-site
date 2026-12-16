@@ -91,6 +91,7 @@
 
   /* Fixed paper colors: the same in both themes. */
   --color-mel-deep: #7a3a22;
+  --color-mel-paper: #ffffff;
   --color-mel-sand: #e3bfa8;
   --color-mel-clay: #d08a66;
   --color-mel-sticky: #fbe3d3;

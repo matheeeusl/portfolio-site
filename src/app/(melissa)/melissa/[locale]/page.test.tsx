@@ -19,6 +19,7 @@ vi.mock("@/data/melissa", () => ({
       { id: "libraryScience", callNumber: "020.711", year: 2020 },
       { id: "libraryManagement", callNumber: "025.1" },
     ],
+    shelf: ["storytelling", "pergamum", "cakeMaking"],
   },
 }));
 
@@ -84,6 +85,14 @@ describe("Melissa's home page", () => {
 
     expect(screen.getByRole("main")).toContainElement(
       screen.getByRole("region", { name: "Education" }),
+    );
+  });
+
+  it("follows Education with her Shelf", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "Skills" }),
     );
   });
 });

@@ -7,6 +7,7 @@ import { Hero } from "@/components/melissa/Hero";
 import { About } from "@/components/melissa/About";
 import { Catalog } from "@/components/melissa/Catalog";
 import { Education } from "@/components/melissa/Education";
+import { Shelf } from "@/components/melissa/Shelf";
 
 // Controlled data: a portrait and a status with a place, so every branch the
 // hero renders is checked. Her sections join this page as they are built.
@@ -22,6 +23,7 @@ vi.mock("@/data/melissa", () => ({
       { id: "libraryScience", callNumber: "020.711", year: 2020 },
       { id: "libraryManagement", callNumber: "025.1" },
     ],
+    shelf: ["storytelling", "pergamum", "cakeMaking"],
     portrait: { src: "/melissa/mock.jpg", width: 800, height: 800 },
   },
 }));
@@ -39,6 +41,7 @@ function renderPage(locale: MelissaLocale) {
         <About locale={locale} />
         <Catalog locale={locale} />
         <Education locale={locale} />
+        <Shelf locale={locale} />
       </main>
     </>,
   );

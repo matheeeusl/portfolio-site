@@ -140,5 +140,23 @@
         "institution": "[University]"
       }
     }
+  },
+  "shelf": {
+    "kicker": "004 · Reference shelf",
+    "title": "Skills",
+    "intro": "What I know, shelved like books.",
+    "skills": {
+      "storytelling": "Storytelling",
+      "cataloguing": "Cataloguing",
+      "pergamum": "Pergamum",
+      "biblivre": "Biblivre",
+      "libraryManagement": "Library management",
+      "youthServices": "Youth services",
+      "digitalLibraries": "Digital libraries",
+      "lessonPlanning": "Lesson planning",
+      "artCataloguing": "Art cataloguing",
+      "compounding": "Compounding",
+      "cakeMaking": "Cake making"
+    }
   }
 }
