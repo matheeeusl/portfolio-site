@@ -9,8 +9,8 @@ const chrome =
 const now = new Date("2026-12-14T12:00:00Z");
 
 /** A Visit started the real way, by its first Page View. */
-async function startVisit(): Promise<string> {
-  const result = await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: chrome, now });
+async function startVisit(path = "/matheus/en"): Promise<string> {
+  const result = await recordPageView({ path, ref: null, referrer: null, userAgent: chrome, now });
   if (result.kind !== "recorded") throw new Error(`no Visit: ${result.kind}`);
   return result.visitId;
 }
@@ -27,6 +27,31 @@ describe("recordClick", () => {
       kind: "rejected",
       reason: "unknown-target",
     });
+  });
+
+  it.each([
+    ["the Owner's", "/matheus/en", "section:catalog"],
+    ["the Owner's", "/matheus/en", "site:matheus:note"],
+    ["Melissa's", "/melissa/pt-BR", "section:projects"],
+    ["Melissa's", "/melissa/pt-BR", "site:melissa"],
+  ])("rejects, on %s Site, a target only the other Site has (%s, %s)", async (_name, path, target) => {
+    const visitId = await startVisit(path);
+
+    expect(await recordClick(click(visitId, { target }))).toEqual({
+      kind: "rejected",
+      reason: "unknown-target",
+    });
+    expect(await db.click.count()).toBe(0);
+  });
+
+  it.each([
+    ["/matheus/en", "site:melissa"],
+    ["/melissa/es", "site:matheus:family"],
+    ["/melissa/es", "contact:instagram"],
+  ])("records, on %s, its own target %s", async (path, target) => {
+    const visitId = await startVisit(path);
+
+    expect(await recordClick(click(visitId, { target }))).toEqual({ kind: "recorded" });
   });
 
   it("rejects a Visit id the server never gave out", async () => {

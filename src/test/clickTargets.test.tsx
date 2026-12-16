@@ -44,7 +44,7 @@ describe.each<MatheusLocale>(["en", "pt-BR"])("Click Targets on the %s home page
 
     expect(keys.length).toBeGreaterThan(0);
     for (const key of keys) {
-      expect(parseClickTarget(key ?? ""), `${key} is not a Click Target`).not.toBeNull();
+      expect(parseClickTarget("matheus", key ?? ""), `${key} is not a Click Target`).not.toBeNull();
     }
   });
 

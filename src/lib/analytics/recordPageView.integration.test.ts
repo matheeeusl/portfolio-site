@@ -21,13 +21,15 @@ describe("recordPageView", () => {
     ["/matheus/EN"],
     ["/Matheus/en"],
     ["/matheus/en/projects"],
-    ["/melissa/pt-BR"],
-    ["/melissa/es"],
+    ["/melissa"],
+    ["/melissa/fr"],
+    ["/Melissa/es"],
+    ["/melissa/es/x"],
     ["/fr"],
     ["matheus/en"],
     [""],
   ])(
-    "rejects %j, which is not a locale page of the Owner's Site (Melissa's waits for Site-aware Visits)",
+    "rejects %j, which is not a locale page of a Site",
     async (path) => {
       expect(await recordPageView(view({ path }))).toEqual({
         kind: "rejected",
@@ -60,6 +62,27 @@ describe("recordPageView", () => {
     });
   });
 
+  it("records a locale switch on the same Site in the same Visit", async () => {
+    const first = await recordPageView(view({ path: "/melissa/pt-BR" }));
+    if (first.kind !== "recorded") throw new Error("first view was not recorded");
+
+    expect(await recordPageView(view({ path: "/melissa/es", visitId: first.visitId }))).toEqual({
+      kind: "recorded",
+      visitId: first.visitId,
+    });
+  });
+
+  it("rejects a Page View on another Site than its Visit's", async () => {
+    const first = await recordPageView(view({ path: "/matheus/en" }));
+    if (first.kind !== "recorded") throw new Error("first view was not recorded");
+
+    expect(await recordPageView(view({ path: "/melissa/en", visitId: first.visitId }))).toEqual({
+      kind: "rejected",
+      reason: "other-site",
+    });
+    expect(await db.pageView.count()).toBe(1);
+  });
+
   it("records up to 10 Page Views in a Visit, then drops the rest", async () => {
     const first = await recordPageView(view());
     if (first.kind !== "recorded") throw new Error("first view was not recorded");
@@ -76,6 +99,7 @@ describe("recordPageView", () => {
     async function seedVisits(count: number, startedAt: Date) {
       await db.visit.createMany({
         data: Array.from({ length: count }, () => ({
+          site: "matheus",
           source: "direct",
           deviceClass: "desktop",
           startedAt,
@@ -109,14 +133,35 @@ describe("recordPageView", () => {
       if (result.kind !== "recorded") throw new Error(`not recorded: ${result.kind}`);
       return db.visit.findUniqueOrThrow({
         where: { id: result.visitId },
-        select: { source: true, deviceClass: true, startedAt: true },
+        select: { site: true, source: true, deviceClass: true, startedAt: true },
       });
     }
 
     it("keeps the Source, Device Class and start time", async () => {
       expect(
         await storedVisit(view({ ref: "linkedin-post", referrer: "https://www.linkedin.com/", userAgent: iPhone })),
-      ).toEqual({ source: "linkedin-post", deviceClass: "mobile", startedAt: now });
+      ).toEqual({ site: "matheus", source: "linkedin-post", deviceClass: "mobile", startedAt: now });
+    });
+
+    it.each([
+      ["/matheus/pt-BR", "matheus"],
+      ["/melissa/pt-BR", "melissa"],
+      ["/melissa/es", "melissa"],
+    ])("keeps the Site of the first page, %s → %s", async (path, site) => {
+      expect(await storedVisit(view({ path }))).toMatchObject({ site });
+    });
+
+    it.each([
+      ["/melissa/en", "https://mlaureano.com.br/matheus/pt-BR", "site:matheus"],
+      ["/matheus/en", "https://www.mlaureano.com.br/melissa/es", "site:melissa"],
+    ])("on %s, counts a referral from the other Site (%s) as that Site", async (path, referrer, source) => {
+      expect(await storedVisit(view({ path, referrer }))).toMatchObject({ source });
+    });
+
+    it("counts a referral from the same Site as direct", async () => {
+      expect(
+        await storedVisit(view({ path: "/melissa/en", referrer: "https://mlaureano.com.br/melissa/pt-BR" })),
+      ).toMatchObject({ source: "direct" });
     });
 
     it("counts a referral from the site itself as direct", async () => {

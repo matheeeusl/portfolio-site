@@ -56,3 +56,8 @@ export function siteOfSegment(segment: string): { site: Site; alias: boolean } |
   const aliased = aliases.get(lower);
   return aliased ? { site: aliased, alias: true } : null;
 }
+
+/** The value as a Site when it names one exactly (e.g. read back from the database), else null. */
+export function parseSite(value: string): Site | null {
+  return sites.find((site) => site === value) ?? null;
+}
