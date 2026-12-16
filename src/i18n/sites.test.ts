@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getSite, siteOfSegment, sitePath, sites } from "./sites";
+import { getSite, parseSite, siteOfSegment, sitePath, sites } from "./sites";
 
 describe("Site module", () => {
   it("has the Owner's Site and Melissa's Site", () => {
@@ -36,6 +36,16 @@ describe("Site module", () => {
     ["melissa", "es", "/melissa/es"],
   ] as const)("puts the %s home page in %s at %s", (site, locale, path) => {
     expect(sitePath(site, locale)).toBe(path);
+  });
+
+  describe("parseSite", () => {
+    it.each(["matheus", "melissa"])("accepts %s", (value) => {
+      expect(parseSite(value)).toBe(value);
+    });
+
+    it.each(["", "Matheus", "mel", "site:matheus", "constructor"])("rejects %j", (value) => {
+      expect(parseSite(value)).toBeNull();
+    });
   });
 
   describe("siteOfSegment", () => {
