@@ -56,7 +56,12 @@
     "checkedOutAt": "Trabalhando no {place}",
     "onHold": "Em casa com o Levi",
     "onHoldUntil": "Em casa com o Levi, de volta em {date}",
-    "returnPlaceholder": "[mês/ano]"
+    "returnPlaceholder": "[mês/ano]",
+    "stamp": {
+      "available": "DISPONÍVEL",
+      "checkedOut": "TRABALHANDO",
+      "onHold": "EM CASA"
+    }
   },
   "about": {
     "kicker": "001 · Resumo",
@@ -193,5 +198,16 @@
         "photoSlot": "[Foto dos ovos de chocolate]"
       }
     }
+  },
+  "contact": {
+    "kicker": "006 · Balcão de empréstimo",
+    "title": "Peça minha experiência emprestada",
+    "intro": "Para projetos, palestras ou um café sobre livros.",
+    "slip": "FICHA DE EMPRÉSTIMO",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "copyEmail": "Copiar e-mail",
+    "emailCopied": "Copiado!"
   }
 }

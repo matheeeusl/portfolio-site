@@ -9,6 +9,8 @@ import { Catalog } from "@/components/melissa/Catalog";
 import { Education } from "@/components/melissa/Education";
 import { Shelf } from "@/components/melissa/Shelf";
 import { SpecialCollections } from "@/components/melissa/SpecialCollections";
+import { CirculationDesk } from "@/components/melissa/CirculationDesk";
+import { Footer } from "@/components/melissa/Footer";
 
 // Controlled data: a portrait and a status with a place, so every branch the
 // hero renders is checked. Her sections join this page as they are built.
@@ -29,6 +31,12 @@ vi.mock("@/data/melissa", () => ({
       { id: "clarinet", callNumber: "788.62" },
       { id: "church", callNumber: "268" },
     ],
+    contact: {
+      email: "ana@example.com",
+      linkedin: { url: "https://www.linkedin.com/in/ana/", handle: "ana" },
+      instagram: { url: "https://www.instagram.com/ana/", handle: "@ana" },
+    },
+    authorityHeading: "Souza, Ana Maria Lima, 1990-",
     portrait: { src: "/melissa/mock.jpg", width: 800, height: 800 },
   },
 }));
@@ -48,7 +56,9 @@ function renderPage(locale: MelissaLocale) {
         <Education locale={locale} />
         <Shelf locale={locale} />
         <SpecialCollections locale={locale} />
+        <CirculationDesk locale={locale} />
       </main>
+      <Footer />
     </>,
   );
 }

@@ -21,6 +21,12 @@ vi.mock("@/data/melissa", () => ({
     ],
     shelf: ["storytelling", "pergamum", "cakeMaking"],
     collections: [{ id: "clarinet", callNumber: "788.62" }],
+    contact: {
+      email: "ana@example.com",
+      linkedin: { url: "https://www.linkedin.com/in/ana/", handle: "ana" },
+      instagram: { url: "https://www.instagram.com/ana/", handle: "@ana" },
+    },
+    authorityHeading: "Souza, Ana Maria Lima, 1990-",
   },
 }));
 
@@ -102,6 +108,17 @@ describe("Melissa's home page", () => {
 
     expect(screen.getByRole("main")).toContainElement(
       screen.getByRole("region", { name: "Special Collections" }),
+    );
+  });
+
+  it("ends with the Circulation desk, then her footer", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "Borrow my expertise" }),
+    );
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(
+      "Souza, Ana Maria Lima, 1990- — 020.92",
     );
   });
 });

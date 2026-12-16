@@ -25,6 +25,12 @@ const base: MelissaData = {
   education: [],
   shelf: [],
   collections: [],
+  authorityHeading: "Souza, Ana Maria Lima, 1990-",
+  contact: {
+    email: "ana@example.com",
+    linkedin: { url: "https://www.linkedin.com/in/ana/", handle: "ana" },
+    instagram: { url: "https://www.instagram.com/ana/", handle: "@ana" },
+  },
 };
 
 /** The value next to a term of her catalog record. */

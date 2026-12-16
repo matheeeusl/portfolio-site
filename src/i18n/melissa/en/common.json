@@ -56,7 +56,12 @@
     "checkedOutAt": "Checked out: currently at {place}",
     "onHold": "On hold: at home with Levi",
     "onHoldUntil": "On hold: at home with Levi, back in {date}",
-    "returnPlaceholder": "[month/year]"
+    "returnPlaceholder": "[month/year]",
+    "stamp": {
+      "available": "AVAILABLE",
+      "checkedOut": "CHECKED OUT",
+      "onHold": "ON HOLD"
+    }
   },
   "about": {
     "kicker": "001 · Abstract",
@@ -193,5 +198,16 @@
         "photoSlot": "[Chocolate eggs photo]"
       }
     }
+  },
+  "contact": {
+    "kicker": "006 · Circulation desk",
+    "title": "Borrow my expertise",
+    "intro": "For projects, talks or a cup of coffee about books.",
+    "slip": "DATE DUE SLIP",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "copyEmail": "Copy email",
+    "emailCopied": "Copied!"
   }
 }
