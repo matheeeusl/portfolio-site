@@ -109,7 +109,11 @@ export const Shelf = ({ locale }: ShelfProps) => {
               </li>
             );
           })}
-          <li data-leaning-book aria-hidden="true" className="border-mel-shelf flex items-end border-b-[14px] pr-16 lg:border-b-0">
+          <li
+            data-leaning-book
+            aria-hidden="true"
+            className="border-mel-shelf flex items-end border-b-[14px] pr-16 lg:border-b-0"
+          >
             <div className="bg-mel-deep ml-2.5 h-[200px] w-[66px] origin-bottom-left rotate-[14deg] rounded" />
           </li>
         </ul>
