@@ -20,6 +20,7 @@ vi.mock("@/data/melissa", () => ({
       { id: "libraryManagement", callNumber: "025.1" },
     ],
     shelf: ["storytelling", "pergamum", "cakeMaking"],
+    collections: [{ id: "clarinet", callNumber: "788.62" }],
   },
 }));
 
@@ -93,6 +94,14 @@ describe("Melissa's home page", () => {
 
     expect(screen.getByRole("main")).toContainElement(
       screen.getByRole("region", { name: "Skills" }),
+    );
+  });
+
+  it("follows the Shelf with her Special Collections", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "Special Collections" }),
     );
   });
 });

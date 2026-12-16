@@ -2,20 +2,13 @@ import Image from "next/image";
 import type { MelissaLocale } from "@/types";
 import { melissa } from "@/data/melissa";
 import { getDictionary } from "@/i18n/getDictionary";
-import { getSite, sitePath } from "@/i18n/sites";
 import { melissaClickTarget } from "@/lib/analytics/clickTarget";
 import { ButtonLink } from "./ButtonLink";
+import { ownerSitePath } from "./ownerSitePath";
 import { statusLine } from "./statusLine";
 
 interface HeroProps {
   locale: MelissaLocale;
-}
-
-/** The Owner's Site in her page's language when he has it, else in his default. */
-function ownerSitePath(locale: MelissaLocale): string {
-  const owner = getSite("matheus");
-  const match = owner.locales.find((ownerLocale) => ownerLocale === locale);
-  return sitePath("matheus", match ?? owner.defaultLocale);
 }
 
 /** The top of her page: tilted polaroid, name, lead, catalog record and two buttons. */

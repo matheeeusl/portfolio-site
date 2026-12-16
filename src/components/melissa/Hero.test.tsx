@@ -24,6 +24,7 @@ const base: MelissaData = {
   catalog: [],
   education: [],
   shelf: [],
+  collections: [],
 };
 
 /** The value next to a term of her catalog record. */
