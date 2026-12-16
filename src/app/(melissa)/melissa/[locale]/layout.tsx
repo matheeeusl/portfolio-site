@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { resolveLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { getSite } from "@/i18n/sites";
+import { Analytics } from "@/components/Analytics";
 import { ThemeScript } from "@/components/ui/ThemeScript";
 
 const { locales } = getSite("melissa");
@@ -95,6 +96,7 @@ export default async function MelissaLayout({
         >
           {dict.a11y.skipToContent}
         </a>
+        <Analytics />
         {children}
       </body>
     </html>

@@ -1,15 +1,15 @@
-import type { MatheusLocale } from "@/types";
+import type { Locale, Site } from "@/types";
 import { db } from "@/lib/db";
 import { resolveLocale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
-import { getSite } from "@/i18n/sites";
+import { getSite, sites } from "@/i18n/sites";
 import { deviceClass } from "./deviceClass";
 import { isBot } from "./isBot";
 import { findLiveVisit } from "./liveVisit";
 import { source } from "./source";
 
 export interface PageViewInput {
-  /** The page's path, e.g. /matheus/en. */
+  /** The page's path, e.g. /matheus/en or /melissa/es. */
   path: string;
   /** The Visit id the server gave this page load, absent on its first Page View. */
   visitId?: string;
@@ -21,7 +21,7 @@ export interface PageViewInput {
 
 export type PageViewResult =
   | { kind: "recorded"; visitId: string }
-  | { kind: "rejected"; reason: "not-a-locale-page" | "unknown-visit" }
+  | { kind: "rejected"; reason: "not-a-locale-page" | "unknown-visit" | "other-site" }
   | { kind: "capped" }
   | { kind: "bot" };
 
@@ -33,11 +33,17 @@ const maxVisitsPerDay = 5000;
 
 const siteHost = new URL(siteUrl).hostname;
 
+const sitePaths = Object.fromEntries(sites.map((site) => [site, getSite(site).basePath])) as Record<
+  Site,
+  string
+>;
+
 /** Records a Page View in its Visit, starting the Visit on the first one. */
 export async function recordPageView(input: PageViewInput): Promise<PageViewResult> {
   const { path, now } = input;
-  const locale = localeOfPage(path);
-  if (locale === null) return { kind: "rejected", reason: "not-a-locale-page" };
+  const page = localePage(path);
+  if (page === null) return { kind: "rejected", reason: "not-a-locale-page" };
+  const { site, locale } = page;
 
   if (isBot(input.userAgent)) {
     const day = startOfUtcDay(now);
@@ -52,6 +58,8 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
   if (input.visitId !== undefined) {
     const visit = await findLiveVisit(input.visitId, now);
     if (visit === null) return { kind: "rejected", reason: "unknown-visit" };
+    // Crossing Sites is a full page load, so it can't happen within a Visit.
+    if (visit.site !== site) return { kind: "rejected", reason: "other-site" };
     if (visit._count.pageViews >= maxPageViewsPerVisit) return { kind: "capped" };
     await db.pageView.create({ data: { visitId: input.visitId, locale, createdAt: now } });
     return { kind: "recorded", visitId: input.visitId };
@@ -62,7 +70,8 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
 
   const visit = await db.visit.create({
     data: {
-      source: source({ ref: input.ref, referrer: input.referrer, siteHost }),
+      site,
+      source: source({ ref: input.ref, referrer: input.referrer, siteHost, site, sitePaths }),
       deviceClass: deviceClass(input.userAgent ?? ""),
       startedAt: now,
       pageViews: { create: { locale, createdAt: now } },
@@ -72,15 +81,18 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
 }
 
 /**
- * The locale of an Owner's Site locale page's path (/matheus/en,
- * /matheus/pt-BR), or null for any other path. Old root paths and wrong-case
- * ones count as other paths: the proxy redirects them.
+ * The Site and locale of a Site's locale page path (/matheus/en, /melissa/es),
+ * or null for any other path. Old root paths and wrong-case ones count as other
+ * paths: the proxy redirects them.
  */
-function localeOfPage(path: string): MatheusLocale | null {
-  const prefix = `${getSite("matheus").basePath}/`;
-  if (!path.startsWith(prefix)) return null;
-  const resolved = resolveLocale("matheus", path.slice(prefix.length));
-  return resolved.kind === "locale" ? resolved.locale : null;
+function localePage(path: string): { site: Site; locale: Locale } | null {
+  for (const site of sites) {
+    const prefix = `${getSite(site).basePath}/`;
+    if (!path.startsWith(prefix)) continue;
+    const resolved = resolveLocale(site, path.slice(prefix.length));
+    return resolved.kind === "locale" ? { site, locale: resolved.locale } : null;
+  }
+  return null;
 }
 
 function startOfUtcDay(date: Date): Date {
