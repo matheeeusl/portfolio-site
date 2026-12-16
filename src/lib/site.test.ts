@@ -60,8 +60,8 @@ describe("Site module", () => {
   });
 
   describe("localeUrl", () => {
-    it.each(locales)("builds the home URL of %s", (locale) => {
-      expect(localeUrl(locale)).toBe(`${siteUrl}/${locale}`);
+    it.each(locales)("builds the home URL of %s under the Owner's Site", (locale) => {
+      expect(localeUrl(locale)).toBe(`${siteUrl}/matheus/${locale}`);
     });
   });
 
@@ -77,9 +77,13 @@ describe("Site module", () => {
         "@context": "https://schema.org",
         "@type": "Person",
         name: "Mock Person",
-        url: siteUrl,
+        url: `${siteUrl}/matheus/en`,
         email: "mock@example.com",
       });
+    });
+
+    it("points at the home page in the given locale", () => {
+      expect(getPersonJsonLd("pt-BR").url).toBe(`${siteUrl}/matheus/pt-BR`);
     });
 
     it.each([

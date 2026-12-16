@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Backstage's own root layout: English only, outside [locale], and never
+ * Backstage's own root layout: English only, outside the Owner's Site, and never
  * indexed. Its text is written in place rather than through the i18n system
  * (see CLAUDE.md). It starts dark, like the site.
  */

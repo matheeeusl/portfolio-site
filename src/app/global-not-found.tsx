@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 };
 
 // Rendered for every URL that matches no route, including any locale segment
-// that is not in generateStaticParams (the [locale] segment sets
-// dynamicParams = false). It bypasses the [locale] root layout, so it brings
+// that is not in generateStaticParams (the matheus/[locale] segment sets
+// dynamicParams = false). It bypasses that segment's root layout, so it brings
 // its own <html>, fonts and global styles.
 export default function GlobalNotFound() {
   return (

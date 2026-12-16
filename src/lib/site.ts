@@ -1,6 +1,7 @@
 import type { Locale } from "@/types";
 import { defaultLocale } from "@/i18n/config";
 import { getResume } from "@/lib/getResume";
+import { ownerLocalePath } from "@/lib/ownerSite";
 
 const fallbackSiteUrl = "https://mlaureano.com.br";
 
@@ -17,9 +18,9 @@ export function resolveSiteUrl(value: string | undefined): string {
 
 export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
-/** The absolute URL of a locale's home page. */
+/** The absolute URL of the Owner's Site home page in a locale. */
 export function localeUrl(locale: Locale): string {
-  return `${siteUrl}/${locale}`;
+  return `${siteUrl}${ownerLocalePath(locale)}`;
 }
 
 /** The site's name: the person's name, which is the same in every locale. */
@@ -34,7 +35,7 @@ export function getPersonJsonLd(locale: Locale) {
     "@type": "Person",
     name: personalInfo.name,
     jobTitle: personalInfo.title,
-    url: siteUrl,
+    url: localeUrl(locale),
     email: personalInfo.email,
     sameAs: [personalInfo.github, personalInfo.linkedin],
     address: {

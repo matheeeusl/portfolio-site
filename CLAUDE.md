@@ -29,7 +29,7 @@ Personal portfolio/resume website with bilingual support (en, pt-BR), dark mode,
 ```
 src/
 ├── app/
-│   ├── [locale]/          # Public pages (pt-BR, en)
+│   ├── matheus/[locale]/  # The Owner's Site (pt-BR, en), at /matheus/{locale}
 │   ├── backstage/         # The Owner's analytics: own root layout, English only, noindex
 │   ├── api/analytics/     # Page View and Click recording endpoints
 │   ├── api/auth/          # Auth.js endpoints (Backstage sign-in)
@@ -50,7 +50,7 @@ src/
 │   ├── localeRedirect.ts  # Which locale redirect a path needs (/ and wrong case)
 │   ├── getDictionary.ts   # Dictionary loader
 │   └── LocaleProvider.tsx # Locale context
-├── lib/                   # db.ts (Prisma client), analytics/ (recording), backstage/ (Owner rule, readers)
+├── lib/                   # db.ts (Prisma client), site.ts + ownerSite.ts (URLs), analytics/ (recording), backstage/ (Owner rule, readers)
 ├── test/                  # Global test setup + accessibility tests
 ├── types/                 # Shared global types only
 ├── auth.ts                # Auth.js: GitHub only, JWT sessions, only the Owner signs in
@@ -106,8 +106,9 @@ If a component is purely presentational with no state/effects, keep it as a serv
 ## Security
 
 - Locale validation: `resolveLocale` (src/i18n/config.ts) is the only way to read a locale from the URL; never cast the route param to `Locale`
-- Unknown locales 404 via `dynamicParams = false` on `[locale]` + `app/global-not-found.tsx`
-- `src/proxy.ts` (Next 16 request proxy) applies `localeRedirect`: `/` → default locale (307), wrong-case locales → canonical spelling (308)
+- Unknown locales 404 via `dynamicParams = false` on `matheus/[locale]` + `app/global-not-found.tsx`
+- `src/proxy.ts` (Next 16 request proxy) applies `localeRedirect`: `/` and `/matheus` → `/matheus/pt-BR` (307); old root URLs (`/en`, `/pt-BR/...`) and wrong case (`/pt-br`, `/Matheus/EN`) → canonical `/matheus/{locale}` in one hop (308, keep forever)
+- The Owner's Site path lives only in `src/lib/ownerSite.ts` (`ownerSitePath`, `ownerLocalePath`); build links and URLs from it, never `/${locale}`
 - Never expose API keys or secrets in client components
 - Use environment variables for all sensitive config
 - Backstage access: `backstageAccess` (src/lib/backstage/) is the only place the Owner rule lives; it fails closed when `OWNER_GITHUB_ID` is unset. Env vars: `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `OWNER_GITHUB_ID` (see `.env.example`)

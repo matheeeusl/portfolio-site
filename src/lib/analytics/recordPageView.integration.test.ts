@@ -8,12 +8,24 @@ const chrome =
 const now = new Date("2026-12-14T12:00:00Z");
 
 function view(overrides: Partial<PageViewInput> = {}): PageViewInput {
-  return { path: "/en", ref: null, referrer: null, userAgent: chrome, now, ...overrides };
+  return { path: "/matheus/en", ref: null, referrer: null, userAgent: chrome, now, ...overrides };
 }
 
 describe("recordPageView", () => {
-  it.each([["/"], ["/fr"], ["/EN"], ["/en/projects"], ["en"], [""]])(
-    "rejects %j, which is not a locale page",
+  it.each([
+    ["/"],
+    ["/en"],
+    ["/pt-BR"],
+    ["/matheus"],
+    ["/matheus/fr"],
+    ["/matheus/EN"],
+    ["/Matheus/en"],
+    ["/matheus/en/projects"],
+    ["/fr"],
+    ["matheus/en"],
+    [""],
+  ])(
+    "rejects %j, which is not a locale page of the Owner's Site",
     async (path) => {
       expect(await recordPageView(view({ path }))).toEqual({
         kind: "rejected",
@@ -140,10 +152,10 @@ describe("recordPageView", () => {
   });
 
   it("adds later Page Views to the same Visit", async () => {
-    const first = await recordPageView(view({ path: "/en" }));
+    const first = await recordPageView(view({ path: "/matheus/en" }));
     if (first.kind !== "recorded") throw new Error("first view was not recorded");
 
-    const second = await recordPageView(view({ path: "/pt-BR", visitId: first.visitId }));
+    const second = await recordPageView(view({ path: "/matheus/pt-BR", visitId: first.visitId }));
 
     expect(second).toEqual({ kind: "recorded", visitId: first.visitId });
   });

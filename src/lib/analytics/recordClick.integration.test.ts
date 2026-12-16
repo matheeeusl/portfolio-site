@@ -10,7 +10,7 @@ const now = new Date("2026-12-14T12:00:00Z");
 
 /** A Visit started the real way, by its first Page View. */
 async function startVisit(): Promise<string> {
-  const result = await recordPageView({ path: "/en", ref: null, referrer: null, userAgent: chrome, now });
+  const result = await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: chrome, now });
   if (result.kind !== "recorded") throw new Error(`no Visit: ${result.kind}`);
   return result.visitId;
 }

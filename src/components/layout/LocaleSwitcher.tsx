@@ -1,20 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getLocaleInfo } from "@/i18n/config";
+import { ownerLocalePath } from "@/lib/ownerSite";
 
 export const LocaleSwitcher = () => {
   const locale = useLocale();
   const router = useRouter();
-  const pathname = usePathname();
 
   const nextLocale = getLocaleInfo(locale).switchTo;
   const { label, flag } = getLocaleInfo(nextLocale);
 
   const switchLocale = () => {
-    router.push(pathname.replace(`/${locale}`, `/${nextLocale}`));
+    router.push(ownerLocalePath(nextLocale));
   };
 
   return (
