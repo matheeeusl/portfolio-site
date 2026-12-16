@@ -9,7 +9,9 @@ function tokens(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   const block = css.slice(start, css.indexOf("}", start));
   return Object.fromEntries(
-    [...block.matchAll(/--mel-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map(([, name, hex]) => [name, hex]),
+    [...block.matchAll(/--mel-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map(
+      ([, name, hex]) => [name, hex],
+    ),
   );
 }
 
@@ -50,7 +52,9 @@ const pairs: [string, string][] = [
 
 describe("Melissa's Site tokens", () => {
   it.each([":root", ".dark"])("declares the same tokens in %s", (selector) => {
-    expect(Object.keys(tokens(selector)).sort()).toEqual(Object.keys(tokens(":root")).sort());
+    expect(Object.keys(tokens(selector)).sort()).toEqual(
+      Object.keys(tokens(":root")).sort(),
+    );
   });
 
   describe.each([
@@ -64,7 +68,9 @@ describe("Melissa's Site tokens", () => {
     });
 
     it("gives accent text on band at least 4.5:1, with the band's own accent", () => {
-      const onBand = tokens(selector === ":root" ? ".mel-on-band" : ".dark .mel-on-band");
+      const onBand = tokens(
+        selector === ":root" ? ".mel-on-band" : ".dark .mel-on-band",
+      );
       expect(contrast(onBand.accent, values.band)).toBeGreaterThanOrEqual(4.5);
     });
   });
@@ -72,10 +78,9 @@ describe("Melissa's Site tokens", () => {
   // Paper colors are the same in both themes (the spines, the sticky note).
   describe("fixed paper colors", () => {
     const fixed = Object.fromEntries(
-      [...css.matchAll(/--color-mel-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map(([, name, hex]) => [
-        name,
-        hex,
-      ]),
+      [...css.matchAll(/--color-mel-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map(
+        ([, name, hex]) => [name, hex],
+      ),
     );
 
     it.each([
@@ -83,8 +88,26 @@ describe("Melissa's Site tokens", () => {
       ["ink", "clay"],
       ["ink", "sand"],
       ["ink", "sticky"],
+      ["ink-accent", "sticky"],
+      ["slot-label", "slot"],
+      ["slot-label", "slot-alt"],
     ])("gives %s text on %s at least 4.5:1", (fg, bg) => {
       expect(contrast(fixed[fg], fixed[bg])).toBeGreaterThanOrEqual(4.5);
+    });
+
+    // Polaroids are paper in both themes, so their captions use the fixed inks.
+    describe.each([
+      ["light", ":root"],
+      ["dark", ".dark"],
+    ])("on the %s theme's polaroid", (_theme, selector) => {
+      const polaroid = tokens(selector).polaroid;
+
+      it.each(["ink", "ink-soft", "ink-muted"])(
+        "gives %s text at least 4.5:1",
+        (fg) => {
+          expect(contrast(fixed[fg], polaroid)).toBeGreaterThanOrEqual(4.5);
+        },
+      );
     });
   });
 });
