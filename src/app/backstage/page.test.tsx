@@ -61,8 +61,9 @@ describe("Backstage page", () => {
 
     await renderPage({ range: "30d", source: "linkedin" });
 
-    expect(readDashboard).toHaveBeenCalledWith(expect.objectContaining({ key: "30d" }), "linkedin");
-    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "30d" }), source: "linkedin" });
+    const query = { range: expect.objectContaining({ key: "30d" }), site: "matheus", source: "linkedin" };
+    expect(readDashboard).toHaveBeenCalledWith(query);
+    expect(readVisits).toHaveBeenCalledWith(query);
     expect(screen.getByRole("heading", { level: 1, name: "Backstage" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Source: linkedin, remove filter" })).toBeInTheDocument();
@@ -86,12 +87,33 @@ describe("Backstage page", () => {
     expect(screen.queryByRole("region", { name: "Visits per day" })).not.toBeInTheDocument();
   });
 
-  it("reads all Sources and the default range when the URL has none", async () => {
+  it("reads the Owner's Site, all Sources and the default range when the URL has none", async () => {
     ownerAccess.mockResolvedValue("dashboard");
 
     await renderPage();
 
-    expect(readVisits).toHaveBeenCalledWith({ range: expect.objectContaining({ key: "7d" }), source: undefined });
+    const query = { range: expect.objectContaining({ key: "7d" }), site: "matheus", source: undefined };
+    expect(readDashboard).toHaveBeenCalledWith(query);
+    expect(readVisits).toHaveBeenCalledWith(query);
+    expect(screen.getByRole("link", { name: "Matheus" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("shows Melissa's Site for site=melissa", async () => {
+    ownerAccess.mockResolvedValue("dashboard");
+
+    await renderPage({ site: "melissa" });
+
+    expect(readDashboard).toHaveBeenCalledWith(expect.objectContaining({ site: "melissa" }));
+    expect(readVisits).toHaveBeenCalledWith(expect.objectContaining({ site: "melissa" }));
+    expect(screen.getByRole("link", { name: "Melissa" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("falls back to the Owner's Site for an unknown site", async () => {
+    ownerAccess.mockResolvedValue("dashboard");
+
+    await renderPage({ site: "nobody" });
+
+    expect(readDashboard).toHaveBeenCalledWith(expect.objectContaining({ site: "matheus" }));
   });
 
   it("uses the first Source when the param is repeated", async () => {

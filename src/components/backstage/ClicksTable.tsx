@@ -5,6 +5,7 @@ import { engagedText, muted, nothing } from "./styles";
 const groupNames: Record<ClickGroup, string> = {
   project: "Projects",
   contact: "Contact",
+  site: "Other Site",
   resume: "Resume",
   section: "Section links",
 };

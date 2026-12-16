@@ -1,10 +1,13 @@
+import type { Site } from "@/types";
 import type { RangeKey } from "@/lib/backstage/parseRange";
 import type { SourceCount } from "@/lib/backstage/readDashboard";
 import type { BackstageView } from "./backstageHref";
 import { backstageHref } from "./backstageHref";
+import { SourceName } from "./SourceName";
 import { engagedText, muted, nothing } from "./styles";
 
 interface SourcesTableProps {
+  site: Site;
   sources: SourceCount[];
   range: RangeKey;
   /** The Source the page is filtered by, if any. */
@@ -13,7 +16,7 @@ interface SourcesTableProps {
 }
 
 /** Visits and Engaged Visits per Source; a Source's name filters the page by it, or clears the filter. */
-export const SourcesTable = ({ sources, range, source, view }: SourcesTableProps) => {
+export const SourcesTable = ({ site, sources, range, source, view }: SourcesTableProps) => {
   if (sources.length === 0) return <p className={`text-sm ${muted}`}>{nothing}</p>;
 
   return (
@@ -35,11 +38,11 @@ export const SourcesTable = ({ sources, range, source, view }: SourcesTableProps
             >
               <td className="py-1.5">
                 <a
-                  href={backstageHref({ range, source: active ? undefined : s.source, view })}
+                  href={backstageHref({ site, range, source: active ? undefined : s.source, view })}
                   aria-current={active ? "true" : undefined}
                   className="block hover:underline"
                 >
-                  {s.source}
+                  <SourceName source={s.source} />
                 </a>
               </td>
               <td className="py-1.5 text-right tabular-nums">{s.visits}</td>

@@ -29,6 +29,26 @@ describe("ClicksTable", () => {
     ]);
   });
 
+  it("groups the links to the other Site as Other Site, after Contact", () => {
+    render(
+      <ClicksTable
+        clicks={[
+          { group: "contact", targets: [{ key: "contact:instagram", count: 2 }] },
+          {
+            group: "site",
+            targets: [
+              { key: "site:matheus:note", count: 1 },
+              { key: "site:matheus:family", count: 1 },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getAllByRole("heading").map((h) => h.textContent)).toEqual(["Contact · 2", "Other Site · 2"]);
+    expect(screen.getByText("Matheus · sticky note")).toBeInTheDocument();
+  });
+
   it("folds the section links away", () => {
     render(<ClicksTable clicks={[{ group: "section", targets: [{ key: "section:about", count: 3 }] }]} />);
 

@@ -75,7 +75,7 @@ const t = (minute: number) => at(`2026-12-14T12:${String(minute).padStart(2, "0"
 
 describe("readDashboard", () => {
   it("is all zeros and empty lists when nothing was recorded", async () => {
-    expect(await readDashboard(range)).toEqual({
+    expect(await readDashboard({ range, site: "matheus" })).toEqual({
       visitsPerDay: [
         { day: "2026-12-13", visits: 0, engaged: 0 },
         { day: "2026-12-14", visits: 0, engaged: 0 },
@@ -96,7 +96,7 @@ describe("readDashboard", () => {
       await startVisit({ now: at("2026-12-14T01:00:00Z") }); // 13 Dec 22:00 Brasília
       await startVisit({ now: at("2026-12-16T02:59:59Z") }); // 15 Dec 23:59 Brasília
 
-      expect((await readDashboard(range)).visitsPerDay).toEqual([
+      expect((await readDashboard({ range, site: "matheus" })).visitsPerDay).toEqual([
         { day: "2026-12-13", visits: 2, engaged: 0 },
         { day: "2026-12-14", visits: 0, engaged: 0 },
         { day: "2026-12-15", visits: 1, engaged: 0 },
@@ -107,7 +107,7 @@ describe("readDashboard", () => {
       await startVisit({ now: at("2026-12-13T02:59:59Z") });
       await startVisit({ now: at("2026-12-16T03:00:00Z") });
 
-      const dashboard = await readDashboard(range);
+      const dashboard = await readDashboard({ range, site: "matheus" });
       expect(dashboard.visitsPerDay.map((d) => d.visits)).toEqual([0, 0, 0]);
       expect(dashboard.pageViewsPerLocale).toEqual([]);
       expect(dashboard.visitsPerDeviceClass).toEqual([]);
@@ -125,7 +125,7 @@ describe("readDashboard", () => {
       const resume = await startVisit();
       await click(resume, "resume:download", t(6));
 
-      expect((await readDashboard(range)).visitsPerDay[1]).toEqual({ day: "2026-12-14", visits: 4, engaged: 3 });
+      expect((await readDashboard({ range, site: "matheus" })).visitsPerDay[1]).toEqual({ day: "2026-12-14", visits: 4, engaged: 3 });
     });
   });
 
@@ -141,7 +141,7 @@ describe("readDashboard", () => {
       const early = await startVisit({ ref: "linkedin", now: at("2026-12-13T02:00:00Z") });
       await click(early, "contact:linkedin", at("2026-12-13T04:00:00Z"));
 
-      expect((await readDashboard(range)).sources).toEqual([
+      expect((await readDashboard({ range, site: "matheus" })).sources).toEqual([
         { source: "linkedin", visits: 2, engaged: 1 },
         { source: "google.com", visits: 1, engaged: 0 },
       ]);
@@ -152,14 +152,14 @@ describe("readDashboard", () => {
       await startVisit({ ref: "github" });
       await startVisit();
 
-      expect((await readDashboard(range)).sources.map((s) => s.source)).toEqual(["direct", "github", "x"]);
+      expect((await readDashboard({ range, site: "matheus" })).sources.map((s) => s.source)).toEqual(["direct", "github", "x"]);
     });
 
     it("lists every Source even when filtered by one, so the filter can switch", async () => {
       await startVisit({ ref: "linkedin" });
       await startVisit();
 
-      expect((await readDashboard(range, "linkedin")).sources.map((s) => s.source)).toEqual(["direct", "linkedin"]);
+      expect((await readDashboard({ range, site: "matheus", source: "linkedin" })).sources.map((s) => s.source)).toEqual(["direct", "linkedin"]);
     });
   });
 
@@ -173,7 +173,7 @@ describe("readDashboard", () => {
       await click(a, "project:shop:repo", t(5));
       await click(a, "project:shop:repo", t(6));
 
-      expect((await readDashboard(range)).clicks).toEqual([
+      expect((await readDashboard({ range, site: "matheus" })).clicks).toEqual([
         {
           group: "project",
           targets: [
@@ -191,7 +191,7 @@ describe("readDashboard", () => {
       const a = await startVisit({ now: at("2026-12-16T02:00:00Z") });
       await click(a, "section:about", at("2026-12-16T03:30:00Z"));
 
-      expect((await readDashboard(range)).clicks).toEqual([]);
+      expect((await readDashboard({ range, site: "matheus" })).clicks).toEqual([]);
     });
   });
 
@@ -200,7 +200,7 @@ describe("readDashboard", () => {
     await view(a, t(1), "/matheus/pt-BR");
     await view(a, t(2), "/matheus/en");
 
-    expect((await readDashboard(range)).pageViewsPerLocale).toEqual([
+    expect((await readDashboard({ range, site: "matheus" })).pageViewsPerLocale).toEqual([
       { key: "pt-BR", count: 2 },
       { key: "en", count: 1 },
     ]);
@@ -213,7 +213,7 @@ describe("readDashboard", () => {
     await startVisit({ userAgent: desktop });
     await startVisit({ userAgent: desktop });
 
-    expect((await readDashboard(range)).visitsPerDeviceClass).toEqual([
+    expect((await readDashboard({ range, site: "matheus" })).visitsPerDeviceClass).toEqual([
       { key: "desktop", count: 2 },
       { key: "mobile", count: 1 },
     ]);
@@ -226,7 +226,7 @@ describe("readDashboard", () => {
     await click(direct, "resume:download", t(2));
     await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: bot, now: t(3) });
 
-    const dashboard = await readDashboard(range, "linkedin");
+    const dashboard = await readDashboard({ range, site: "matheus", source: "linkedin" });
     expect(dashboard.visitsPerDay[1]).toEqual({ day: "2026-12-14", visits: 1, engaged: 1 });
     expect(dashboard.clicks).toEqual([{ group: "contact", targets: [{ key: "contact:email", count: 1 }] }]);
     expect(dashboard.pageViewsPerLocale).toEqual([{ key: "pt-BR", count: 1 }]);
@@ -240,22 +240,72 @@ describe("readDashboard", () => {
       await startVisit({ now: at("2026-12-01T10:00:00Z") });
       await startVisit({ now: at("2026-11-20T10:00:00Z") });
 
-      expect((await readDashboard(range)).lastVisitAt).toEqual(at("2026-12-01T10:00:00Z"));
+      expect((await readDashboard({ range, site: "matheus" })).lastVisitAt).toEqual(at("2026-12-01T10:00:00Z"));
     });
 
     it("is the newest one, even past the range's end", async () => {
       await startVisit({ now: at("2026-12-14T10:00:00Z") });
       await startVisit({ now: at("2026-12-17T10:00:00Z") });
 
-      expect((await readDashboard(range)).lastVisitAt).toEqual(at("2026-12-17T10:00:00Z"));
+      expect((await readDashboard({ range, site: "matheus" })).lastVisitAt).toEqual(at("2026-12-17T10:00:00Z"));
     });
 
     it("follows the Source filter", async () => {
       await startVisit({ ref: "linkedin", now: at("2026-12-10T10:00:00Z") });
       await startVisit({ now: at("2026-12-14T10:00:00Z") });
 
-      expect((await readDashboard(range, "linkedin")).lastVisitAt).toEqual(at("2026-12-10T10:00:00Z"));
-      expect((await readDashboard(range, "github")).lastVisitAt).toBeNull();
+      expect((await readDashboard({ range, site: "matheus", source: "linkedin" })).lastVisitAt).toEqual(at("2026-12-10T10:00:00Z"));
+      expect((await readDashboard({ range, site: "matheus", source: "github" })).lastVisitAt).toBeNull();
+    });
+  });
+
+  describe("the Site", () => {
+    it("counts only the chosen Site's Visits, Page Views and Clicks", async () => {
+      const mine = await startVisit({ path: "/matheus/en" });
+      await click(mine, "contact:github", t(1));
+      const hers = await startVisit({ path: "/melissa/es", referrer: "https://mlaureano.com.br/matheus/en" });
+      await click(hers, "contact:instagram", t(2));
+      await click(hers, "site:matheus:note", t(3));
+
+      const melissa = await readDashboard({ range, site: "melissa" });
+      expect(melissa.visitsPerDay[1]).toEqual({ day: "2026-12-14", visits: 1, engaged: 1 });
+      expect(melissa.sources).toEqual([{ source: "site:matheus", visits: 1, engaged: 1 }]);
+      expect(melissa.clicks).toEqual([
+        { group: "contact", targets: [{ key: "contact:instagram", count: 1 }] },
+        { group: "site", targets: [{ key: "site:matheus:note", count: 1 }] },
+      ]);
+      expect(melissa.pageViewsPerLocale).toEqual([{ key: "es", count: 1 }]);
+      expect(melissa.visitsPerDeviceClass).toEqual([{ key: "desktop", count: 1 }]);
+
+      const matheus = await readDashboard({ range, site: "matheus" });
+      expect(matheus.sources).toEqual([{ source: "direct", visits: 1, engaged: 1 }]);
+      expect(matheus.clicks).toEqual([{ group: "contact", targets: [{ key: "contact:github", count: 1 }] }]);
+      expect(matheus.pageViewsPerLocale).toEqual([{ key: "en", count: 1 }]);
+    });
+
+    it("gives the chosen Site's last Visit", async () => {
+      await startVisit({ path: "/matheus/en", now: at("2026-12-14T10:00:00Z") });
+      await startVisit({ path: "/melissa/pt-BR", now: at("2026-12-10T10:00:00Z") });
+
+      expect((await readDashboard({ range, site: "melissa" })).lastVisitAt).toEqual(at("2026-12-10T10:00:00Z"));
+      expect((await readDashboard({ range, site: "matheus" })).lastVisitAt).toEqual(at("2026-12-14T10:00:00Z"));
+    });
+
+    it("shows a Visit from the other Site as a Source row on the Site it went to", async () => {
+      await startVisit({ path: "/matheus/pt-BR", referrer: "https://mlaureano.com.br/melissa/pt-BR" });
+
+      expect((await readDashboard({ range, site: "matheus" })).sources).toEqual([
+        { source: "site:melissa", visits: 1, engaged: 0 },
+      ]);
+      expect((await readDashboard({ range, site: "melissa" })).sources).toEqual([]);
+    });
+
+    it("counts Bot Views for the whole domain, whatever the Site", async () => {
+      await recordPageView({ path: "/melissa/es", ref: null, referrer: null, userAgent: bot, now: t(1) });
+      await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: bot, now: t(2) });
+
+      expect((await readDashboard({ range, site: "matheus" })).botViews).toBe(2);
+      expect((await readDashboard({ range, site: "melissa" })).botViews).toBe(2);
     });
   });
 
@@ -270,6 +320,6 @@ describe("readDashboard", () => {
       await recordPageView({ path: "/matheus/en", ref: null, referrer: null, userAgent: bot, now: at(iso) });
     }
 
-    expect((await readDashboard(range)).botViews).toBe(3);
+    expect((await readDashboard({ range, site: "matheus" })).botViews).toBe(3);
   });
 });
