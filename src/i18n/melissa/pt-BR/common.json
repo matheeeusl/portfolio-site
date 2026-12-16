@@ -6,10 +6,6 @@
   "a11y": {
     "skipToContent": "Ir para o conteúdo"
   },
-  "placeholder": {
-    "heading": "Melissa Laureano",
-    "body": "Este site está em construção."
-  },
   "notFound": {
     "title": "Página não encontrada | Melissa Laureano",
     "heading": "Página não encontrada",
@@ -35,5 +31,30 @@
   "theme": {
     "light": "Mudar para o tema claro",
     "dark": "Mudar para o tema escuro"
+  },
+  "hero": {
+    "kicker": "Nº de chamada 020.92 LAU · Florianópolis, Brasil",
+    "lead": "Bibliotecária e educadora. Conto histórias para os leitores mais novos, monto cantinhos infantis em bibliotecas e mantenho cada acervo catalogado e ao alcance de todos.",
+    "portraitAlt": "Melissa sorrindo",
+    "record": {
+      "label": "Ficha catalográfica",
+      "subjects": "Assuntos",
+      "subjectsValue": "Bibliotecas escolares e públicas — Educação — Música — Confeitaria",
+      "languages": "Idiomas",
+      "languagesValue": "Português (nativo) — English — Español (intermediário)",
+      "family": "Família",
+      "familyValue": "Mãe do Levi · casada com o",
+      "familyLink": "outro M. Laureano",
+      "status": "Situação"
+    },
+    "browse": "Explorar o catálogo",
+    "contact": "Contato"
+  },
+  "status": {
+    "available": "Disponível: aberta a novos projetos",
+    "checkedOut": "Emprestada",
+    "checkedOutAt": "Emprestada: atualmente em {place}",
+    "onHold": "Em espera: em casa com o Levi",
+    "onHoldUntil": "Em espera: em casa com o Levi, de volta em {date}"
   }
 }
