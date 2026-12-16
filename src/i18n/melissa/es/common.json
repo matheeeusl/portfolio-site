@@ -56,7 +56,12 @@
     "checkedOutAt": "Trabajando en {place}",
     "onHold": "En casa con Levi",
     "onHoldUntil": "En casa con Levi, de vuelta en {date}",
-    "returnPlaceholder": "[mes/año]"
+    "returnPlaceholder": "[mes/año]",
+    "stamp": {
+      "available": "DISPONIBLE",
+      "checkedOut": "TRABAJANDO",
+      "onHold": "EN CASA"
+    }
   },
   "about": {
     "kicker": "001 · Resumen",
@@ -193,5 +198,16 @@
         "photoSlot": "[Foto de los huevos de chocolate]"
       }
     }
+  },
+  "contact": {
+    "kicker": "006 · Mostrador de préstamo",
+    "title": "Pide prestada mi experiencia",
+    "intro": "Para proyectos, charlas o un café sobre libros.",
+    "slip": "FICHA DE PRÉSTAMO",
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "copyEmail": "Copiar correo",
+    "emailCopied": "¡Copiado!"
   }
 }

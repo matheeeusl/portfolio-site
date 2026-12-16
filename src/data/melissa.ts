@@ -61,9 +61,27 @@ export interface CollectionItem {
   callNumber: string;
 }
 
+/** A profile on a social site: where it is and how it reads on the slip. */
+export interface MelissaProfile {
+  url: string;
+  handle: string;
+}
+
+/** How to reach her, on the Circulation desk's slip. */
+export interface MelissaContact {
+  email: string;
+  linkedin: MelissaProfile;
+  instagram: MelissaProfile;
+}
+
 export interface MelissaData {
   /** Her name as the hero writes it, on two lines. */
   name: { first: string; last: string };
+  /**
+   * Her name as a library authority record heading, with her birth year only
+   * (never the full date): the footer's signature.
+   */
+  authorityHeading: string;
   status: MelissaStatus;
   /** The hero's polaroid. Without it, an empty photo slot shows. */
   portrait?: MelissaPhoto;
@@ -75,10 +93,12 @@ export interface MelissaData {
   shelf: SkillId[];
   /** Her life beyond the library, one polaroid each, all shown (no cap). */
   collections: CollectionItem[];
+  contact: MelissaContact;
 }
 
 export const melissa: MelissaData = {
   name: { first: "Melissa Vilhena", last: "Langnier Laureano" },
+  authorityHeading: "Laureano, Melissa Vilhena Langnier, 1997-",
   status: { kind: "onHold", returnMonth: "placeholder" },
   catalog: [
     { id: "catarinense", callNumber: "027.8", years: { start: 2026 } },
@@ -113,4 +133,15 @@ export const melissa: MelissaData = {
     { id: "desserts", callNumber: "641.86" },
     { id: "chocolate", callNumber: "641.6374" },
   ],
+  contact: {
+    email: "melissavll@hotmail.com",
+    linkedin: {
+      url: "https://www.linkedin.com/in/melissa-vilhena-a92888245/",
+      handle: "melissa-vilhena",
+    },
+    instagram: {
+      url: "https://www.instagram.com/melissavll/",
+      handle: "@melissavll",
+    },
+  },
 };
