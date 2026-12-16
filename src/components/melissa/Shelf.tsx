@@ -57,9 +57,14 @@ const looks: SpineLook[] = [
   { classes: "w-14 h-[216px] bg-mel-sand text-mel-ink" },
 ];
 
+/** A spine's slot: its piece of board below desktop width, where rows wrap. */
+const board =
+  "border-mel-shelf flex items-end border-b-[14px] pr-1.5 lg:border-b-0";
+
 /**
- * 004 · Shelf: her main skills as book spines, the first one featured. Below
- * desktop width the shelf scrolls sideways (focusable, so keyboards can too).
+ * 004 · Shelf: her main skills as book spines, the first one featured. On
+ * desktop they stand on one board; below it they wrap, and each list item
+ * draws its piece of board so every row stands on one. It never scrolls.
  */
 export const Shelf = ({ locale }: ShelfProps) => {
   const { shelf } = getDictionary("melissa", locale);
@@ -75,8 +80,7 @@ export const Shelf = ({ locale }: ShelfProps) => {
       {melissa.shelf.length > 0 && (
         <ul
           aria-label={shelf.title}
-          tabIndex={0}
-          className="border-mel-shelf focus-visible:outline-mel-accent flex items-end gap-1.5 overflow-x-auto border-b-[14px] px-4 pt-2 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="border-mel-shelf flex flex-wrap items-end gap-y-8 px-4 pt-2 lg:gap-y-0 lg:border-b-[14px]"
         >
           {melissa.shelf.map((skill, index) => {
             const featured = index === 0;
@@ -87,25 +91,27 @@ export const Shelf = ({ locale }: ShelfProps) => {
               <li
                 key={`${skill}-${index}`}
                 data-featured={featured || undefined}
-                className={`${look.classes} flex shrink-0 items-center justify-center rounded-t px-1`}
+                className={board}
               >
-                <span
-                  className={`rotate-180 text-center leading-tight [writing-mode:vertical-rl] ${
-                    look.serif
-                      ? "font-mel-serif text-[22px]"
-                      : "text-[15px] font-semibold"
-                  }`}
+                <div
+                  className={`${look.classes} flex items-center justify-center rounded-t px-1`}
                 >
-                  {shelf.skills[skill]}
-                </span>
+                  <span
+                    className={`rotate-180 text-center leading-tight [writing-mode:vertical-rl] ${
+                      look.serif
+                        ? "font-mel-serif text-[22px]"
+                        : "text-[15px] font-semibold"
+                    }`}
+                  >
+                    {shelf.skills[skill]}
+                  </span>
+                </div>
               </li>
             );
           })}
-          <li
-            data-leaning-book
-            aria-hidden="true"
-            className="bg-mel-deep mr-16 ml-2.5 h-[200px] w-[66px] shrink-0 origin-bottom-left rotate-[14deg] rounded"
-          />
+          <li data-leaning-book aria-hidden="true" className="border-mel-shelf flex items-end border-b-[14px] pr-16 lg:border-b-0">
+            <div className="bg-mel-deep ml-2.5 h-[200px] w-[66px] origin-bottom-left rotate-[14deg] rounded" />
+          </li>
         </ul>
       )}
     </SectionBand>

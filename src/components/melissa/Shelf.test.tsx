@@ -47,14 +47,16 @@ describe("Melissa's Shelf section", () => {
 
     const [featured, next] = spines();
     expect(featured).toHaveAttribute("data-featured", "true");
-    expect(featured).toHaveClass("bg-mel-deep", "h-[264px]");
+    expect(featured.firstElementChild).toHaveClass("bg-mel-deep", "h-[264px]");
     expect(next).not.toHaveAttribute("data-featured");
   });
 
   it("gives neighbouring spines different looks", () => {
     render(<Shelf locale="en" />);
 
-    const [a, b, c] = spines().map((spine) => spine.className);
+    const [a, b, c] = spines().map(
+      (spine) => spine.firstElementChild?.className,
+    );
     expect(new Set([a, b, c]).size).toBe(3);
   });
 
@@ -74,12 +76,16 @@ describe("Melissa's Shelf section", () => {
     );
   });
 
-  it("scrolls sideways on small screens, and can be scrolled by keyboard", () => {
+  it("never scrolls: below desktop the spines wrap, each row on its own board", () => {
     render(<Shelf locale="en" />);
 
     const list = screen.getByRole("list", { name: "Skills" });
-    expect(list).toHaveClass("overflow-x-auto");
-    expect(list).toHaveAttribute("tabindex", "0");
+    expect(list).toHaveClass("flex-wrap");
+    expect(list).not.toHaveClass("overflow-x-auto");
+    expect(list).not.toHaveAttribute("tabindex");
+    spines().forEach((spine) =>
+      expect(spine).toHaveClass("border-b-[14px]", "lg:border-b-0"),
+    );
   });
 
   it.each([
