@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { resolveLocale } from "@/i18n/config";
 import { Header } from "@/components/melissa/Header";
 import { Hero } from "@/components/melissa/Hero";
+import { About } from "@/components/melissa/About";
 
 /** Her home page: header, then her sections, added one by one (#54). */
 export default async function MelissaHome({
@@ -18,6 +19,7 @@ export default async function MelissaHome({
       <Header locale={resolved.locale} />
       <main id="content">
         <Hero locale={resolved.locale} />
+        <About locale={resolved.locale} />
       </main>
     </>
   );

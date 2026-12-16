@@ -56,5 +56,13 @@
     "checkedOutAt": "Checked out: currently at {place}",
     "onHold": "On hold: at home with Levi",
     "onHoldUntil": "On hold: at home with Levi, back in {date}"
+  },
+  "about": {
+    "kicker": "001 · Abstract",
+    "title": "About",
+    "bio": [
+      "I’m a librarian with degrees in Library Science, with a track in Information Management, and in Pedagogy. I’ve worked in two school libraries, running one of them on my own, and in a public library: cataloguing, technical processing, acquisitions, loans and returns, in Pergamum and Biblivre.",
+      "My teacher’s side shows in all of it: storytelling for preschool and primary classes, activities designed for each age group, and close work with teachers and parents. At the Balneário Camboriú Public Library I set up the children’s section. Before libraries, my path also ran through a museum, a pharmacy and a bakery kitchen."
+    ]
   }
 }

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import type { MelissaLocale } from "@/types";
 import { Header } from "@/components/melissa/Header";
 import { Hero } from "@/components/melissa/Hero";
+import { About } from "@/components/melissa/About";
 
 // Controlled data: a portrait and a status with a place, so every branch the
 // hero renders is checked. Her sections join this page as they are built.
@@ -25,6 +26,7 @@ function renderPage(locale: MelissaLocale) {
       <Header locale={locale} />
       <main id="content">
         <Hero locale={locale} />
+        <About locale={locale} />
       </main>
     </>,
   );
