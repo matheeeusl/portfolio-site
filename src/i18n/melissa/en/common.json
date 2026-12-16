@@ -17,7 +17,10 @@
     "home": "Go to the home page"
   },
   "header": {
-    "logo": "020.92 LAU · Laureano, M. V. L.",
+    "logoCallNumber": "020.92 LAU",
+    "logoName": "Laureano, M. V. L.",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
     "navLabel": "Main",
     "language": "Language"
   },

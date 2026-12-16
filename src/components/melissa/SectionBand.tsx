@@ -25,7 +25,7 @@ export const SectionBand = ({
   <section
     id={id}
     aria-labelledby={labelledBy}
-    className={`${tones[tone]} scroll-mt-4`}
+    className={`${tones[tone]} scroll-mt-24`}
   >
     <div className="mx-auto max-w-[1160px] px-5 py-16 md:px-8 md:py-[88px]">
       {children}

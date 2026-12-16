@@ -7,10 +7,10 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Melissa's Header", () => {
-  it("is the page banner", () => {
+  it("is the page banner, kept at the top while scrolling", () => {
     render(<Header locale="en" />);
 
-    expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(screen.getByRole("banner")).toHaveClass("sticky", "top-0");
   });
 
   it("shows her call number as the logo, linking to the top", () => {
@@ -19,6 +19,21 @@ describe("Melissa's Header", () => {
     expect(
       screen.getByRole("link", { name: "020.92 LAU · Laureano, M. V. L." }),
     ).toHaveAttribute("href", "#top");
+  });
+
+  it("offers the menu button on phones and tablets, and the full nav on desktop", () => {
+    render(<Header locale="en" />);
+
+    expect(
+      screen.getByRole("button", { name: "Open menu" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Main" })).toHaveClass(
+      "hidden",
+      "lg:block",
+    );
+    expect(
+      screen.getByRole("group", { name: "Language" }).parentElement,
+    ).toHaveClass("hidden", "lg:flex");
   });
 
   it("links each section in order, with its Click Target", () => {
