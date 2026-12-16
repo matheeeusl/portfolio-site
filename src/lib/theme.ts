@@ -35,6 +35,27 @@ export function subscribeTheme(listener: () => void): () => void {
   };
 }
 
+/**
+ * Applies the saved theme, or the OS one when there is none, as the pre-paint
+ * script does. For client navigations that remount a root layout (a language
+ * switch): React then resets <html> to the attributes it renders, dropping the
+ * `dark` class, and the inline script does not run again.
+ */
+export function restoreTheme(): void {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(themeStorageKey);
+  } catch {
+    // Storage blocked: follow the OS.
+  }
+  const dark =
+    saved === "dark" ||
+    (saved !== "light" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  listeners.forEach((listener) => listener());
+}
+
 /** Applies the visitor's choice and saves it for later visits to either Site. */
 export function saveTheme(theme: Theme): void {
   document.documentElement.classList.toggle("dark", theme === "dark");
