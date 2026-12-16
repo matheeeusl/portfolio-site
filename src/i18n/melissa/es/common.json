@@ -51,10 +51,10 @@
     "contact": "Contacto"
   },
   "status": {
-    "available": "Disponible: abierta a nuevos proyectos",
-    "checkedOut": "Prestada",
-    "checkedOutAt": "Prestada: actualmente en {place}",
-    "onHold": "En espera: en casa con Levi",
-    "onHoldUntil": "En espera: en casa con Levi, de vuelta en {date}"
+    "available": "Disponible para nuevos proyectos",
+    "checkedOut": "Trabajando actualmente",
+    "checkedOutAt": "Trabajando en {place}",
+    "onHold": "En casa con Levi",
+    "onHoldUntil": "En casa con Levi, de vuelta en {date}"
   }
 }
