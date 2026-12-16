@@ -8,8 +8,8 @@ interface AboutProps {
 }
 
 /**
- * 001 · About: the catalog entry beside her bio. Her quote joins the bio once
- * she gives one; until then it is left out, never shown as a placeholder.
+ * 001 · About: the catalog entry beside her quote and bio. The quote is a
+ * bracketed placeholder for her to write while the Site is under review.
  */
 export const About = ({ locale }: AboutProps) => {
   const { about } = getDictionary("melissa", locale);
@@ -25,6 +25,9 @@ export const About = ({ locale }: AboutProps) => {
           />
         </div>
         <div className="text-mel-body flex min-w-0 flex-[2_1_520px] flex-col gap-4 text-lg">
+          <blockquote className="font-mel-serif text-mel-text text-[26px] leading-tight md:text-[30px]">
+            <p>“{about.quote}”</p>
+          </blockquote>
           {about.bio.map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}

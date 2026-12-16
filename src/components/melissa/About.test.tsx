@@ -41,10 +41,17 @@ describe("Melissa's About section", () => {
     ]);
   });
 
-  it("shows no quote until she gives one", () => {
-    render(<About locale="en" />);
+  it.each([
+    ["pt-BR", "“[Uma frase minha sobre livros, leitura ou bibliotecas.]”"],
+    ["en", "“[A short quote of mine about books, reading or libraries.]”"],
+    ["es", "“[Una frase mía sobre libros, lectura o bibliotecas.]”"],
+  ] as const)(
+    "quotes her above the bio (%s placeholder until she writes it)",
+    (locale, quote) => {
+      render(<About locale={locale} />);
 
-    expect(screen.queryByText(/\[|\]/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("blockquote")).not.toBeInTheDocument();
-  });
+      const blockquote = screen.getByText(quote).closest("blockquote");
+      expect(blockquote).toBeInTheDocument();
+    },
+  );
 });
