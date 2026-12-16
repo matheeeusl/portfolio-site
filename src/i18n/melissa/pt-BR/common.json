@@ -55,7 +55,8 @@
     "checkedOut": "Trabalhando atualmente",
     "checkedOutAt": "Trabalhando no {place}",
     "onHold": "Em casa com o Levi",
-    "onHoldUntil": "Em casa com o Levi, de volta em {date}"
+    "onHoldUntil": "Em casa com o Levi, de volta em {date}",
+    "returnPlaceholder": "[mês/ano]"
   },
   "about": {
     "kicker": "001 · Resumo",

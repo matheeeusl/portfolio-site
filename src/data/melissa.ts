@@ -10,8 +10,12 @@ export type MelissaStatus =
   | { kind: "available" }
   /** Employed. `place` is where, when she wants it shown. */
   | { kind: "checkedOut"; place?: string }
-  /** At home with Levi. `returnMonth` is when she's back, as YYYY-MM. */
-  | { kind: "onHold"; returnMonth?: string };
+  /**
+   * At home with Levi. `returnMonth` is when she's back, as YYYY-MM; optional,
+   * as there may be no planned return. "placeholder" asks her for it while
+   * the Site is under review.
+   */
+  | { kind: "onHold"; returnMonth?: string | "placeholder" };
 
 export interface MelissaPhoto {
   /** Under public/melissa/. */
@@ -30,5 +34,5 @@ export interface MelissaData {
 
 export const melissa: MelissaData = {
   name: { first: "Melissa Vilhena", last: "Langnier Laureano" },
-  status: { kind: "onHold" },
+  status: { kind: "onHold", returnMonth: "placeholder" },
 };

@@ -55,7 +55,8 @@
     "checkedOut": "Checked out",
     "checkedOutAt": "Checked out: currently at {place}",
     "onHold": "On hold: at home with Levi",
-    "onHoldUntil": "On hold: at home with Levi, back in {date}"
+    "onHoldUntil": "On hold: at home with Levi, back in {date}",
+    "returnPlaceholder": "[month/year]"
   },
   "about": {
     "kicker": "001 · Abstract",
