@@ -1,16 +1,18 @@
 {
   "seo": {
-    "title": "Melissa Laureano",
-    "description": "Sitio de Melissa Laureano, bibliotecaria. En construcción."
+    "title": "Melissa Laureano · Bibliotecaria y educadora",
+    "description": "Bibliotecaria y educadora en Florianópolis: cuentacuentos, bibliotecas escolares y colecciones catalogadas al alcance de todos.",
+    "jobTitle": "Bibliotecaria y educadora"
   },
   "a11y": {
     "skipToContent": "Ir al contenido"
   },
   "notFound": {
-    "title": "Página no encontrada | Melissa Laureano",
-    "heading": "Página no encontrada",
-    "description": "La página que buscas no existe.",
-    "home": "Ir a la página de inicio"
+    "title": "Ejemplar no encontrado | Melissa Laureano",
+    "callNumber": "404 · Sin signatura",
+    "heading": "Este ejemplar no está en el catálogo",
+    "description": "La página que buscas no está en nuestros estantes. Quizá fue retirada, o nunca se catalogó.",
+    "home": "Volver al catálogo"
   },
   "header": {
     "logoCallNumber": "020.92 LAU",

@@ -9,6 +9,7 @@ import { Shelf } from "@/components/melissa/Shelf";
 import { SpecialCollections } from "@/components/melissa/SpecialCollections";
 import { CirculationDesk } from "@/components/melissa/CirculationDesk";
 import { Footer } from "@/components/melissa/Footer";
+import { getMelissaPersonJsonLd, serializeJsonLd } from "@/lib/melissaSite";
 
 /** Her home page: header, then her sections, added one by one (#54). */
 export default async function MelissaHome({
@@ -22,6 +23,13 @@ export default async function MelissaHome({
 
   return (
     <>
+      {/* Search engines' summary of her: a Person, with the Owner as spouse. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getMelissaPersonJsonLd(resolved.locale)),
+        }}
+      />
       <Header locale={resolved.locale} />
       <main id="content">
         <Hero locale={resolved.locale} />

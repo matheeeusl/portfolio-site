@@ -8,22 +8,44 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({ locale: navigation.locale }),
 }));
 
-describe("Melissa's Site 404 stub", () => {
-  it("says the page was not found, in the page's locale", () => {
-    navigation.locale = "es";
+describe("Melissa's Card Catalog 404", () => {
+  it.each([
+    ["pt-BR", "Este item não está no catálogo"],
+    ["en", "This item is not in the catalog"],
+    ["es", "Este ejemplar no está en el catálogo"],
+  ])("says the item is not in the catalog, in %s", (locale, heading) => {
+    navigation.locale = locale;
     render(<MelissaNotFound />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Página no encontrada" }),
+      screen.getByRole("heading", { level: 1, name: heading }),
     ).toBeInTheDocument();
   });
 
-  it("links to her home page in that locale", () => {
+  it("is an index card without a call number", () => {
+    navigation.locale = "en";
+    const { container } = render(<MelissaNotFound />);
+
+    expect(screen.getByText("404 · No call number")).toBeInTheDocument();
+    expect(container.querySelector("[data-punch-hole]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
+
+  it("names the browser tab in the page's language", () => {
+    navigation.locale = "pt-BR";
+    render(<MelissaNotFound />);
+
+    expect(document.title).toBe("Item não encontrado | Melissa Laureano");
+  });
+
+  it("links back to her catalog in that locale", () => {
     navigation.locale = "en";
     render(<MelissaNotFound />);
 
     expect(
-      screen.getByRole("link", { name: "Go to the home page" }),
+      screen.getByRole("link", { name: "Back to the catalog" }),
     ).toHaveAttribute("href", "/melissa/en");
   });
 
@@ -32,7 +54,7 @@ describe("Melissa's Site 404 stub", () => {
     render(<MelissaNotFound />);
 
     expect(
-      screen.getByRole("link", { name: "Ir para a página inicial" }),
+      screen.getByRole("link", { name: "Voltar ao catálogo" }),
     ).toHaveAttribute("href", "/melissa/pt-BR");
   });
 });

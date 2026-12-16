@@ -6,9 +6,15 @@ import { resolveLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { getSite } from "@/i18n/sites";
 import { Analytics } from "@/components/Analytics";
+import {
+  melissaLocaleUrl,
+  melissaOgLocale,
+  melissaSiteName,
+} from "@/lib/melissaSite";
+import { siteUrl } from "@/lib/site";
 import { ThemeScript } from "@/components/ui/ThemeScript";
 
-const { locales } = getSite("melissa");
+const { locales, defaultLocale } = getSite("melissa");
 
 // Her fonts, ready for her build: serif headings, sans body, mono labels.
 const instrumentSerif = Instrument_Serif({
@@ -53,11 +59,37 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { seo } = getDictionary("melissa", await localeOf(params));
+  const locale = await localeOf(params);
+  const { seo } = getDictionary("melissa", locale);
+  const url = melissaLocaleUrl(locale);
 
   return {
     title: seo.title,
     description: seo.description,
+    metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries([
+        ...locales.map((l) => [l, melissaLocaleUrl(l)]),
+        ["x-default", melissaLocaleUrl(defaultLocale)],
+      ]),
+    },
+    openGraph: {
+      type: "profile",
+      url,
+      title: seo.title,
+      description: seo.description,
+      siteName: melissaSiteName,
+      locale: melissaOgLocale(locale),
+      alternateLocale: locales
+        .filter((l) => l !== locale)
+        .map((l) => melissaOgLocale(l)),
+    },
+    twitter: {
+      card: "summary",
+      title: seo.title,
+      description: seo.description,
+    },
     // Kept out of search engines (and the sitemap) until she approves it.
     robots: { index: false, follow: false },
   };

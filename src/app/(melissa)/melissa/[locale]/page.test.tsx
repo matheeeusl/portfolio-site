@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import MelissaHome from "./page";
+import { localeUrl } from "@/lib/site";
 
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
@@ -120,5 +121,18 @@ describe("Melissa's home page", () => {
     expect(screen.getByRole("contentinfo")).toHaveTextContent(
       "Souza, Ana Maria Lima, 1990- — 020.92",
     );
+  });
+
+  it("describes her as a schema.org Person married to the Owner", async () => {
+    await renderPage("en");
+
+    const script = document.querySelector('script[type="application/ld+json"]');
+    const person = JSON.parse(script?.textContent ?? "{}");
+    expect(person).toMatchObject({
+      "@type": "Person",
+      name: "Ana Maria Souza Lima",
+      jobTitle: "Librarian and educator",
+      spouse: { "@type": "Person", url: localeUrl("en") },
+    });
   });
 });
