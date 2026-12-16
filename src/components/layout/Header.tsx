@@ -21,7 +21,7 @@ const NAV_LINKS = [
 
 export const Header = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { personalInfo } = getResume(locale);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);

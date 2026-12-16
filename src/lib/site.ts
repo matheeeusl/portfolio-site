@@ -1,7 +1,6 @@
-import type { Locale } from "@/types";
-import { defaultLocale } from "@/i18n/config";
+import type { MatheusLocale } from "@/types";
+import { getSite, sitePath } from "@/i18n/sites";
 import { getResume } from "@/lib/getResume";
-import { ownerLocalePath } from "@/lib/ownerSite";
 
 const fallbackSiteUrl = "https://mlaureano.com.br";
 
@@ -19,15 +18,15 @@ export function resolveSiteUrl(value: string | undefined): string {
 export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 /** The absolute URL of the Owner's Site home page in a locale. */
-export function localeUrl(locale: Locale): string {
-  return `${siteUrl}${ownerLocalePath(locale)}`;
+export function localeUrl(locale: MatheusLocale): string {
+  return `${siteUrl}${sitePath("matheus", locale)}`;
 }
 
 /** The site's name: the person's name, which is the same in every locale. */
-export const siteName = getResume(defaultLocale).personalInfo.name;
+export const siteName = getResume(getSite("matheus").defaultLocale).personalInfo.name;
 
 /** The schema.org Person the home page describes, as JSON-LD. */
-export function getPersonJsonLd(locale: Locale) {
+export function getPersonJsonLd(locale: MatheusLocale) {
   const { personalInfo } = getResume(locale);
 
   return {

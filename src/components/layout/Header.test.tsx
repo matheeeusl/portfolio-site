@@ -2,8 +2,8 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { PersonalInfoView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import en from "@/i18n/en/common.json";
-import ptBR from "@/i18n/pt-BR/common.json";
+import en from "@/i18n/matheus/en/common.json";
+import ptBR from "@/i18n/matheus/pt-BR/common.json";
 import { Header } from "./Header";
 
 const { mockPersonalInfo } = vi.hoisted(() => {
@@ -96,46 +96,37 @@ describe("Header", () => {
 
   describe("theme persistence across locale switch", () => {
     beforeEach(() => {
-      document.documentElement.classList.remove("dark");
+      localStorage.clear();
+      document.documentElement.classList.add("dark");
     });
 
     afterEach(() => {
       document.documentElement.classList.remove("dark");
     });
 
-    it("re-applies dark class after remount, simulating locale navigation", () => {
+    it("keeps the light choice in the other locale", () => {
       const { unmount } = renderWithLocale("en");
-      expect(document.documentElement.classList.contains("dark")).toBe(true);
-
+      fireEvent.click(screen.getByRole("button", { name: en.theme.light }));
+      fireEvent.click(screen.getByRole("button", { name: /switch to português/i }));
       unmount();
-      document.documentElement.classList.remove("dark");
+
+      renderWithLocale("pt-BR");
+
+      expect(document.documentElement.classList.contains("dark")).toBe(false);
+      expect(screen.getByRole("button", { name: ptBR.theme.dark })).toBeInTheDocument();
+    });
+
+    it("keeps the dark choice in the other locale", () => {
+      const { unmount } = renderWithLocale("en");
+      fireEvent.click(screen.getByRole("button", { name: en.theme.light }));
+      fireEvent.click(screen.getByRole("button", { name: en.theme.dark }));
+      fireEvent.click(screen.getByRole("button", { name: /switch to português/i }));
+      unmount();
 
       renderWithLocale("pt-BR");
 
       expect(document.documentElement.classList.contains("dark")).toBe(true);
-    });
-
-    it("preserves light theme when locale is switched", () => {
-      renderWithLocale("en");
-
-      fireEvent.click(screen.getByRole("button", { name: /light mode/i }));
-      expect(document.documentElement.classList.contains("dark")).toBe(false);
-
-      fireEvent.click(screen.getByRole("button", { name: /switch to português/i }));
-
-      expect(document.documentElement.classList.contains("dark")).toBe(false);
-    });
-
-    it("preserves dark theme when locale is switched", () => {
-      renderWithLocale("en");
-
-      fireEvent.click(screen.getByRole("button", { name: /light mode/i }));
-      fireEvent.click(screen.getByRole("button", { name: /dark mode/i }));
-      expect(document.documentElement.classList.contains("dark")).toBe(true);
-
-      fireEvent.click(screen.getByRole("button", { name: /switch to português/i }));
-
-      expect(document.documentElement.classList.contains("dark")).toBe(true);
+      expect(screen.getByRole("button", { name: ptBR.theme.light })).toBeInTheDocument();
     });
   });
 

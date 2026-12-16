@@ -8,7 +8,7 @@ import { VolunteerCard } from "./VolunteerCard";
 
 export const VolunteerSection = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { volunteers } = getResume(locale);
 
   return (

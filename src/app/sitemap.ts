@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { defaultLocale, locales } from "@/i18n/config";
+import { getSite } from "@/i18n/sites";
 import { localeUrl } from "@/lib/site";
 
+// Only the Owner's Site: Melissa's stays out (noindex) until she approves it.
 export default function sitemap(): MetadataRoute.Sitemap {
+  const { locales, defaultLocale } = getSite("matheus");
   return locales.map((locale) => ({
     url: localeUrl(locale),
     lastModified: new Date(),

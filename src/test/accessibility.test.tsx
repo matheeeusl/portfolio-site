@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "vitest-axe";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { ResumeView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { Header } from "@/components/layout/Header";
@@ -108,10 +108,10 @@ const { mockResume } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => mockResume(locale),
+  getResume: (locale: MatheusLocale) => mockResume(locale),
 }));
 
-function renderPage(locale: Locale) {
+function renderPage(locale: MatheusLocale) {
   document.documentElement.lang = locale;
   return render(
     <LocaleProvider locale={locale}>

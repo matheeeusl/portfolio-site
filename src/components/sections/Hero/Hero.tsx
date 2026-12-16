@@ -9,7 +9,7 @@ import { clickTarget } from "@/lib/analytics/clickTarget";
 
 export const Hero = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { personalInfo } = getResume(locale);
 
   const stats = [

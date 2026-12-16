@@ -1,6 +1,5 @@
 export type {
   Address,
-  Locale,
   LocalizedString,
   PersonalInfo,
   Experience,
@@ -12,3 +11,4 @@ export type {
   Education,
   Volunteer,
 } from "./resume";
+export type { Locale, MatheusLocale, MelissaLocale, Site, SiteLocale } from "./site";

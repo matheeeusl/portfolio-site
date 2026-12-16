@@ -21,11 +21,13 @@ describe("recordPageView", () => {
     ["/matheus/EN"],
     ["/Matheus/en"],
     ["/matheus/en/projects"],
+    ["/melissa/pt-BR"],
+    ["/melissa/es"],
     ["/fr"],
     ["matheus/en"],
     [""],
   ])(
-    "rejects %j, which is not a locale page of the Owner's Site",
+    "rejects %j, which is not a locale page of the Owner's Site (Melissa's waits for Site-aware Visits)",
     async (path) => {
       expect(await recordPageView(view({ path }))).toEqual({
         kind: "rejected",

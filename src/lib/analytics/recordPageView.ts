@@ -1,8 +1,8 @@
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import { db } from "@/lib/db";
 import { resolveLocale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
-import { ownerSitePath } from "@/lib/ownerSite";
+import { getSite } from "@/i18n/sites";
 import { deviceClass } from "./deviceClass";
 import { isBot } from "./isBot";
 import { findLiveVisit } from "./liveVisit";
@@ -76,10 +76,10 @@ export async function recordPageView(input: PageViewInput): Promise<PageViewResu
  * /matheus/pt-BR), or null for any other path. Old root paths and wrong-case
  * ones count as other paths: the proxy redirects them.
  */
-function localeOfPage(path: string): Locale | null {
-  const prefix = `${ownerSitePath}/`;
+function localeOfPage(path: string): MatheusLocale | null {
+  const prefix = `${getSite("matheus").basePath}/`;
   if (!path.startsWith(prefix)) return null;
-  const resolved = resolveLocale(path.slice(prefix.length));
+  const resolved = resolveLocale("matheus", path.slice(prefix.length));
   return resolved.kind === "locale" ? resolved.locale : null;
 }
 

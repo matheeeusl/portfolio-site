@@ -12,6 +12,16 @@ describe("localeRedirect", () => {
     },
   );
 
+  it.each(["/melissa", "/melissa/", "/Melissa", "/mel", "/mel/", "/MEL"])(
+    "sends %s to Melissa's Site default locale with a temporary redirect",
+    (pathname) => {
+      expect(localeRedirect(pathname)).toEqual({
+        pathname: "/melissa/pt-BR",
+        status: 307,
+      });
+    },
+  );
+
   it.each([
     // Old root URLs, and any path under them.
     ["/en", "/matheus/en"],
@@ -25,6 +35,12 @@ describe("localeRedirect", () => {
     ["/Matheus/PT-br", "/matheus/pt-BR"],
     ["/MATHEUS/en", "/matheus/en"],
     ["/matheus/pt-br", "/matheus/pt-BR"],
+    ["/Melissa/PT-br", "/melissa/pt-BR"],
+    ["/melissa/ES", "/melissa/es"],
+    // The short alias, and any path under it, in one hop.
+    ["/mel/pt-BR", "/melissa/pt-BR"],
+    ["/mel/es/some/path", "/melissa/es/some/path"],
+    ["/MEL/en", "/melissa/en"],
   ])("sends %s to %s with a permanent redirect", (pathname, target) => {
     expect(localeRedirect(pathname)).toEqual({ pathname: target, status: 308 });
   });
@@ -33,6 +49,12 @@ describe("localeRedirect", () => {
     "/matheus/en",
     "/matheus/pt-BR",
     "/matheus/es",
+    "/melissa/pt-BR",
+    "/melissa/en",
+    "/melissa/es",
+    "/melissa/fr",
+    "/mel/fr",
+    "/es",
     "/foo",
     "/fr",
     "/backstage",

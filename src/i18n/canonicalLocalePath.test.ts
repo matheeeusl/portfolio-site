@@ -30,7 +30,33 @@ describe("canonicalLocalePath", () => {
     expect(canonicalLocalePath(pathname)).toBe(expected);
   });
 
-  it.each(["/matheus/en", "/matheus/pt-BR", "/matheus/en/anything", "/matheus/pt-BR/"])(
+  it.each([
+    ["/Melissa/PT-br", "/melissa/pt-BR"],
+    ["/MELISSA/es", "/melissa/es"],
+    ["/melissa/ES/x", "/melissa/es/x"],
+  ])("fixes the case of Melissa's %s to %s", (pathname, expected) => {
+    expect(canonicalLocalePath(pathname)).toBe(expected);
+  });
+
+  it.each([
+    ["/mel/pt-BR", "/melissa/pt-BR"],
+    ["/mel/es/some/path", "/melissa/es/some/path"],
+    ["/MEL/EN", "/melissa/en"],
+    ["/Mel/pt-br/", "/melissa/pt-BR/"],
+  ])("moves the alias path %s to %s in one step", (pathname, expected) => {
+    expect(canonicalLocalePath(pathname)).toBe(expected);
+  });
+
+  it.each([
+    "/matheus/en",
+    "/matheus/pt-BR",
+    "/matheus/en/anything",
+    "/matheus/pt-BR/",
+    "/melissa/pt-BR",
+    "/melissa/en",
+    "/melissa/es",
+    "/melissa/es/anything",
+  ])(
     "leaves the canonical path %s alone",
     (pathname) => {
       expect(canonicalLocalePath(pathname)).toBeNull();
@@ -50,9 +76,16 @@ describe("canonicalLocalePath", () => {
     "/matheus/",
     "/matheus/es",
     "/Matheus/es",
+    "/es",
+    "/ES",
+    "/melissa",
+    "/mel",
+    "/melissa/fr",
+    "/mel/fr",
+    "/MEL/fr",
     "/matheusx/en",
     "/backstage",
-  ])("does not redirect %j, which is not an Owner's Site locale path", (pathname) => {
+  ])("does not redirect %j, which is not a Site locale path", (pathname) => {
     expect(canonicalLocalePath(pathname)).toBeNull();
   });
 });

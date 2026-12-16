@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { Locale } from "@/types";
-import { defaultLocale } from "@/i18n/config";
+import type { MatheusLocale } from "@/types";
+import { getSite } from "@/i18n/sites";
 
-const LocaleContext = createContext<Locale>(defaultLocale);
+const LocaleContext = createContext<MatheusLocale>(getSite("matheus").defaultLocale);
 
 interface LocaleProviderProps {
-  locale: Locale;
+  locale: MatheusLocale;
   children: React.ReactNode;
 }
 
@@ -17,6 +17,6 @@ export function LocaleProvider({ locale, children }: LocaleProviderProps) {
   );
 }
 
-export function useLocale(): Locale {
+export function useLocale(): MatheusLocale {
   return useContext(LocaleContext);
 }

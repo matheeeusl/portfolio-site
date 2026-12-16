@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { localeRedirect } from "@/i18n/localeRedirect";
 
-// Locale redirects (see localeRedirect), keeping the query string:
+// MatheusLocale redirects (see localeRedirect), keeping the query string:
 // - `/` and `/matheus` → the Owner's Site default locale (307);
 // - old root paths (/en, /pt-BR/...) and wrong case (/pt-br, /Matheus/EN) →
 //   the canonical /matheus/{locale} path in one hop (308). This has to run

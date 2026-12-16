@@ -1,10 +1,10 @@
-import type { Locale } from "@/types";
-import { getLocaleInfo, locales } from "@/i18n/config";
+import type { MatheusLocale } from "@/types";
 import { getDictionary } from "@/i18n/getDictionary";
-import { ownerLocalePath } from "@/lib/ownerSite";
+import { getSite, sitePath, sites } from "@/i18n/sites";
 
-export const NotFound = ({ locale }: { locale: Locale }) => {
-  const { notFound } = getDictionary(locale);
+/** The neutral 404 for the whole domain: it leads to either Site. */
+export const NotFound = ({ locale }: { locale: MatheusLocale }) => {
+  const { notFound } = getDictionary("matheus", locale);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 px-4 text-center">
@@ -17,16 +17,15 @@ export const NotFound = ({ locale }: { locale: Locale }) => {
       <p className="text-gray-600 dark:text-slate-400">
         {notFound.description}
       </p>
-      <nav aria-label={notFound.languages}>
+      <nav aria-label={notFound.sites}>
         <ul className="flex gap-4">
-          {locales.map((target) => (
-            <li key={target}>
+          {sites.map((site) => (
+            <li key={site}>
               <a
-                href={ownerLocalePath(target)}
-                lang={target}
+                href={sitePath(site, getSite(site).defaultLocale)}
                 className="inline-block rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold transition-colors duration-200 hover:border-blue-500 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:border-slate-800 dark:hover:border-blue-400 dark:hover:text-blue-400"
               >
-                {getLocaleInfo(target).label}
+                {getSite(site).name}
               </a>
             </li>
           ))}

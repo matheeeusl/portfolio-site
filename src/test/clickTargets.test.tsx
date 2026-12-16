@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { parseClickTarget } from "@/lib/analytics/clickTarget";
 import { Header } from "@/components/layout/Header";
@@ -15,7 +15,7 @@ import { VolunteerSection } from "@/components/sections/Volunteer/VolunteerSecti
 // Uses the real resume on purpose (an exception to CLAUDE.md's rule against
 // real data as an oracle): it checks that what the page renders and what the
 // server accepts agree, whatever the data is, not any particular value.
-function renderHomePage(locale: Locale) {
+function renderHomePage(locale: MatheusLocale) {
   render(
     <LocaleProvider locale={locale}>
       <Header />
@@ -34,7 +34,7 @@ function renderHomePage(locale: Locale) {
   fireEvent.click(screen.getByTestId("contact-btn"));
 }
 
-describe.each<Locale>(["en", "pt-BR"])("Click Targets on the %s home page", (locale) => {
+describe.each<MatheusLocale>(["en", "pt-BR"])("Click Targets on the %s home page", (locale) => {
   it("marks only Click Targets the server accepts", () => {
     renderHomePage(locale);
 

@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { PersonalInfoView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import en from "@/i18n/en/common.json";
-import ptBR from "@/i18n/pt-BR/common.json";
+import en from "@/i18n/matheus/en/common.json";
+import ptBR from "@/i18n/matheus/pt-BR/common.json";
 import { Hero } from "./Hero";
 
 const { mockPersonalInfo } = vi.hoisted(() => {
@@ -22,10 +22,10 @@ const { mockPersonalInfo } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+  getResume: (locale: MatheusLocale) => ({ personalInfo: mockPersonalInfo(locale) }),
 }));
 
-function renderWithLocale(locale: Locale) {
+function renderWithLocale(locale: MatheusLocale) {
   return render(
     <LocaleProvider locale={locale}>
       <Hero />

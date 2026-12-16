@@ -3,7 +3,7 @@
 // locations, volunteer dates). See the notes in src/types/resume.ts.
 // Only the Resume module (src/lib/getResume.ts) may import this file.
 import type {
-  Locale,
+  MatheusLocale,
   PersonalInfo,
   Experience,
   Project,
@@ -30,7 +30,7 @@ export const personalInfo: PersonalInfo = {
   },
 };
 
-export const resumePdfs: Record<Locale, string> = {
+export const resumePdfs: Record<MatheusLocale, string> = {
   en: "/Matheus_Laureano_CV_EN.pdf",
   "pt-BR": "/Matheus_Laureano_CV.pdf",
 };

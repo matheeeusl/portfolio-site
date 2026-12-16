@@ -1,6 +1,6 @@
-import { defaultLocale } from "@/i18n/config";
+import type { Site } from "@/types";
 import { canonicalLocalePath } from "@/i18n/canonicalLocalePath";
-import { ownerLocalePath, ownerSitePath } from "@/lib/ownerSite";
+import { getSite, siteOfSegment, sitePath } from "@/i18n/sites";
 
 export interface LocaleRedirect {
   pathname: string;
@@ -9,15 +9,17 @@ export interface LocaleRedirect {
 
 /**
  * Decides whether a request path needs a locale redirect:
- * - `/` and the Owner's Site without a locale (`/matheus`, any case) go to its
- *   default locale (temporary, so the default can change);
- * - old root locale paths and wrong-case ones go to their canonical Owner's
- *   Site path in one hop (permanent, see canonicalLocalePath).
+ * - `/` goes to the Owner's Site default locale, and a Site without a locale
+ *   (`/matheus`, `/melissa`, `/mel`, any case) to its own default locale.
+ *   Temporary, so the defaults can change.
+ * - old root locale paths, aliases and wrong-case paths go to their canonical
+ *   path in one hop. Permanent, see canonicalLocalePath.
  * Returns null when the path needs no redirect.
  */
 export function localeRedirect(pathname: string): LocaleRedirect | null {
-  if (isSiteRoot(pathname)) {
-    return { pathname: ownerLocalePath(defaultLocale), status: 307 };
+  const root = siteRoot(pathname);
+  if (root !== null) {
+    return { pathname: sitePath(root, getSite(root).defaultLocale), status: 307 };
   }
 
   const canonical = canonicalLocalePath(pathname);
@@ -26,7 +28,11 @@ export function localeRedirect(pathname: string): LocaleRedirect | null {
   return null;
 }
 
-function isSiteRoot(pathname: string): boolean {
-  const lower = pathname.toLowerCase();
-  return lower === "/" || lower === ownerSitePath || lower === `${ownerSitePath}/`;
+/** The Site whose home `pathname` is without a locale: `/`, `/melissa/`, `/mel`. */
+function siteRoot(pathname: string): Site | null {
+  if (pathname === "/") return "matheus";
+
+  const [, first = "", ...rest] = pathname.split("/");
+  const bare = rest.length === 0 || (rest.length === 1 && rest[0] === "");
+  return bare ? (siteOfSegment(first)?.site ?? null) : null;
 }

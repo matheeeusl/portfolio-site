@@ -1,19 +1,21 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import { NotFound } from "./NotFound";
 
 const { mockNotFound } = vi.hoisted(() => {
-  const mockNotFound = (locale: Locale) => ({
+  const mockNotFound = (locale: MatheusLocale) => ({
     heading: `Mock heading (${locale})`,
     description: `Mock description (${locale})`,
-    languages: `Mock languages (${locale})`,
+    sites: `Mock sites (${locale})`,
   });
   return { mockNotFound };
 });
 
 vi.mock("@/i18n/getDictionary", () => ({
-  getDictionary: (locale: Locale) => ({ notFound: mockNotFound(locale) }),
+  getDictionary: (_site: "matheus", locale: MatheusLocale) => ({
+    notFound: mockNotFound(locale),
+  }),
 }));
 
 describe("NotFound", () => {
@@ -31,29 +33,27 @@ describe("NotFound", () => {
     expect(screen.getByText("Mock description (en)")).toBeInTheDocument();
   });
 
-  it("links to the home page of every locale", () => {
+  it("links to the home page of both Sites", () => {
     render(<NotFound locale="pt-BR" />);
 
     const nav = screen.getByRole("navigation", {
-      name: "Mock languages (pt-BR)",
+      name: "Mock sites (pt-BR)",
     });
     const hrefs = Array.from(nav.querySelectorAll("a")).map((link) =>
       link.getAttribute("href"),
     );
 
-    expect(hrefs).toEqual(["/matheus/en", "/matheus/pt-BR"]);
+    expect(hrefs).toEqual(["/matheus/pt-BR", "/melissa/pt-BR"]);
   });
 
-  it("names each locale link by its language", () => {
+  it("names each Site link by its person", () => {
     render(<NotFound locale="pt-BR" />);
 
-    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
-      "href",
-      "/matheus/en",
-    );
-    expect(screen.getByRole("link", { name: "Português" })).toHaveAttribute(
-      "href",
-      "/matheus/pt-BR",
-    );
+    expect(
+      screen.getByRole("link", { name: "Matheus Laureano" }),
+    ).toHaveAttribute("href", "/matheus/pt-BR");
+    expect(
+      screen.getByRole("link", { name: "Melissa Laureano" }),
+    ).toHaveAttribute("href", "/melissa/pt-BR");
   });
 });

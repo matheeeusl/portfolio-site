@@ -11,7 +11,7 @@ import type {
   Address,
   Education,
   Experience,
-  Locale,
+  MatheusLocale,
   PersonalInfo,
   Project,
   Skill,
@@ -23,7 +23,7 @@ export interface ResumeData {
   personalInfo: PersonalInfo;
   education: Education[];
   projects: Project[];
-  resumePdfs: Record<Locale, string>;
+  resumePdfs: Record<MatheusLocale, string>;
   skills: Skill[];
   experiences: Experience[];
   volunteers: Volunteer[];
@@ -138,7 +138,7 @@ function toPeriod(start: string | number, end: string | number | null): Period {
 
 function toPersonalInfoView(
   info: PersonalInfo,
-  locale: Locale,
+  locale: MatheusLocale,
 ): PersonalInfoView {
   return {
     name: info.name,
@@ -152,7 +152,7 @@ function toPersonalInfoView(
   };
 }
 
-function toEducationView(entry: Education, locale: Locale): EducationView {
+function toEducationView(entry: Education, locale: MatheusLocale): EducationView {
   return {
     id: entry.id,
     institution: entry.institution[locale],
@@ -162,7 +162,7 @@ function toEducationView(entry: Education, locale: Locale): EducationView {
   };
 }
 
-function toExperienceView(entry: Experience, locale: Locale): ExperienceView {
+function toExperienceView(entry: Experience, locale: MatheusLocale): ExperienceView {
   return {
     id: entry.id,
     company: entry.company,
@@ -174,7 +174,7 @@ function toExperienceView(entry: Experience, locale: Locale): ExperienceView {
   };
 }
 
-function toVolunteerView(entry: Volunteer, locale: Locale): VolunteerView {
+function toVolunteerView(entry: Volunteer, locale: MatheusLocale): VolunteerView {
   return {
     id: entry.id,
     organization: entry.organization[locale],
@@ -183,7 +183,7 @@ function toVolunteerView(entry: Volunteer, locale: Locale): VolunteerView {
   };
 }
 
-function toProjectView(project: Project, locale: Locale): ProjectView {
+function toProjectView(project: Project, locale: MatheusLocale): ProjectView {
   return {
     id: project.id,
     title: project.title,
@@ -198,7 +198,7 @@ function toProjectView(project: Project, locale: Locale): ProjectView {
 }
 
 export function getResume(
-  locale: Locale,
+  locale: MatheusLocale,
   data: ResumeData = defaultData,
 ): ResumeView {
   return {
