@@ -17,8 +17,17 @@ const variants = {
 };
 
 /** A button-styled link to a section of her Site. No icons. */
-export const ButtonLink = ({ href, variant = "primary", clickTarget, children }: ButtonLinkProps) => (
-  <a href={href} data-click-target={clickTarget} className={`${base} ${variants[variant]}`}>
+export const ButtonLink = ({
+  href,
+  variant = "primary",
+  clickTarget,
+  children,
+}: ButtonLinkProps) => (
+  <a
+    href={href}
+    data-click-target={clickTarget}
+    className={`${base} ${variants[variant]}`}
+  >
     {children}
   </a>
 );

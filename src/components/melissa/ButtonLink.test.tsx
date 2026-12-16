@@ -6,7 +6,9 @@ describe("ButtonLink", () => {
   it("is a link to a section", () => {
     render(<ButtonLink href="#catalog">Browse the catalog</ButtonLink>);
 
-    expect(screen.getByRole("link", { name: "Browse the catalog" })).toHaveAttribute("href", "#catalog");
+    expect(
+      screen.getByRole("link", { name: "Browse the catalog" }),
+    ).toHaveAttribute("href", "#catalog");
   });
 
   it("is filled when primary, outlined when secondary", () => {
@@ -19,8 +21,12 @@ describe("ButtonLink", () => {
       </>,
     );
 
-    expect(screen.getByRole("link", { name: "Primary" })).toHaveClass("bg-mel-btn");
-    expect(screen.getByRole("link", { name: "Secondary" })).toHaveClass("border-mel-dash");
+    expect(screen.getByRole("link", { name: "Primary" })).toHaveClass(
+      "bg-mel-btn",
+    );
+    expect(screen.getByRole("link", { name: "Secondary" })).toHaveClass(
+      "border-mel-dash",
+    );
   });
 
   it("carries its Click Target", () => {
@@ -30,7 +36,10 @@ describe("ButtonLink", () => {
       </ButtonLink>,
     );
 
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("data-click-target", "section:contact");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
+      "data-click-target",
+      "section:contact",
+    );
   });
 
   it("is at least 48px tall", () => {
