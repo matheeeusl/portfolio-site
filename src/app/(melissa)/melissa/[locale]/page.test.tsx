@@ -11,6 +11,10 @@ vi.mock("@/data/melissa", () => ({
   melissa: {
     name: { first: "Ana Maria", last: "Souza Lima" },
     status: { kind: "available" },
+    catalog: [
+      { id: "catarinense", callNumber: "027.8", years: { start: 2026 } },
+      { id: "masc", callNumber: "069" },
+    ],
   },
 }));
 
@@ -60,6 +64,14 @@ describe("Melissa's home page", () => {
 
     expect(screen.getByRole("main")).toContainElement(
       screen.getByRole("region", { name: "About" }),
+    );
+  });
+
+  it("follows About with her Catalog", async () => {
+    await renderPage("en");
+
+    expect(screen.getByRole("main")).toContainElement(
+      screen.getByRole("region", { name: "Catalog" }),
     );
   });
 });
