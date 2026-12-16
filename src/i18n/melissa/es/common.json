@@ -15,5 +15,22 @@
     "heading": "Página no encontrada",
     "description": "La página que buscas no existe.",
     "home": "Ir a la página de inicio"
+  },
+  "header": {
+    "logo": "020.92 LAU · Laureano, M. V. L.",
+    "navLabel": "Principal",
+    "language": "Idioma"
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "catalog": "Catálogo",
+    "education": "Formación",
+    "shelf": "Estante",
+    "collections": "Colecciones Especiales",
+    "contact": "Contacto"
+  },
+  "theme": {
+    "light": "Cambiar al tema claro",
+    "dark": "Cambiar al tema oscuro"
   }
 }

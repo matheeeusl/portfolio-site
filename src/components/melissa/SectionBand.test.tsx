@@ -35,6 +35,8 @@ describe("SectionBand", () => {
       </SectionBand>,
     );
 
-    expect(screen.getByRole("region", { name: "X" })).toHaveClass("mel-on-band");
+    expect(screen.getByRole("region", { name: "X" })).toHaveClass(
+      "mel-on-band",
+    );
   });
 });

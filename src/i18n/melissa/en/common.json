@@ -15,5 +15,22 @@
     "heading": "Page not found",
     "description": "The page you are looking for does not exist.",
     "home": "Go to the home page"
+  },
+  "header": {
+    "logo": "020.92 LAU · Laureano, M. V. L.",
+    "navLabel": "Main",
+    "language": "Language"
+  },
+  "nav": {
+    "about": "About",
+    "catalog": "Catalog",
+    "education": "Education",
+    "shelf": "Shelf",
+    "collections": "Special Collections",
+    "contact": "Contact"
+  },
+  "theme": {
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
   }
 }
