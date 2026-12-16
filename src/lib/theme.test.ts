@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { saveTheme, themeScript, themeStorageKey } from "./theme";
+import {
+  restoreTheme,
+  saveTheme,
+  subscribeTheme,
+  themeScript,
+  themeStorageKey,
+} from "./theme";
 
 function prefersDark(matches: boolean) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -64,13 +70,16 @@ describe("theme", () => {
       expect(html.classList.contains("dark")).toBe(true);
     });
 
-    it.each([true, false])("follows the OS (dark: %s) with no saved choice", (osDark) => {
-      prefersDark(osDark);
+    it.each([true, false])(
+      "follows the OS (dark: %s) with no saved choice",
+      (osDark) => {
+        prefersDark(osDark);
 
-      runThemeScript();
+        runThemeScript();
 
-      expect(html.classList.contains("dark")).toBe(osDark);
-    });
+        expect(html.classList.contains("dark")).toBe(osDark);
+      },
+    );
 
     it("follows the OS when storage is unavailable", () => {
       prefersDark(true);
@@ -80,6 +89,53 @@ describe("theme", () => {
 
       expect(runThemeScript).not.toThrow();
       expect(html.classList.contains("dark")).toBe(true);
+    });
+  });
+
+  describe("restoreTheme", () => {
+    // React clears <html>'s class when a root layout remounts (a language
+    // switch, say), and the pre-paint script does not run again.
+    it.each([
+      ["dark", false],
+      ["light", true],
+      [null, true],
+      [null, false],
+      ["purple", true],
+    ] as const)(
+      "agrees with the pre-paint script (saved %s, OS dark %s)",
+      (saved, osDark) => {
+        prefersDark(osDark);
+        if (saved) localStorage.setItem(themeStorageKey, saved);
+
+        runThemeScript();
+        const fromScript = html.classList.contains("dark");
+        html.classList.remove("dark");
+        restoreTheme();
+
+        expect(html.classList.contains("dark")).toBe(fromScript);
+      },
+    );
+
+    it("puts back a dark theme React cleared", () => {
+      prefersDark(false);
+      saveTheme("dark");
+      html.removeAttribute("class");
+
+      restoreTheme();
+
+      expect(html.classList.contains("dark")).toBe(true);
+    });
+
+    it("tells theme subscribers, so toggles show the right label", () => {
+      prefersDark(false);
+      localStorage.setItem(themeStorageKey, "dark");
+      const listener = vi.fn();
+      const unsubscribe = subscribeTheme(listener);
+
+      restoreTheme();
+      unsubscribe();
+
+      expect(listener).toHaveBeenCalled();
     });
   });
 });
