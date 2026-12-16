@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { PersonalInfoView } from "@/lib/getResume";
-import { locales } from "@/i18n/config";
+import { getSite } from "@/i18n/sites";
 import {
   getPersonJsonLd,
   localeUrl,
@@ -11,7 +11,7 @@ import {
 } from "./site";
 
 const { mockPersonalInfo } = vi.hoisted(() => {
-  const mockPersonalInfo = (locale: Locale): PersonalInfoView => ({
+  const mockPersonalInfo = (locale: MatheusLocale): PersonalInfoView => ({
     name: "Mock Person",
     title: locale === "pt-BR" ? "Engenheira de Testes" : "Test Engineer",
     location: "Mock City, MC - Mockland",
@@ -25,7 +25,7 @@ const { mockPersonalInfo } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+  getResume: (locale: MatheusLocale) => ({ personalInfo: mockPersonalInfo(locale) }),
 }));
 
 describe("Site module", () => {
@@ -60,7 +60,7 @@ describe("Site module", () => {
   });
 
   describe("localeUrl", () => {
-    it.each(locales)("builds the home URL of %s under the Owner's Site", (locale) => {
+    it.each(getSite("matheus").locales)("builds the home URL of %s under the Owner's Site", (locale) => {
       expect(localeUrl(locale)).toBe(`${siteUrl}/matheus/${locale}`);
     });
   });

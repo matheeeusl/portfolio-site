@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { SkillGroupView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import en from "@/i18n/en/common.json";
-import ptBR from "@/i18n/pt-BR/common.json";
+import en from "@/i18n/matheus/en/common.json";
+import ptBR from "@/i18n/matheus/pt-BR/common.json";
 import { SkillsSection } from "./SkillsSection";
 
 const { mockSkillGroups } = vi.hoisted(() => {
@@ -19,7 +19,7 @@ vi.mock("@/lib/getResume", () => ({
   getResume: () => ({ projects: [], skillGroups: mockSkillGroups }),
 }));
 
-function renderWithLocale(locale: Locale) {
+function renderWithLocale(locale: MatheusLocale) {
   return render(
     <LocaleProvider locale={locale}>
       <SkillsSection />

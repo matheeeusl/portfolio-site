@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { ExperienceView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import en from "@/i18n/en/common.json";
-import ptBR from "@/i18n/pt-BR/common.json";
+import en from "@/i18n/matheus/en/common.json";
+import ptBR from "@/i18n/matheus/pt-BR/common.json";
 import { ExperienceSection } from "./ExperienceSection";
 
 const { mockExperiences } = vi.hoisted(() => {
@@ -35,10 +35,10 @@ const { mockExperiences } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => ({ experiences: mockExperiences(locale) }),
+  getResume: (locale: MatheusLocale) => ({ experiences: mockExperiences(locale) }),
 }));
 
-function renderWithLocale(locale: Locale) {
+function renderWithLocale(locale: MatheusLocale) {
   return render(
     <LocaleProvider locale={locale}>
       <ExperienceSection />

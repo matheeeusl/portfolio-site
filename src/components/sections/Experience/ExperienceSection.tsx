@@ -8,7 +8,7 @@ import { ExperienceItem } from "./ExperienceItem";
 
 export const ExperienceSection = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { experiences } = getResume(locale);
 
   return (

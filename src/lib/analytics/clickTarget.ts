@@ -1,4 +1,4 @@
-import { defaultLocale } from "@/i18n/config";
+import { getSite } from "@/i18n/sites";
 import { getResume } from "@/lib/getResume";
 
 /** The sections an in-page link can jump to. */
@@ -24,7 +24,7 @@ function knownTargets(): ClickTarget[] {
   return [
     ...sectionIds.map((id): ClickTarget => `section:${id}`),
     // Projects are the same in every locale; getResume leaves out hidden ones.
-    ...getResume(defaultLocale).projects.flatMap((project): ClickTarget[] => [
+    ...getResume(getSite("matheus").defaultLocale).projects.flatMap((project): ClickTarget[] => [
       `project:${project.id}:repo`,
       ...(project.liveUrl ? [`project:${project.id}:live` as const] : []),
       `project:${project.id}:details`,

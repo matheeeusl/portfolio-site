@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getLocaleInfo } from "@/i18n/config";
-import { ownerLocalePath } from "@/lib/ownerSite";
+import { sitePath } from "@/i18n/sites";
 
 export const LocaleSwitcher = () => {
   const locale = useLocale();
@@ -14,7 +14,7 @@ export const LocaleSwitcher = () => {
   const { label, flag } = getLocaleInfo(nextLocale);
 
   const switchLocale = () => {
-    router.push(ownerLocalePath(nextLocale));
+    router.push(sitePath("matheus", nextLocale));
   };
 
   return (

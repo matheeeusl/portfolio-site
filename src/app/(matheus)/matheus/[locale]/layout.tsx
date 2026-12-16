@@ -2,16 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { notFound } from "next/navigation";
-import {
-  defaultLocale,
-  getLocaleInfo,
-  locales,
-  resolveLocale,
-} from "@/i18n/config";
+import { getLocaleInfo, resolveLocale } from "@/i18n/config";
+import { getSite } from "@/i18n/sites";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Analytics } from "@/components/Analytics";
+import { ThemeScript } from "@/components/ui/ThemeScript";
 import { localeUrl, siteName, siteUrl } from "@/lib/site";
+
+const { locales, defaultLocale } = getSite("matheus");
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,12 +38,12 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const resolved = resolveLocale((await params).locale);
+  const resolved = resolveLocale("matheus", (await params).locale);
   // Unreachable in practice: dynamicParams = false 404s unknown locales and
   // src/proxy.ts redirects wrong-case ones. Kept to narrow the type safely.
   if (resolved.kind !== "locale") notFound();
   const { locale } = resolved;
-  const dict = getDictionary(locale);
+  const dict = getDictionary("matheus", locale);
   const url = localeUrl(locale);
   const languages = Object.fromEntries([
     ...locales.map((l) => [l, localeUrl(l)]),
@@ -97,15 +96,18 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const resolved = resolveLocale((await params).locale);
+  const resolved = resolveLocale("matheus", (await params).locale);
   // Unreachable in practice: dynamicParams = false 404s unknown locales and
   // src/proxy.ts redirects wrong-case ones. Kept to narrow the type safely.
   if (resolved.kind !== "locale") notFound();
   const { locale } = resolved;
-  const dict = getDictionary(locale);
+  const dict = getDictionary("matheus", locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased bg-white text-gray-900 dark:bg-slate-950 dark:text-slate-100`}
       >

@@ -14,6 +14,9 @@ describe("proxy", () => {
     ["/en", 308, "/matheus/en"],
     ["/pt-br", 308, "/matheus/pt-BR"],
     ["/Matheus/PT-br", 308, "/matheus/pt-BR"],
+    ["/melissa", 307, "/melissa/pt-BR"],
+    ["/mel", 307, "/melissa/pt-BR"],
+    ["/mel/es", 308, "/melissa/es"],
   ])("redirects %s with %i to %s", (path, status, target) => {
     const response = get(path);
 
@@ -29,7 +32,13 @@ describe("proxy", () => {
     );
   });
 
-  it.each(["/matheus/en", "/matheus/pt-BR", "/foo"])("lets %s through", (path) => {
+  it("keeps the query string through the alias", () => {
+    const response = get("/mel/en?ref=card");
+
+    expect(response.headers.get("location")).toBe("https://example.com/melissa/en?ref=card");
+  });
+
+  it.each(["/matheus/en", "/matheus/pt-BR", "/melissa/es", "/foo"])("lets %s through", (path) => {
     const response = get(path);
 
     expect(response.headers.get("location")).toBeNull();

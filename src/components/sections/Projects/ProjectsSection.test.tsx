@@ -1,11 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { ProjectView } from "@/lib/getResume";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import en from "@/i18n/en/common.json";
-import ptBR from "@/i18n/pt-BR/common.json";
+import en from "@/i18n/matheus/en/common.json";
+import ptBR from "@/i18n/matheus/pt-BR/common.json";
 import { ProjectsSection } from "./ProjectsSection";
 
 const { mockProjects } = vi.hoisted(() => {
@@ -47,7 +47,7 @@ const { mockProjects } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => ({ projects: mockProjects(locale) }),
+  getResume: (locale: MatheusLocale) => ({ projects: mockProjects(locale) }),
 }));
 
 const visibleProjects = mockProjects("en");

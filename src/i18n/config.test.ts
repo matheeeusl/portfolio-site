@@ -1,48 +1,53 @@
 import { describe, it, expect } from "vitest";
-import type { Locale } from "@/types";
-import { defaultLocale, getLocaleInfo, locales, resolveLocale } from "./config";
+import type { MatheusLocale } from "@/types";
+import { getLocaleInfo, resolveLocale } from "./config";
+import { getSite } from "./sites";
+
+const { locales } = getSite("matheus");
 
 describe("Locale module", () => {
-  it("has a default locale that is one of the supported locales", () => {
-    expect(locales).toContain(defaultLocale);
-  });
-
   describe("resolveLocale", () => {
-    it.each(["en", "pt-BR"])("resolves %s to itself", (segment) => {
-      expect(resolveLocale(segment)).toEqual({
+    it.each([
+      ["matheus", "en"],
+      ["matheus", "pt-BR"],
+      ["melissa", "pt-BR"],
+      ["melissa", "en"],
+      ["melissa", "es"],
+    ] as const)("resolves %s's %s to itself", (site, segment) => {
+      expect(resolveLocale(site, segment)).toEqual({
         kind: "locale",
         locale: segment,
       });
     });
 
     it.each([
-      ["EN", "en"],
-      ["En", "en"],
-      ["pt-br", "pt-BR"],
-      ["PT-BR", "pt-BR"],
-    ])("redirects %s to the canonical %s", (segment, canonical) => {
-      expect(resolveLocale(segment)).toEqual({
+      ["matheus", "EN", "en"],
+      ["matheus", "En", "en"],
+      ["matheus", "pt-br", "pt-BR"],
+      ["matheus", "PT-BR", "pt-BR"],
+      ["melissa", "ES", "es"],
+      ["melissa", "Pt-Br", "pt-BR"],
+    ] as const)("redirects %s's %s to the canonical %s", (site, segment, canonical) => {
+      expect(resolveLocale(site, segment)).toEqual({
         kind: "redirect",
         locale: canonical,
       });
     });
 
-    it.each([
-      "fr",
-      "en-US",
-      "EN-US",
-      "pt",
-      "favicon.ico",
-      "",
-      " ",
-      " en",
-      "en ",
-    ])("does not find %j", (segment) => {
-      expect(resolveLocale(segment)).toEqual({ kind: "not-found" });
+    it.each(["es", "ES"])("does not find %j on the Owner's Site, which has no Spanish", (segment) => {
+      expect(resolveLocale("matheus", segment)).toEqual({ kind: "not-found" });
     });
+
+    it.each(["fr", "en-US", "EN-US", "pt", "favicon.ico", "", " ", " en", "en "])(
+      "does not find %j on either Site",
+      (segment) => {
+        expect(resolveLocale("matheus", segment)).toEqual({ kind: "not-found" });
+        expect(resolveLocale("melissa", segment)).toEqual({ kind: "not-found" });
+      },
+    );
   });
 
-  describe("getLocaleInfo", () => {
+  describe("getLocaleInfo (the Owner's language switch)", () => {
     it.each(locales)("gives %s a label, a flag and an Open Graph code", (locale) => {
       const info = getLocaleInfo(locale);
 
@@ -67,7 +72,7 @@ describe("Locale module", () => {
 
     it("reaches every locale from any locale through the switcher", () => {
       for (const start of locales) {
-        const seen = new Set<Locale>([start]);
+        const seen = new Set<MatheusLocale>([start]);
         let current = getLocaleInfo(start).switchTo;
         while (!seen.has(current)) {
           seen.add(current);

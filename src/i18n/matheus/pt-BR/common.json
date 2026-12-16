@@ -88,9 +88,9 @@
     "description": "Engenheiro Full-Stack com 10 anos entregando produtos web escaláveis para clientes enterprise nos setores de e-commerce, fintech e SaaS. Expertise em React, Next.js, TypeScript e serviços backend Node.js."
   },
   "notFound": {
-    "title": "Página não encontrada | Matheus Laureano",
+    "title": "Página não encontrada",
     "heading": "Página não encontrada",
-    "description": "A página que você procura não existe. Escolha um idioma para ir à página inicial.",
-    "languages": "Idiomas da página inicial"
+    "description": "A página que você procura não existe. Escolha um site para continuar.",
+    "sites": "Sites"
   }
 }

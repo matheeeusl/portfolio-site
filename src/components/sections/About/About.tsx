@@ -10,7 +10,7 @@ import { EducationItem } from "./EducationItem";
 
 export const About = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { personalInfo, education, resumeHref } = getResume(locale);
 
   const {

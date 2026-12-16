@@ -43,7 +43,7 @@ function CategoryCard({
 
 export const SkillsSection = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { skillGroups } = getResume(locale);
 
   return (

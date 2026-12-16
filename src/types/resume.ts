@@ -1,5 +1,3 @@
-export type Locale = "en" | "pt-BR";
-
 export interface LocalizedString {
   en: string;
   "pt-BR": string;

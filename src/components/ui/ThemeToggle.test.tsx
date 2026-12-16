@@ -1,43 +1,73 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { themeScript, themeStorageKey } from "@/lib/theme";
 import { ThemeToggle } from "./ThemeToggle";
 
 function renderThemeToggle() {
   return render(<ThemeToggle labelLight="Light mode" labelDark="Dark mode" />);
 }
 
+function prefersDark(matches: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches,
+    media: query,
+  }));
+}
+
+/** What a reload does before React runs: the root layout's inline script. */
+function reload() {
+  document.documentElement.classList.remove("dark");
+  new Function(themeScript)();
+}
+
 describe("ThemeToggle", () => {
-  afterEach(() => {
+  beforeEach(() => {
+    localStorage.clear();
     document.documentElement.classList.remove("dark");
   });
 
-  it("renders a toggle button", () => {
+  it("offers light mode when the page is dark", () => {
+    document.documentElement.classList.add("dark");
     renderThemeToggle();
-    expect(screen.getByRole("button", { name: /light mode|dark mode/i })).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: "Light mode" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
-  it("applies dark class to document on initial mount", () => {
+  it("offers dark mode when the page is light", () => {
     renderThemeToggle();
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
+
+    expect(screen.getByRole("button", { name: "Dark mode" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
-  it("removes dark class when toggled to light mode", () => {
+  it("switches the page between dark and light", () => {
+    document.documentElement.classList.add("dark");
     renderThemeToggle();
-    fireEvent.click(screen.getByRole("button", { name: /light mode/i }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Light mode" }));
     expect(document.documentElement.classList.contains("dark")).toBe(false);
-  });
 
-  it("re-applies dark class when toggled back to dark mode", () => {
-    renderThemeToggle();
-    fireEvent.click(screen.getByRole("button", { name: /light mode/i }));
-    fireEvent.click(screen.getByRole("button", { name: /dark mode/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Dark mode" }));
     expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
-  it("updates aria-label based on current theme", () => {
+  it("remembers the choice across a reload", () => {
+    prefersDark(true);
+    reload();
+    const { unmount } = renderThemeToggle();
+
+    fireEvent.click(screen.getByRole("button", { name: "Light mode" }));
+    unmount();
+    reload();
     renderThemeToggle();
-    expect(screen.getByRole("button", { name: /light mode/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /light mode/i }));
-    expect(screen.getByRole("button", { name: /dark mode/i })).toBeInTheDocument();
+
+    expect(localStorage.getItem(themeStorageKey)).toBe("light");
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(screen.getByRole("button", { name: "Dark mode" })).toBeInTheDocument();
   });
 });

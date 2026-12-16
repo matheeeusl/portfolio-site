@@ -1,0 +1,19 @@
+{
+  "seo": {
+    "title": "Melissa Laureano",
+    "description": "Site de Melissa Laureano, bibliotecária. Em construção."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo"
+  },
+  "placeholder": {
+    "heading": "Melissa Laureano",
+    "body": "Este site está em construção."
+  },
+  "notFound": {
+    "title": "Página não encontrada | Melissa Laureano",
+    "heading": "Página não encontrada",
+    "description": "A página que você procura não existe.",
+    "home": "Ir para a página inicial"
+  }
+}

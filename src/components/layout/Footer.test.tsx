@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import type { Locale } from "@/types";
+import type { MatheusLocale } from "@/types";
 import type { PersonalInfoView } from "@/lib/getResume";
 import { Footer } from "./Footer";
 
@@ -19,7 +19,7 @@ const { mockPersonalInfo } = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/getResume", () => ({
-  getResume: (locale: Locale) => ({ personalInfo: mockPersonalInfo(locale) }),
+  getResume: (locale: MatheusLocale) => ({ personalInfo: mockPersonalInfo(locale) }),
 }));
 
 describe("Footer", () => {

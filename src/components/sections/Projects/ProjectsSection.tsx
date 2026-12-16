@@ -4,13 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/getDictionary";
+import type { MatheusDictionary as Dictionary } from "@/i18n/getDictionary";
 import { getResume } from "@/lib/getResume";
 import type { ProjectView } from "@/lib/getResume";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { clickTarget } from "@/lib/analytics/clickTarget";
-
-type Dictionary = ReturnType<typeof getDictionary>;
 
 function WipBadge({ label }: { label: string }) {
   return (
@@ -236,7 +235,7 @@ function ProjectCard({
 
 export const ProjectsSection = () => {
   const locale = useLocale();
-  const t = getDictionary(locale);
+  const t = getDictionary("matheus", locale);
   const { projects } = getResume(locale);
 
   return (

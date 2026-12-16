@@ -15,7 +15,7 @@ export default async function Home({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const resolved = resolveLocale((await params).locale);
+  const resolved = resolveLocale("matheus", (await params).locale);
   // Unreachable in practice: dynamicParams = false 404s unknown locales and
   // src/proxy.ts redirects wrong-case ones. Kept to narrow the type safely.
   if (resolved.kind !== "locale") notFound();
