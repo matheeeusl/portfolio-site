@@ -18,10 +18,10 @@ export default async function MelissaHome({
       id="content"
       className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-4 px-4 text-center"
     >
-      <h1 className="font-(family-name:--font-instrument-serif) text-5xl text-[#A84C2A] dark:text-[#E39A78]">
+      <h1 className="font-mel-serif text-5xl text-mel-accent">
         {placeholder.heading}
       </h1>
-      <p className="text-stone-600 dark:text-stone-300">{placeholder.body}</p>
+      <p className="text-mel-soft">{placeholder.body}</p>
     </main>
   );
 }

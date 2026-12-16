@@ -1,0 +1,109 @@
+/*
+ * Melissa's Site tokens (Card Catalog · Terracotta). Design guidelines:
+ * https://github.com/matheeeusl/portfolio-site/issues/48#issuecomment-7753604327
+ * Light values on :root, dark ones under .dark; exposed as Tailwind colors
+ * with the mel- prefix (bg-mel-card, text-mel-accent, …) so they never mix
+ * with the Owner's Site. Components use these, never raw hex, except the
+ * fixed paper colors at the end.
+ */
+:root {
+  --mel-bg: #f8f1eb;
+  --mel-surface: #ffffff;
+  --mel-band: #f1e3d8;
+  --mel-text: #2f2420;
+  --mel-body: #4a3a33;
+  --mel-soft: #5c4a41;
+  --mel-muted: #6e5a50;
+  --mel-line: #e8d6c8;
+  --mel-rule: #f1e4da;
+  --mel-dash: #dcc6b6;
+  --mel-card: #ffffff;
+  --mel-slip: #fffcf7;
+  --mel-polaroid: #ffffff;
+  --mel-shelf: #dcc6b6;
+  --mel-soft-top: #e3bfa8;
+  --mel-accent: #a84c2a;
+  --mel-on-accent: #ffffff;
+  --mel-btn: #2f2420;
+  --mel-btn-text: #f8f1eb;
+  --mel-spine-light: #f1dfd2;
+  --mel-shadow: rgba(120, 70, 40, 0.14);
+}
+
+.dark {
+  --mel-bg: #1e1714;
+  --mel-surface: #261d19;
+  --mel-band: #2c211c;
+  --mel-text: #f5eae3;
+  --mel-body: #e0d0c6;
+  --mel-soft: #d0beb2;
+  --mel-muted: #bba79a;
+  --mel-line: #40322b;
+  --mel-rule: #3a2d26;
+  --mel-dash: #4d3d34;
+  --mel-card: #2c221d;
+  --mel-slip: #2c221d;
+  --mel-polaroid: #f1e7df;
+  --mel-shelf: #4d3d34;
+  --mel-soft-top: #7a4a33;
+  --mel-accent: #e39a78;
+  --mel-on-accent: #1e1714;
+  --mel-btn: #f5eae3;
+  --mel-btn-text: #1e1714;
+  --mel-spine-light: #3c2e27;
+  --mel-shadow: rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * On the band, the light accent #a84c2a sits at 4.48:1, just under 4.5:1, so
+ * accent text there (the Special Collections kicker) uses a hair darker one.
+ */
+.mel-on-band {
+  --mel-accent: #a24928;
+}
+
+.dark .mel-on-band {
+  --mel-accent: #e39a78;
+}
+
+@theme inline {
+  --color-mel-bg: var(--mel-bg);
+  --color-mel-surface: var(--mel-surface);
+  --color-mel-band: var(--mel-band);
+  --color-mel-text: var(--mel-text);
+  --color-mel-body: var(--mel-body);
+  --color-mel-soft: var(--mel-soft);
+  --color-mel-muted: var(--mel-muted);
+  --color-mel-line: var(--mel-line);
+  --color-mel-rule: var(--mel-rule);
+  --color-mel-dash: var(--mel-dash);
+  --color-mel-card: var(--mel-card);
+  --color-mel-slip: var(--mel-slip);
+  --color-mel-polaroid: var(--mel-polaroid);
+  --color-mel-shelf: var(--mel-shelf);
+  --color-mel-soft-top: var(--mel-soft-top);
+  --color-mel-accent: var(--mel-accent);
+  --color-mel-on-accent: var(--mel-on-accent);
+  --color-mel-btn: var(--mel-btn);
+  --color-mel-btn-text: var(--mel-btn-text);
+  --color-mel-spine-light: var(--mel-spine-light);
+  --color-mel-shadow: var(--mel-shadow);
+
+  /* Fixed paper colors: the same in both themes. */
+  --color-mel-deep: #7a3a22;
+  --color-mel-sand: #e3bfa8;
+  --color-mel-clay: #d08a66;
+  --color-mel-sticky: #fbe3d3;
+  --color-mel-slot: #f1dfd2;
+  --color-mel-slot-alt: #ebd3c3;
+  --color-mel-slot-label: #7a4a33;
+  --color-mel-ink: #2f2420;
+  --color-mel-ink-muted: #6e5a50;
+  --color-mel-ink-soft: #5c4a41;
+  --color-mel-ink-accent: #a84c2a;
+
+  /* Fonts, loaded with next/font in her root layout. */
+  --font-mel-serif: var(--font-instrument-serif);
+  --font-mel-sans: var(--font-manrope);
+  --font-mel-mono: var(--font-ibm-plex-mono);
+}
