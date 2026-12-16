@@ -11,6 +11,7 @@ import { Shelf } from "@/components/melissa/Shelf";
 import { SpecialCollections } from "@/components/melissa/SpecialCollections";
 import { CirculationDesk } from "@/components/melissa/CirculationDesk";
 import { Footer } from "@/components/melissa/Footer";
+import MelissaNotFound from "@/app/(melissa)/melissa/[locale]/not-found";
 
 // Controlled data: a portrait and a status with a place, so every branch the
 // hero renders is checked. Her sections join this page as they are built.
@@ -43,6 +44,7 @@ vi.mock("@/data/melissa", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
+  useParams: () => ({ locale: "en" }),
 }));
 
 function renderPage(locale: MelissaLocale) {
@@ -84,6 +86,12 @@ describe("Accessibility of Melissa's Site (WCAG AA)", () => {
   it("has no violations with the phone menu open", async () => {
     const { container } = renderPage("en");
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+
+    expect(await axe(container, wcagAA)).toHaveNoViolations();
+  }, 15000);
+
+  it("has no violations on her 404", async () => {
+    const { container } = render(<MelissaNotFound />);
 
     expect(await axe(container, wcagAA)).toHaveNoViolations();
   }, 15000);
