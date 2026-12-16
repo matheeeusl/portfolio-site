@@ -52,6 +52,15 @@ export interface EducationEntry {
 /** A skill on her Shelf: its label is under the same id in the dictionaries. */
 export type SkillId = keyof MelissaDictionary["shelf"]["skills"];
 
+/** An item in her Special Collections: its text is under the same id in the dictionaries. */
+export type CollectionItemId = keyof MelissaDictionary["collections"]["items"];
+
+export interface CollectionItem {
+  id: CollectionItemId;
+  /** The Dewey class of the item's subject, e.g. "788.62" (clarinet). */
+  callNumber: string;
+}
+
 export interface MelissaData {
   /** Her name as the hero writes it, on two lines. */
   name: { first: string; last: string };
@@ -64,6 +73,8 @@ export interface MelissaData {
   education: EducationEntry[];
   /** Her main skills, one spine each, left to right. The first is the featured spine. */
   shelf: SkillId[];
+  /** Her life beyond the library, one polaroid each, all shown (no cap). */
+  collections: CollectionItem[];
 }
 
 export const melissa: MelissaData = {
@@ -95,5 +106,11 @@ export const melissa: MelissaData = {
     "artCataloguing",
     "compounding",
     "cakeMaking",
+  ],
+  collections: [
+    { id: "clarinet", callNumber: "788.62" },
+    { id: "church", callNumber: "268" },
+    { id: "desserts", callNumber: "641.86" },
+    { id: "chocolate", callNumber: "641.6374" },
   ],
 };

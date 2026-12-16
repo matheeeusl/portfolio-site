@@ -158,5 +158,40 @@
       "compounding": "Farmacia magistral",
       "cakeMaking": "Repostería"
     }
+  },
+  "collections": {
+    "kicker": "005 · Más allá de la biblioteca",
+    "title": "Colecciones especiales",
+    "intro": "Los ejemplares raros: lo que hago cuando la biblioteca cierra.",
+    "note": {
+      "text": "Hay dos M. Laureanos en esta orquesta.",
+      "link": "Conoce al otro"
+    },
+    "items": {
+      "clarinet": {
+        "subject": "Clarinete",
+        "title": "Clarinete en la orquesta",
+        "line": "[Orquesta] · desde [Año]",
+        "photoSlot": "[Foto del clarinete]"
+      },
+      "church": {
+        "subject": "Educación religiosa",
+        "title": "Clases para adolescentes en la iglesia",
+        "line": "[Iglesia o proyecto] · desde [Año]",
+        "photoSlot": "[Foto de la clase]"
+      },
+      "desserts": {
+        "subject": "Postres",
+        "title": "Postres de mi cocina",
+        "line": "[Mi postre estrella]",
+        "photoSlot": "[Foto del postre]"
+      },
+      "chocolate": {
+        "subject": "Chocolate",
+        "title": "Huevos de chocolate de Pascua",
+        "line": "[Una frase sobre ellos]",
+        "photoSlot": "[Foto de los huevos de chocolate]"
+      }
+    }
   }
 }

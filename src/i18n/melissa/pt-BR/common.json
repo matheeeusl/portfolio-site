@@ -158,5 +158,40 @@
       "compounding": "Manipulação",
       "cakeMaking": "Confeitaria"
     }
+  },
+  "collections": {
+    "kicker": "005 · Além da biblioteca",
+    "title": "Coleções especiais",
+    "intro": "Os itens raros: o que eu faço quando a biblioteca fecha.",
+    "note": {
+      "text": "Há dois M. Laureanos nesta orquestra.",
+      "link": "Conheça o outro"
+    },
+    "items": {
+      "clarinet": {
+        "subject": "Clarinete",
+        "title": "Clarinete na orquestra",
+        "line": "[Orquestra] · desde [Ano]",
+        "photoSlot": "[Foto do clarinete]"
+      },
+      "church": {
+        "subject": "Ensino religioso",
+        "title": "Aulas para adolescentes na igreja",
+        "line": "[Igreja ou projeto] · desde [Ano]",
+        "photoSlot": "[Foto da turma]"
+      },
+      "desserts": {
+        "subject": "Sobremesas",
+        "title": "Sobremesas da minha cozinha",
+        "line": "[Minha sobremesa especial]",
+        "photoSlot": "[Foto da sobremesa]"
+      },
+      "chocolate": {
+        "subject": "Chocolate",
+        "title": "Ovos de chocolate de Páscoa",
+        "line": "[Uma frase sobre eles]",
+        "photoSlot": "[Foto dos ovos de chocolate]"
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import { About } from "@/components/melissa/About";
 import { Catalog } from "@/components/melissa/Catalog";
 import { Education } from "@/components/melissa/Education";
 import { Shelf } from "@/components/melissa/Shelf";
+import { SpecialCollections } from "@/components/melissa/SpecialCollections";
 
 /** Her home page: header, then her sections, added one by one (#54). */
 export default async function MelissaHome({
@@ -26,6 +27,7 @@ export default async function MelissaHome({
         <Catalog locale={resolved.locale} />
         <Education locale={resolved.locale} />
         <Shelf locale={resolved.locale} />
+        <SpecialCollections locale={resolved.locale} />
       </main>
     </>
   );

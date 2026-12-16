@@ -158,5 +158,40 @@
       "compounding": "Compounding",
       "cakeMaking": "Cake making"
     }
+  },
+  "collections": {
+    "kicker": "005 · Beyond the Library",
+    "title": "Special Collections",
+    "intro": "The rare items: what I do when the library closes.",
+    "note": {
+      "text": "There are two M. Laureanos in this orchestra.",
+      "link": "Meet the other one"
+    },
+    "items": {
+      "clarinet": {
+        "subject": "Clarinet",
+        "title": "Clarinet in the orchestra",
+        "line": "[Orchestra] · since [Year]",
+        "photoSlot": "[Clarinet photo]"
+      },
+      "church": {
+        "subject": "Religious education",
+        "title": "Teaching teenagers at church",
+        "line": "[Church or project] · since [Year]",
+        "photoSlot": "[Class photo]"
+      },
+      "desserts": {
+        "subject": "Desserts",
+        "title": "Desserts from my kitchen",
+        "line": "[My signature dessert]",
+        "photoSlot": "[Dessert photo]"
+      },
+      "chocolate": {
+        "subject": "Chocolate",
+        "title": "Easter chocolate eggs",
+        "line": "[A line about them]",
+        "photoSlot": "[Chocolate eggs photo]"
+      }
+    }
   }
 }
