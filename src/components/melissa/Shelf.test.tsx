@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { SkillId } from "@/data/melissa";
 import { Shelf } from "./Shelf";
+import { expectMotionSafe, paperTransition } from "@/test/melissaMotion";
 
 const data = vi.hoisted(() => ({ shelf: [] as SkillId[] }));
 
@@ -103,5 +104,27 @@ describe("Melissa's Shelf section", () => {
     render(<Shelf locale="en" />);
 
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("slides each book up off the shelf on hover, only with motion allowed", () => {
+    render(<Shelf locale="en" />);
+
+    for (const spine of spines()) {
+      const book = spine.firstElementChild as HTMLElement;
+      expect(book).toHaveClass(
+        "motion-safe:group-hover:-translate-y-2",
+        ...paperTransition,
+      );
+      expectMotionSafe(book);
+      expect(spine).toHaveClass("group");
+      expect(book).not.toHaveAttribute("tabindex");
+    }
+  });
+
+  it("leaves the leaning book still", () => {
+    const { container } = render(<Shelf locale="en" />);
+
+    const leaning = container.querySelector("[data-leaning-book] div");
+    expect(leaning?.className).not.toMatch(/hover:|animate-|transition/);
   });
 });

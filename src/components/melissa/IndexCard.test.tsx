@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { IndexCard } from "./IndexCard";
+import { expectMotionSafe, paperTransition } from "@/test/melissaMotion";
 
 const props = {
   callNumber: "027.8",
@@ -46,5 +47,19 @@ describe("IndexCard", () => {
       "aria-hidden",
       "true",
     );
+  });
+
+  it("is pulled a little from the drawer on hover, only with motion allowed", () => {
+    render(<IndexCard {...props} />);
+
+    const card = screen.getByRole("article");
+    expect(card).toHaveClass(
+      "motion-safe:group-hover:-translate-y-1",
+      "motion-safe:group-hover:-rotate-[0.4deg]",
+      ...paperTransition,
+    );
+    expectMotionSafe(card);
+    expect(card.parentElement).toHaveClass("group");
+    expect(card).not.toHaveAttribute("tabindex");
   });
 });

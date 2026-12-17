@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { Bookplate } from "./Bookplate";
+import { expectMotionSafe, paperTransition } from "@/test/melissaMotion";
 
 const props = {
   exLibris: "EX LIBRIS",
@@ -32,5 +33,19 @@ describe("Bookplate", () => {
     render(<Bookplate {...props} />);
 
     expect(screen.getByRole("article")).toHaveClass("border-mel-accent");
+  });
+
+  it("lifts only a hair on hover, only with motion allowed", () => {
+    render(<Bookplate {...props} />);
+
+    const plate = screen.getByRole("article");
+    expect(plate).toHaveClass(
+      "motion-safe:group-hover:-translate-y-0.5",
+      "motion-safe:group-hover:-rotate-[0.3deg]",
+      ...paperTransition,
+    );
+    expectMotionSafe(plate);
+    expect(plate.parentElement).toHaveClass("group");
+    expect(plate).not.toHaveAttribute("tabindex");
   });
 });

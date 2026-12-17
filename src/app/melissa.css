@@ -108,3 +108,24 @@
   --font-mel-sans: var(--font-manrope);
   --font-mel-mono: var(--font-ibm-plex-mono);
 }
+
+/*
+ * Her paper motion (#75). Hover moves use ease-mel-paper over 0.3s; the hero
+ * polaroid and the sticky note sway on a wrapper (animate-mel-sway-*), so the
+ * sway never fights the paper's own tilt and hover transform. Components use
+ * all of it behind motion-safe:, so Reduce motion keeps every tilt still.
+ */
+@theme {
+  --ease-mel-paper: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --animate-mel-sway-polaroid: mel-sway 7s ease-in-out infinite alternate;
+  --animate-mel-sway-note: mel-sway 6s ease-in-out infinite alternate;
+
+  @keyframes mel-sway {
+    from {
+      rotate: -0.5deg;
+    }
+    to {
+      rotate: 0.5deg;
+    }
+  }
+}

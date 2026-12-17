@@ -3,6 +3,7 @@ import { melissa } from "@/data/melissa";
 import { getDictionary } from "@/i18n/getDictionary";
 import { SectionBand } from "./SectionBand";
 import { SectionHeader } from "./SectionHeader";
+import { paperTransition } from "./paperMotion";
 
 interface ShelfProps {
   locale: MelissaLocale;
@@ -59,7 +60,7 @@ const looks: SpineLook[] = [
 
 /** A spine's slot: its piece of board below desktop width, where rows wrap. */
 const board =
-  "border-mel-shelf flex items-end border-b-[14px] pr-1.5 lg:border-b-0";
+  "group border-mel-shelf flex items-end border-b-[14px] pr-1.5 lg:border-b-0";
 
 /**
  * 004 · Shelf: her main skills as book spines, the first one featured. On
@@ -94,7 +95,7 @@ export const Shelf = ({ locale }: ShelfProps) => {
                 className={board}
               >
                 <div
-                  className={`${look.classes} flex items-center justify-center rounded-t px-1`}
+                  className={`${look.classes} flex items-center justify-center rounded-t px-1 motion-safe:group-hover:-translate-y-2 ${paperTransition}`}
                 >
                   <span
                     className={`rotate-180 text-center leading-tight [writing-mode:vertical-rl] ${
