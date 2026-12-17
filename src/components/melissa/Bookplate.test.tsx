@@ -40,11 +40,12 @@ describe("Bookplate", () => {
 
     const plate = screen.getByRole("article");
     expect(plate).toHaveClass(
-      "motion-safe:hover:-translate-y-0.5",
-      "motion-safe:hover:-rotate-[0.3deg]",
+      "motion-safe:group-hover:-translate-y-0.5",
+      "motion-safe:group-hover:-rotate-[0.3deg]",
       ...paperTransition,
     );
     expectMotionSafe(plate);
+    expect(plate.parentElement).toHaveClass("group");
     expect(plate).not.toHaveAttribute("tabindex");
   });
 });

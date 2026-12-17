@@ -25,11 +25,11 @@ export const Hero = ({ locale }: HeroProps) => {
     >
       <div className="flex min-w-0 flex-[1_1_300px] justify-center">
         <div
-          className={`motion-safe:animate-mel-sway-polaroid w-full max-w-[360px] ${pauseSwayOnHover}`}
+          className={`group motion-safe:animate-mel-sway-polaroid w-full max-w-[360px] ${pauseSwayOnHover}`}
         >
           <div
             data-polaroid
-            className={`bg-mel-polaroid w-full -rotate-[2.5deg] rounded-md p-4 pb-14 shadow-[0_18px_40px_var(--mel-shadow)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:-rotate-1 motion-safe:hover:shadow-[0_28px_56px_var(--mel-shadow)] ${paperTransition}`}
+            className={`bg-mel-polaroid w-full -rotate-[2.5deg] rounded-md p-4 pb-14 shadow-[0_18px_40px_var(--mel-shadow)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:-rotate-1 motion-safe:group-hover:shadow-[0_28px_56px_var(--mel-shadow)] ${paperTransition}`}
           >
             {portrait ? (
               <Image

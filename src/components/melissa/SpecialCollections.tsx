@@ -38,12 +38,12 @@ export const SpecialCollections = ({ locale }: SpecialCollectionsProps) => {
           intro={collections.intro}
         />
         <div
-          className={`motion-safe:animate-mel-sway-note mb-10 w-[220px] flex-none origin-top motion-safe:focus-within:[animation-play-state:paused] ${pauseSwayOnHover}`}
+          className={`group motion-safe:animate-mel-sway-note mb-10 w-[220px] flex-none origin-top motion-safe:focus-within:[animation-play-state:paused] ${pauseSwayOnHover}`}
         >
           <a
             href={ownerSitePath(locale)}
             data-click-target={melissaClickTarget.otherSite("note")}
-            className={`bg-mel-sticky text-mel-ink focus-visible:outline-mel-accent block rotate-2 px-[18px] pt-[18px] pb-5 text-[15px] leading-[1.45] shadow-[0_10px_20px_var(--mel-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:hover:-translate-y-[5px] motion-safe:hover:rotate-[0.5deg] motion-safe:focus-visible:-translate-y-[5px] motion-safe:focus-visible:rotate-[0.5deg] ${paperTransition}`}
+            className={`bg-mel-sticky text-mel-ink focus-visible:outline-mel-accent block rotate-2 px-[18px] pt-[18px] pb-5 text-[15px] leading-[1.45] shadow-[0_10px_20px_var(--mel-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:group-hover:-translate-y-[5px] motion-safe:group-hover:rotate-[0.5deg] motion-safe:focus-visible:-translate-y-[5px] motion-safe:focus-visible:rotate-[0.5deg] ${paperTransition}`}
           >
             {collections.note.text}{" "}
             <span className="text-mel-ink-accent font-bold">
@@ -59,9 +59,9 @@ export const SpecialCollections = ({ locale }: SpecialCollectionsProps) => {
           {melissa.collections.map((item, index) => {
             const text = collections.items[item.id];
             return (
-              <li key={item.id}>
+              <li key={item.id} className="group">
                 <figure
-                  className={`bg-mel-polaroid text-mel-ink rounded-md p-3 pb-4 motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-0 motion-safe:hover:shadow-[0_16px_32px_var(--mel-shadow)] ${tilts[index % tilts.length]} ${paperTransition}`}
+                  className={`bg-mel-polaroid text-mel-ink rounded-md p-3 pb-4 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0 motion-safe:group-hover:shadow-[0_16px_32px_var(--mel-shadow)] ${tilts[index % tilts.length]} ${paperTransition}`}
                 >
                   <div
                     className={`${slots[index % slots.length]} text-mel-slot-label flex aspect-square w-full items-center justify-center px-3 text-center text-sm`}

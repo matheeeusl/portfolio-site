@@ -54,11 +54,12 @@ describe("IndexCard", () => {
 
     const card = screen.getByRole("article");
     expect(card).toHaveClass(
-      "motion-safe:hover:-translate-y-1",
-      "motion-safe:hover:-rotate-[0.4deg]",
+      "motion-safe:group-hover:-translate-y-1",
+      "motion-safe:group-hover:-rotate-[0.4deg]",
       ...paperTransition,
     );
     expectMotionSafe(card);
+    expect(card.parentElement).toHaveClass("group");
     expect(card).not.toHaveAttribute("tabindex");
   });
 });

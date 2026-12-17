@@ -124,11 +124,12 @@ describe("Melissa's Special Collections section", () => {
 
       for (const figure of screen.getAllByRole("figure")) {
         expect(figure).toHaveClass(
-          "motion-safe:hover:rotate-0",
-          "motion-safe:hover:-translate-y-2",
+          "motion-safe:group-hover:rotate-0",
+          "motion-safe:group-hover:-translate-y-2",
           ...paperTransition,
         );
         expectMotionSafe(figure);
+        expect(figure.parentElement).toHaveClass("group");
       }
     });
 
@@ -145,13 +146,14 @@ describe("Melissa's Special Collections section", () => {
 
       const note = screen.getByRole("link", { name: noteName });
       expect(note).toHaveClass(
-        "motion-safe:hover:-translate-y-[5px]",
-        "motion-safe:hover:rotate-[0.5deg]",
+        "motion-safe:group-hover:-translate-y-[5px]",
+        "motion-safe:group-hover:rotate-[0.5deg]",
         "motion-safe:focus-visible:-translate-y-[5px]",
         "motion-safe:focus-visible:rotate-[0.5deg]",
         ...paperTransition,
       );
       expectMotionSafe(note);
+      expect(note.parentElement).toHaveClass("group");
     });
 
     it("sways the note from its pinned top edge, pausing on hover and focus", () => {

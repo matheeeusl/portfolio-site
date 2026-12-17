@@ -112,10 +112,11 @@ describe("Melissa's Shelf section", () => {
     for (const spine of spines()) {
       const book = spine.firstElementChild as HTMLElement;
       expect(book).toHaveClass(
-        "motion-safe:hover:-translate-y-2",
+        "motion-safe:group-hover:-translate-y-2",
         ...paperTransition,
       );
       expectMotionSafe(book);
+      expect(spine).toHaveClass("group");
       expect(book).not.toHaveAttribute("tabindex");
     }
   });

@@ -155,11 +155,13 @@ describe("Melissa's Hero", () => {
 
       const paper = polaroid(container);
       expect(paper).toHaveClass(
-        "motion-safe:hover:-translate-y-1.5",
-        "motion-safe:hover:-rotate-1",
+        "motion-safe:group-hover:-translate-y-1.5",
+        "motion-safe:group-hover:-rotate-1",
         ...paperTransition,
       );
       expectMotionSafe(paper);
+      // The still sway wrapper takes the hover, so the paper never moves out from under the pointer.
+      expect(paper.parentElement).toHaveClass("group");
     });
 
     it("sways the polaroid gently, pausing while it is hovered", () => {
