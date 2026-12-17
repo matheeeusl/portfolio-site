@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { MelissaData } from "@/data/melissa";
 import { Hero } from "./Hero";
+import { expectMotionSafe, paperTransition } from "@/test/melissaMotion";
 
 const data = vi.hoisted(() => ({ current: {} as MelissaData }));
 
@@ -136,5 +137,40 @@ describe("Melissa's Hero", () => {
       "href",
       "#contact",
     );
+  });
+
+  describe("motion", () => {
+    function polaroid(container: HTMLElement) {
+      return container.querySelector("[data-polaroid]") as HTMLElement;
+    }
+
+    it("keeps the polaroid's tilt without motion", () => {
+      const { container } = render(<Hero locale="en" />);
+
+      expect(polaroid(container)).toHaveClass("-rotate-[2.5deg]");
+    });
+
+    it("lifts and straightens the polaroid on hover, only with motion allowed", () => {
+      const { container } = render(<Hero locale="en" />);
+
+      const paper = polaroid(container);
+      expect(paper).toHaveClass(
+        "motion-safe:hover:-translate-y-1.5",
+        "motion-safe:hover:-rotate-1",
+        ...paperTransition,
+      );
+      expectMotionSafe(paper);
+    });
+
+    it("sways the polaroid gently, pausing while it is hovered", () => {
+      const { container } = render(<Hero locale="en" />);
+
+      const sway = polaroid(container).parentElement as HTMLElement;
+      expect(sway).toHaveClass(
+        "motion-safe:animate-mel-sway-polaroid",
+        "motion-safe:hover:[animation-play-state:paused]",
+      );
+      expectMotionSafe(sway);
+    });
   });
 });

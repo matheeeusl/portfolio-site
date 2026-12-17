@@ -6,6 +6,7 @@ import { melissaClickTarget } from "@/lib/analytics/clickTarget";
 import { ButtonLink } from "./ButtonLink";
 import { ownerSitePath } from "./ownerSitePath";
 import { statusLine } from "./statusLine";
+import { paperTransition, pauseSwayOnHover } from "./paperMotion";
 
 interface HeroProps {
   locale: MelissaLocale;
@@ -23,23 +24,30 @@ export const Hero = ({ locale }: HeroProps) => {
       className="mx-auto flex max-w-[1160px] scroll-mt-24 flex-wrap items-center gap-12 px-5 pt-10 pb-16 md:gap-16 md:px-8 md:pt-14 md:pb-24"
     >
       <div className="flex min-w-0 flex-[1_1_300px] justify-center">
-        <div className="bg-mel-polaroid w-full max-w-[360px] -rotate-[2.5deg] rounded-md p-4 pb-14 shadow-[0_18px_40px_var(--mel-shadow)]">
-          {portrait ? (
-            <Image
-              src={portrait.src}
-              alt={hero.portraitAlt}
-              width={portrait.width}
-              height={portrait.height}
-              priority
-              sizes="(min-width: 768px) 328px, 80vw"
-              className="aspect-square w-full rounded-xs object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="bg-mel-slot aspect-square w-full rounded-xs"
-            />
-          )}
+        <div
+          className={`motion-safe:animate-mel-sway-polaroid w-full max-w-[360px] ${pauseSwayOnHover}`}
+        >
+          <div
+            data-polaroid
+            className={`bg-mel-polaroid w-full -rotate-[2.5deg] rounded-md p-4 pb-14 shadow-[0_18px_40px_var(--mel-shadow)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:-rotate-1 motion-safe:hover:shadow-[0_28px_56px_var(--mel-shadow)] ${paperTransition}`}
+          >
+            {portrait ? (
+              <Image
+                src={portrait.src}
+                alt={hero.portraitAlt}
+                width={portrait.width}
+                height={portrait.height}
+                priority
+                sizes="(min-width: 768px) 328px, 80vw"
+                className="aspect-square w-full rounded-xs object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="bg-mel-slot aspect-square w-full rounded-xs"
+              />
+            )}
+          </div>
         </div>
       </div>
 

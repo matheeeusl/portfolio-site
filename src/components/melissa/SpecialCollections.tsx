@@ -5,6 +5,7 @@ import { melissaClickTarget } from "@/lib/analytics/clickTarget";
 import { ownerSitePath } from "./ownerSitePath";
 import { SectionBand } from "./SectionBand";
 import { SectionHeader } from "./SectionHeader";
+import { paperTransition, pauseSwayOnHover } from "./paperMotion";
 
 interface SpecialCollectionsProps {
   locale: MelissaLocale;
@@ -36,17 +37,21 @@ export const SpecialCollections = ({ locale }: SpecialCollectionsProps) => {
           title={collections.title}
           intro={collections.intro}
         />
-        <a
-          href={ownerSitePath(locale)}
-          data-click-target={melissaClickTarget.otherSite("note")}
-          className="bg-mel-sticky text-mel-ink focus-visible:outline-mel-accent mb-10 block w-[220px] flex-none rotate-2 px-[18px] pt-[18px] pb-5 text-[15px] leading-[1.45] shadow-[0_10px_20px_var(--mel-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4"
+        <div
+          className={`motion-safe:animate-mel-sway-note mb-10 w-[220px] flex-none origin-top motion-safe:focus-within:[animation-play-state:paused] ${pauseSwayOnHover}`}
         >
-          {collections.note.text}{" "}
-          <span className="text-mel-ink-accent font-bold">
-            {collections.note.link}
-            <span aria-hidden="true"> →</span>
-          </span>
-        </a>
+          <a
+            href={ownerSitePath(locale)}
+            data-click-target={melissaClickTarget.otherSite("note")}
+            className={`bg-mel-sticky text-mel-ink focus-visible:outline-mel-accent block rotate-2 px-[18px] pt-[18px] pb-5 text-[15px] leading-[1.45] shadow-[0_10px_20px_var(--mel-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:hover:-translate-y-[5px] motion-safe:hover:rotate-[0.5deg] motion-safe:focus-visible:-translate-y-[5px] motion-safe:focus-visible:rotate-[0.5deg] ${paperTransition}`}
+          >
+            {collections.note.text}{" "}
+            <span className="text-mel-ink-accent font-bold">
+              {collections.note.link}
+              <span aria-hidden="true"> →</span>
+            </span>
+          </a>
+        </div>
       </div>
 
       {melissa.collections.length > 0 && (
@@ -56,7 +61,7 @@ export const SpecialCollections = ({ locale }: SpecialCollectionsProps) => {
             return (
               <li key={item.id}>
                 <figure
-                  className={`bg-mel-polaroid text-mel-ink rounded-md p-3 pb-4 ${tilts[index % tilts.length]}`}
+                  className={`bg-mel-polaroid text-mel-ink rounded-md p-3 pb-4 motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-0 motion-safe:hover:shadow-[0_16px_32px_var(--mel-shadow)] ${tilts[index % tilts.length]} ${paperTransition}`}
                 >
                   <div
                     className={`${slots[index % slots.length]} text-mel-slot-label flex aspect-square w-full items-center justify-center px-3 text-center text-sm`}

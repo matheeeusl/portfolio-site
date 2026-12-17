@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { CollectionItem } from "@/data/melissa";
 import { SpecialCollections } from "./SpecialCollections";
+import { expectMotionSafe, paperTransition } from "@/test/melissaMotion";
 
 const data = vi.hoisted(() => ({ collections: [] as CollectionItem[] }));
 
@@ -112,5 +113,67 @@ describe("Melissa's Special Collections section", () => {
     expect(
       screen.getByRole("link", { name: /Meet the other one/ }),
     ).toBeInTheDocument();
+  });
+
+  describe("motion", () => {
+    const noteName =
+      "There are two M. Laureanos in this orchestra. Meet the other one";
+
+    it("straightens and lifts each polaroid on hover, only with motion allowed", () => {
+      render(<SpecialCollections locale="en" />);
+
+      for (const figure of screen.getAllByRole("figure")) {
+        expect(figure).toHaveClass(
+          "motion-safe:hover:rotate-0",
+          "motion-safe:hover:-translate-y-2",
+          ...paperTransition,
+        );
+        expectMotionSafe(figure);
+      }
+    });
+
+    it("keeps the note's tilt without motion", () => {
+      render(<SpecialCollections locale="en" />);
+
+      expect(screen.getByRole("link", { name: noteName })).toHaveClass(
+        "rotate-2",
+      );
+    });
+
+    it("lifts and turns the note on hover and on keyboard focus", () => {
+      render(<SpecialCollections locale="en" />);
+
+      const note = screen.getByRole("link", { name: noteName });
+      expect(note).toHaveClass(
+        "motion-safe:hover:-translate-y-[5px]",
+        "motion-safe:hover:rotate-[0.5deg]",
+        "motion-safe:focus-visible:-translate-y-[5px]",
+        "motion-safe:focus-visible:rotate-[0.5deg]",
+        ...paperTransition,
+      );
+      expectMotionSafe(note);
+    });
+
+    it("sways the note from its pinned top edge, pausing on hover and focus", () => {
+      render(<SpecialCollections locale="en" />);
+
+      const sway = screen.getByRole("link", { name: noteName })
+        .parentElement as HTMLElement;
+      expect(sway).toHaveClass(
+        "origin-top",
+        "motion-safe:animate-mel-sway-note",
+        "motion-safe:hover:[animation-play-state:paused]",
+        "motion-safe:focus-within:[animation-play-state:paused]",
+      );
+      expectMotionSafe(sway);
+    });
+
+    it("keeps the polaroids out of the tab order", () => {
+      render(<SpecialCollections locale="en" />);
+
+      for (const figure of screen.getAllByRole("figure")) {
+        expect(figure).not.toHaveAttribute("tabindex");
+      }
+    });
   });
 });

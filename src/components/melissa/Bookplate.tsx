@@ -1,3 +1,5 @@
+import { paperTransition } from "./paperMotion";
+
 interface BookplateProps {
   exLibris: string;
   callNumber: string;
@@ -16,7 +18,9 @@ export const Bookplate = ({
   institution,
   year,
 }: BookplateProps) => (
-  <article className="bg-mel-card border-mel-accent flex h-full flex-col items-center gap-1.5 rounded border px-7 py-9 text-center shadow-[inset_0_0_0_6px_var(--mel-card),inset_0_0_0_7px_var(--mel-accent)]">
+  <article
+    className={`bg-mel-card border-mel-accent flex h-full flex-col items-center gap-1.5 rounded border px-7 py-9 text-center shadow-[inset_0_0_0_6px_var(--mel-card),inset_0_0_0_7px_var(--mel-accent)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:-rotate-[0.3deg] ${paperTransition}`}
+  >
     <p className="font-mel-mono text-mel-accent text-xs tracking-[0.12em]">
       {exLibris} · {callNumber}
     </p>

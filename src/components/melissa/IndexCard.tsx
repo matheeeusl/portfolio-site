@@ -1,3 +1,5 @@
+import { paperTransition } from "./paperMotion";
+
 interface IndexCardProps {
   callNumber: string;
   subject: string;
@@ -20,7 +22,7 @@ export const IndexCard = ({
   featured = false,
 }: IndexCardProps) => (
   <article
-    className={`bg-mel-card relative h-full rounded-lg border-t-[6px] bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,var(--mel-rule)_31px,var(--mel-rule)_32px)] px-7 pt-5 pb-7 shadow-[0_2px_0_var(--mel-line)] ${
+    className={`bg-mel-card relative h-full rounded-lg border-t-[6px] bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,var(--mel-rule)_31px,var(--mel-rule)_32px)] px-7 pt-5 pb-7 shadow-[0_2px_0_var(--mel-line)] motion-safe:hover:-translate-y-1 motion-safe:hover:-rotate-[0.4deg] motion-safe:hover:shadow-[0_2px_0_var(--mel-line),0_14px_28px_var(--mel-shadow)] ${paperTransition} ${
       featured ? "border-mel-accent" : "border-mel-soft-top"
     }`}
   >
