@@ -15,7 +15,7 @@ const { mockProjects } = vi.hoisted(() => {
       "pt-BR": "Descrição alfa em português",
     },
     "mock-proj-without-image": {
-      en: "Beta English description",
+      en: "Beta English description\n\nBeta second paragraph",
       "pt-BR": "Descrição beta em português",
     },
   };
@@ -97,7 +97,9 @@ describe("ProjectsSection", () => {
       renderWithLocale("en");
 
       for (const project of visibleProjects) {
-        expect(screen.getByText(project.description)).toBeInTheDocument();
+        expect(
+          screen.getByText(project.description.replace(/\s+/g, " ")),
+        ).toBeInTheDocument();
       }
     });
 
@@ -252,6 +254,23 @@ describe("ProjectsSection", () => {
       expect(modal).toBeInTheDocument();
       expect(
         within(modal).getByText(firstProject.description),
+      ).toBeInTheDocument();
+    });
+
+    it("shows each paragraph of a multi-paragraph description separately", async () => {
+      const user = userEvent.setup();
+      renderWithLocale("en");
+
+      await user.click(
+        screen.getByTestId("description-toggle-mock-proj-without-image"),
+      );
+
+      const modal = screen.getByRole("dialog");
+      expect(
+        within(modal).getByText("Beta English description"),
+      ).toBeInTheDocument();
+      expect(
+        within(modal).getByText("Beta second paragraph"),
       ).toBeInTheDocument();
     });
 
