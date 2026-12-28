@@ -127,9 +127,11 @@ function ProjectModal({
           />
         </div>
 
-        <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          {project.description}
-        </p>
+        <div className="space-y-3 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
+          {project.description.split("\n\n").map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </div>
     </div>
   );

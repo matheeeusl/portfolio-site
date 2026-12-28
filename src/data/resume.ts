@@ -314,7 +314,7 @@ export const projects: Project[] = [
     description: {
       en: "A bilingual (EN/PT-BR) platform for the Cypher System tabletop RPG, rebuilding a community rules reference that was a single, very heavy page into a modern, much faster static site with 1,700+ pages per language (1,222 abilities, 141 foci, 103 descriptors, 166 cyphers) and built-in search. It also includes a character-creation wizard with a character sheet and play mode (pools, damage track, XP, tier advancement, inventory, notes, print view) and a public, stateless GraphQL API. Built as a pnpm monorepo with its own design system (\"Salvage Console\", documented in Storybook), rules content as Zod-validated bilingual YAML, and a pure TypeScript rules engine that returns coded errors translated by the UI. One decision I'm proud of: the app stores a character's choices, not its derived stats, and re-derives them through the engine, so a rules fix automatically reaches every existing character.",
       "pt-BR":
-        "Plataforma bilíngue (EN/PT-BR) para o RPG de mesa Cypher System, reconstruindo uma referência de regras da comunidade que era uma única página muito pesada em um site estático moderno e muito mais rápido, com mais de 1.700 páginas por idioma (1.222 habilidades, 141 focos, 103 descritores, 166 cyphers) e busca integrada. Inclui também um assistente de criação de personagens com ficha e modo de jogo (Reservas, trilha de dano, XP, avanço de patamar, inventário, anotações e versão para impressão) e uma API GraphQL pública e sem estado. Construída como monorepo pnpm com design system próprio (\"Salvage Console\", documentado no Storybook), conteúdo de regras em YAML bilíngue validado com Zod e um motor de regras em TypeScript puro que devolve erros com código, traduzidos pela interface. Uma decisão da qual me orgulho: o app guarda as escolhas do personagem, não os atributos derivados, e os recalcula pelo motor, então uma correção de regra chega sozinha a todos os personagens já salvos.",
+        'Plataforma bilíngue (EN/PT-BR) para o RPG de mesa Cypher System, reconstruindo uma referência de regras da comunidade que era uma única página muito pesada em um site estático moderno e muito mais rápido, com mais de 1.700 páginas por idioma (1.222 habilidades, 141 focos, 103 descritores, 166 cyphers) e busca integrada. Inclui também um assistente de criação de personagens com ficha e modo de jogo (Reservas, trilha de dano, XP, avanço de patamar, inventário, anotações e versão para impressão) e uma API GraphQL pública e sem estado. Construída como monorepo pnpm com design system próprio ("Salvage Console", documentado no Storybook), conteúdo de regras em YAML bilíngue validado com Zod e um motor de regras em TypeScript puro que devolve erros com código, traduzidos pela interface. Uma decisão da qual me orgulho: o app guarda as escolhas do personagem, não os atributos derivados, e os recalcula pelo motor, então uma correção de regra chega sozinha a todos os personagens já salvos.',
     },
     technologies: [
       "TypeScript",
@@ -359,21 +359,25 @@ export const projects: Project[] = [
     id: "proj-hipertension",
     title: "Hipertension",
     description: {
-      en: "Full-stack health tracking app for blood pressure, weight, and body temperature with ACC/AHA 2017 medical classification and temperature category grading (hypothermia → hyperthermia). Built interactive combined charts (BP + weight + temperature) with period filters, multi-axis display, and per-series toggles. Implemented guest mode with session storage, full CRUD, bilingual support (EN/PT-BR), dark mode, and locale-aware date formatting.",
+      en: "Phone-first health tracker for blood pressure, weight and body temperature. Each blood pressure reading is classified using the ACC/AHA 2017 guideline and placed on a colour scale, so the numbers are easy to understand at a glance.\n\nI built the interactive SVG charts from scratch, without a chart library. They have period filters, stacked and overlaid comparison, and dotted lines across days without readings. Visitors can try the app without an account, then move their readings into one when they sign in, with no duplicates.\n\nIt also handles unreliable connections and expired sessions without losing what was typed, exports to PDF and CSV, and supports English and Portuguese, light and dark themes, and °C/°F. Row-level security keeps each account's data private, and more than 400 automated tests run before every release.",
       "pt-BR":
-        "Aplicação full-stack de monitoramento de pressão arterial, peso e temperatura corporal com classificação médica ACC/AHA 2017 e categorização de temperatura (hipotermia → hipertermia). Construí gráficos combinados interativos (PA + peso + temperatura) com filtros por período, exibição multi-eixo e toggles por série. Implementei modo visitante com session storage, CRUD completo, suporte bilíngue (EN/PT-BR), dark mode e formatação de datas por locale.",
+        "Aplicativo de saúde, pensado primeiro para o celular, para acompanhar pressão arterial, peso e temperatura corporal. Cada medição de pressão é classificada pela diretriz ACC/AHA 2017 e posicionada em uma escala de cores, para que os números sejam entendidos rapidamente.\n\nDesenvolvi os gráficos interativos em SVG do zero, sem biblioteca de gráficos. Eles têm filtros por período, comparação empilhada ou sobreposta e linhas pontilhadas nos dias sem medições. Visitantes podem usar o app sem conta e, ao entrar, transferir suas medições para ela, sem duplicá-las.\n\nO app também lida com conexões instáveis e sessões expiradas sem perder o que foi digitado, exporta em PDF e CSV e oferece português e inglês, temas claro e escuro e °C/°F. A segurança em nível de linha mantém os dados de cada conta privados, e mais de 400 testes automatizados rodam antes de cada publicação.",
     },
     technologies: [
       "Next.js",
+      "React",
       "TypeScript",
       "Supabase",
+      "PostgreSQL",
       "Redux Toolkit",
       "RTK Query",
       "Tailwind CSS",
       "shadcn/ui",
-      "Recharts",
       "React Hook Form",
       "Zod",
+      "Vitest",
+      "Testing Library",
+      "GitHub Actions",
     ],
     githubUrl: "https://github.com/matheeeusl/hipertension",
     liveUrl: "https://matheeeusl.github.io/hipertension",
